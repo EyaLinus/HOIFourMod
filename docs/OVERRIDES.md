@@ -46,7 +46,7 @@ Nach jedem HoI4-Patch `python tools/vanilla_reachable.py "<HoI4-Ordner>" decisio
 
 Gesperrte Kategorien stehen mit `always = no` in den beiden überschriebenen Dateien. Die Kategorien müssen definiert bleiben, weil die vanilla-Entscheidungen sie benutzen.
 
-Bekannter Rest: Marley kann als Besitzer der ganzen Welt noch die Ölfelder in Burma sprengen und reparieren (`JAP.txt`) und mit Trial of Allegiance Guaporé umbenennen (`BRA.txt`). Beides betrifft nur die KI oder einen Wechsel per `tag MRL`. Die Dateien enthalten viele andere Entscheidungen und bleiben deshalb unberührt.
+Marley sieht als Besitzer der ganzen Welt noch die Ölfelder in Burma (`JAP.txt`) und mit Trial of Allegiance Guaporé (`BRA.txt`). Beides kann es nicht auslösen: Die Ölfelder brauchen einen Krieg mit einem Nachbarn, Guaporé einen Fokus Brasiliens, und Marley hat keine politische Macht (#10). Die Dateien enthalten viele andere Entscheidungen und bleiben deshalb unberührt.
 
 ### Events, on_actions und KI (#7)
 
@@ -57,3 +57,7 @@ Bekannter Rest: Marley kann als Besitzer der ganzen Welt noch die Ölfelder in B
 | KI-Strategien | `default.txt`, `doctrines.txt`, `generic_operation_strats.txt`, `operatives_default.txt` | alle Länderdateien und alle Pläne |
 
 Auf on_actions und KI-Strategien verweist keine andere vanilla-Datei, deshalb darf man sie leeren. Die leeren Dateien schreibt `python tools/stub_vanilla.py "<HoI4-Ordner>"`. Nach jedem HoI4-Patch erneut ausführen. Neue Events prüft `python tools/vanilla_reachable.py "<HoI4-Ordner>" events`.
+
+## Marley als Kulisse (#10)
+
+Alle Sperren stehen im Nationalgeist `aot_frozen_world_idea` (`common/ideas/aot_marley_ideas.txt`), das Verhalten der KI in `common/ai_strategy/aot_marley.txt`. Die KI-Datei wirkt nur, solange der Geist aktiv ist. Wer Marley später öffnet (MVP-46), entfernt den Geist und gibt Forschungsplätze. Den leeren Fokusbaum in `common/national_focus/aot_marley_focus.txt` ersetzt MVP-49.

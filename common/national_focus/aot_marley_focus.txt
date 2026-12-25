@@ -1,0 +1,12 @@
+# MRL has nothing to do yet. Without its own tree it would work through vanilla's generic one.
+# MVP-49 brings the real tree.
+focus_tree = {
+	id = aot_mrl_empty_tree
+	country = {
+		factor = 0
+		modifier = {
+			add = 100
+			original_tag = MRL
+		}
+	}
+}
