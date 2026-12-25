@@ -1,0 +1,16 @@
+# Handgepflegt: gültige Namen, die in der HoI4-Dokumentation fehlen.
+# Nur aufnehmen, was nachweislich in einer vanilla-Datei vorkommt (Fundstelle dazuschreiben).
+# Format: <effects|triggers|modifiers> <name>
+# history/countries/FRA - France.txt
+effects set_convoys
+effects starting_train_buffer
+# common/dynamic_modifiers/0_dynamic_modifiers.txt, common/ideas/navy_spirits.txt
+modifiers land_mastery_gain_factor
+modifiers naval_mastery_gain_factor
+# common/country_leader/00_traits.txt
+modifiers guerilla_war_mastery_gain_factor
+modifiers peoples_war_mastery_gain_factor
+# common/unit_leader/00_traits.txt
+triggers submarine
+triggers screen_ship
+triggers capital_ship

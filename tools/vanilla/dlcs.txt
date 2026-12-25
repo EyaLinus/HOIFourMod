@@ -1,0 +1,43 @@
+# Exakte DLC-Namen für has_dlc
+# Quelle: Hearts of Iron IV 1.20.2.1
+# Automatisch erzeugt von tools/build_vanilla_lists.py, nicht von Hand ändern.
+Allied Armor Pack
+Allied Radio Music Pack
+Allied Speeches Pack
+Anniversary Pack
+Arms Against Tyranny
+Axis Armor Pack
+Battle for the Bosporus
+British Tanks Unit Pack
+By Blood Alone
+Death or Dishonor
+Eastern Front Planes Pack
+Expansion Pass 1: Ride of the Valkyries
+Expansion Pass 1: Supporter Pack
+French Tanks Unit Pack
+German March Order Music Pack
+German Tanks Unit Pack
+Gotterdammerung
+Graveyard of Empires
+Heavy Cruisers Unit Pack
+Historical German Portraits
+La Resistance
+Man the Guns
+No Compromise, No Surrender
+No Step Back
+Peace For Our Time
+Poland: United and Ready
+Prototype Vehicles
+Radio Pack
+Rocket Launcher Unit Pack
+Sabaton Soundtrack
+Sabaton Soundtrack Vol.2
+Songs of the Eastern Front
+Soviet Tanks Unit Pack
+Thunder at Our Gates
+To The Bitter End
+Together for Victory
+Trial of Allegiance
+US Tanks Unit Pack
+Waking the Tiger
+Warships of the Pacific
