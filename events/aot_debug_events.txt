@@ -70,6 +70,44 @@ country_event = {
 
 ##### 50-59 Cadet Corps (#32) #####
 
+# Starts a graduation. aot_debug.1 shows and resets the values.
+country_event = {
+	id = aot_debug.50
+	title = aot_debug.50.t
+	desc = aot_debug.50.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+
+	# Close
+	option = {
+		name = aot_debug.50.a
+	}
+	option = {
+		name = aot_debug.50.b
+		country_event = aot_cadets.1
+	}
+	option = {
+		name = aot_debug.50.c
+		country_event = aot_cadets.2
+	}
+	# Nobility takes 5 points from the Military Police, as later events will do
+	option = {
+		name = aot_debug.50.e
+		if = {
+			limit = {
+				check_variable = {
+					var = aot_inf_mp
+					value = 5
+					compare = greater_than_or_equals
+				}
+			}
+			subtract_from_variable = { aot_inf_mp = 5 }
+			add_to_variable = { aot_inf_nobility = 5 }
+			aot_update_branch_status = yes
+		}
+	}
+}
+
 ##### 60-69 Story: Shiganshina, reclaim, Trost (#23, #26, #28) #####
 
 ##### 70-79 Refugees and random events (#27) #####

@@ -199,6 +199,8 @@ Weiteres von v3h: Ein Fluss läuft von Norden über Utopia und Orvud Richtung Mi
 | Royal Government | Königliche Regierung | Offizielle Führung in Mitras | TL |
 | The Crown | Die Krone | Name der Start-Ideologie | Projekt |
 
+Abzeichen: Survey Corps = Flügel („Wings of Freedom“ / „Flügel der Freiheit“), Military Police = Einhorn. Beides **ungeprüft**. Der grüne Umhang („green cloak“) steht in Texten für das Survey Corps.
+
 Einheitliche Kurzform für die drei Zweige zusammen: „the three branches“, „die drei Zweige“.
 
 ### Ausrüstung und Militär

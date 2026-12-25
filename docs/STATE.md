@@ -18,12 +18,14 @@ Hier steht jede Variable und jedes Flag, das mehr als ein Feature liest oder sch
 | `aot_inf_mp` | PDS | 0–100 | 30 | Einfluss Military Police | #32 | angelegt |
 | `aot_inf_nobility` | PDS | 0–100 | 25 | Einfluss des Adels | #32 | angelegt |
 | `aot_cadet_contingents` | PDS | 0–3, ganzzahlig | 0 | Noch nicht vergebene Kontingente des laufenden Abschlusses | #32 | angelegt |
+| `aot_cadet_pool` | PDS | 0–18, ganzzahlig | 0 | Einfluss, der auf die offenen Kontingente wartet | #32 | angelegt |
 
 Startwerte der Mauern und des Wissens sind Platzhalter. Die Einfluss-Werte kommen aus #32 und sind im Spiel ungetestet.
 
 ### Regeln
 
-- Die vier `aot_inf_*` ergeben zusammen immer 100. Wer einen Wert erhöht, senkt im selben Effekt einen anderen. Während ein Abschluss läuft (`aot_cadet_contingents` über 0) dürfen sie kurz darunter liegen.
+- Die vier `aot_inf_*` ergeben zusammen immer 100. Wer einen Wert erhöht, senkt im selben Effekt einen anderen. Während ein Abschluss läuft (`aot_cadet_contingents` über 0) dürfen sie darunter liegen, dann gilt: Summe der vier plus `aot_cadet_pool` = 100.
+- Nach jeder Änderung an `aot_inf_*` `aot_update_branch_status` aufrufen. Der Effekt setzt die Modifier der Zweige und warnt den Spieler. Der Adel ändert sich nur durch Events und Fokusse.
 - `aot_clamp_shared_state` hält nur den Bereich 0–100 ein. Es repariert die Summe **nicht**.
 - Nach jeder Änderung an Mauern oder Wissen `aot_clamp_shared_state` aufrufen. Für den Druck je State legt #24 einen eigenen Begrenzungs-Effekt an.
 - Nicht gesetzte Variablen zählen in HoI4 als 0. Deshalb muss `aot_titan_pressure` nicht in jedem State angelegt werden.

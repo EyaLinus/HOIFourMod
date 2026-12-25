@@ -1,0 +1,58 @@
+# Shown in the decision category. Reads the active modifiers, not the raw values.
+
+defined_text = {
+	name = GetAotScoutStatus
+	text = {
+		trigger = { has_dynamic_modifier = { modifier = aot_scout_dominant } }
+		localization_key = aot_status_scout_dominant
+	}
+	text = {
+		trigger = { has_dynamic_modifier = { modifier = aot_scout_strong } }
+		localization_key = aot_status_scout_strong
+	}
+	text = {
+		trigger = { has_dynamic_modifier = { modifier = aot_scout_neglected } }
+		localization_key = aot_status_scout_neglected
+	}
+	text = {
+		localization_key = aot_status_steady
+	}
+}
+
+defined_text = {
+	name = GetAotGarrisonStatus
+	text = {
+		trigger = { has_dynamic_modifier = { modifier = aot_garrison_dominant } }
+		localization_key = aot_status_garrison_dominant
+	}
+	text = {
+		trigger = { has_dynamic_modifier = { modifier = aot_garrison_strong } }
+		localization_key = aot_status_garrison_strong
+	}
+	text = {
+		trigger = { has_dynamic_modifier = { modifier = aot_garrison_neglected } }
+		localization_key = aot_status_garrison_neglected
+	}
+	text = {
+		localization_key = aot_status_steady
+	}
+}
+
+defined_text = {
+	name = GetAotMpStatus
+	text = {
+		trigger = { has_dynamic_modifier = { modifier = aot_mp_dominant } }
+		localization_key = aot_status_mp_dominant
+	}
+	text = {
+		trigger = { has_dynamic_modifier = { modifier = aot_mp_strong } }
+		localization_key = aot_status_mp_strong
+	}
+	text = {
+		trigger = { has_dynamic_modifier = { modifier = aot_mp_neglected } }
+		localization_key = aot_status_mp_neglected
+	}
+	text = {
+		localization_key = aot_status_steady
+	}
+}

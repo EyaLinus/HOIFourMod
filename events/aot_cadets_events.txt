@@ -1,0 +1,137 @@
+add_namespace = aot_cadets
+
+# Design and texts: docs/events/aot_cadets.md
+
+# A class graduates
+country_event = {
+	id = aot_cadets.1
+	title = aot_cadets.1.t
+	desc = aot_cadets.1.d
+	picture = GFX_report_event_generic_military_parade
+	is_triggered_only = yes
+
+	immediate = {
+		hidden_effect = { aot_start_graduation = yes }
+	}
+
+	# Decide in the decision category
+	option = {
+		name = aot_cadets.1.a
+		custom_effect_tooltip = aot_cadets_open_tt
+		ai_chance = { factor = 1 }
+	}
+	# Even split right away
+	option = {
+		name = aot_cadets.1.b
+		custom_effect_tooltip = aot_cadets_split_tt
+		hidden_effect = { aot_split_open_contingents = yes }
+		ai_chance = { factor = 0 }
+	}
+}
+
+# The 104th graduates, last class before Trost
+country_event = {
+	id = aot_cadets.2
+	title = aot_cadets.2.t
+	desc = aot_cadets.2.d
+	picture = GFX_report_event_generic_army
+	is_triggered_only = yes
+
+	immediate = {
+		hidden_effect = { aot_start_graduation = yes }
+	}
+
+	# Decide in the decision category
+	option = {
+		name = aot_cadets.2.a
+		custom_effect_tooltip = aot_cadets_open_tt
+		ai_chance = { factor = 1 }
+	}
+	# Even split right away
+	option = {
+		name = aot_cadets.2.b
+		custom_effect_tooltip = aot_cadets_split_tt
+		hidden_effect = { aot_split_open_contingents = yes }
+		ai_chance = { factor = 0 }
+	}
+}
+
+##### Warnings, fired by aot_update_branch_status #####
+
+country_event = {
+	id = aot_cadets.10
+	title = aot_cadets.10.t
+	desc = aot_cadets.10.d
+	picture = GFX_report_event_generic_riot
+	is_triggered_only = yes
+
+	option = {
+		name = aot_cadets.10.a
+		custom_effect_tooltip = aot_scout_neglected_tt
+	}
+}
+
+country_event = {
+	id = aot_cadets.11
+	title = aot_cadets.11.t
+	desc = aot_cadets.11.d
+	picture = GFX_report_event_generic_conference
+	is_triggered_only = yes
+
+	option = {
+		name = aot_cadets.11.a
+		custom_effect_tooltip = aot_scout_dominant_tt
+	}
+}
+
+country_event = {
+	id = aot_cadets.12
+	title = aot_cadets.12.t
+	desc = aot_cadets.12.d
+	picture = GFX_report_event_generic_riot
+	is_triggered_only = yes
+
+	option = {
+		name = aot_cadets.12.a
+		custom_effect_tooltip = aot_garrison_neglected_tt
+	}
+}
+
+country_event = {
+	id = aot_cadets.13
+	title = aot_cadets.13.t
+	desc = aot_cadets.13.d
+	picture = GFX_report_event_generic_conference
+	is_triggered_only = yes
+
+	option = {
+		name = aot_cadets.13.a
+		custom_effect_tooltip = aot_garrison_dominant_tt
+	}
+}
+
+country_event = {
+	id = aot_cadets.14
+	title = aot_cadets.14.t
+	desc = aot_cadets.14.d
+	picture = GFX_report_event_generic_riot
+	is_triggered_only = yes
+
+	option = {
+		name = aot_cadets.14.a
+		custom_effect_tooltip = aot_mp_neglected_tt
+	}
+}
+
+country_event = {
+	id = aot_cadets.15
+	title = aot_cadets.15.t
+	desc = aot_cadets.15.d
+	picture = GFX_report_event_generic_conference
+	is_triggered_only = yes
+
+	option = {
+		name = aot_cadets.15.a
+		custom_effect_tooltip = aot_mp_dominant_tt
+	}
+}
