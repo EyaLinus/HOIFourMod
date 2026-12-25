@@ -131,7 +131,7 @@ Abgleich mit v3h: Alle zwölf Positionen stimmen mit den übrigen Quellen übere
 
 | Mauer | Richtung | EN und DE | Key | v3h | Beleg und Status |
 |---|---|---|---|---|---|
-| Maria | Nord | **OFFEN** | `maria_north` | „Unknown“, rot | Offiziell unbenannt (NW), auch in WA und WX ohne Namen |
+| Maria | Nord | Nedlay | `nedlay` | „Unknown“, rot | Festgelegt (Projekt). Offiziell unbenannt (NW, WA, WX). Der Name ist der verworfene erste Name von Krolva aus Kapitel 35 (KR) |
 | Maria | Ost | Holst | `holst` | rot | Festgelegt (Projekt). NW nennt ihn als Ost-District. WM hält die Lage für nicht gesichert |
 | Maria | Süd | Shiganshina | `shiganshina` | schwarz | Festgelegt. WA |
 | Maria | West | Quinta | `quinta` | rot | Festgelegt. Aus einem Roman (QU, FH, RI), Kanonstatus fraglich |
@@ -316,6 +316,5 @@ Weitere Regeln:
 
 ## Offen
 
-1. **OFFEN: Name des nördlichen Maria-Districts.** Er ist offiziell unbenannt (NW), im Mod kommt also nur ein eigener Name infrage. Vorschlag: Nedlay, der verworfene erste Name von Krolva aus Kapitel 35 (KR). Bis zur Entscheidung Key `maria_north`, sichtbar „Northern District“ / „Norddistrikt“.
-2. Ämter von Pixis, Zackly und Dok im Jahr 845 sowie alle Kapitelangaben im Manga nachschlagen.
-3. Jahr der Eisenbahn klären, vor MVP-Inhalten nach dem Keller.
+1. Ämter von Pixis, Zackly und Dok im Jahr 845 sowie alle Kapitelangaben im Manga nachschlagen.
+2. Jahr der Eisenbahn klären, vor MVP-Inhalten nach dem Keller.
