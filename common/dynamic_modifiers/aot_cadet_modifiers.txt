@@ -1,0 +1,69 @@
+# State of the three branches (#32), added and removed only by aot_update_branch_status.
+# "dominant" comes on top of "strong". ODM infantry counts as special forces, so the
+# special_forces_* values are what the player sees as ODM training and attack.
+
+aot_scout_neglected = {
+	enable = { always = yes }
+	icon = GFX_idea_generic_army_problems
+
+	special_forces_training_time_factor = 0.25
+	special_forces_attack_factor = -0.10
+}
+
+aot_scout_strong = {
+	enable = { always = yes }
+	icon = GFX_idea_generic_infantry_bonus
+
+	special_forces_training_time_factor = -0.20
+	special_forces_attack_factor = 0.10
+}
+
+aot_scout_dominant = {
+	enable = { always = yes }
+	icon = GFX_idea_generic_disjointed_gov
+
+	political_power_factor = -0.10
+}
+
+aot_garrison_neglected = {
+	enable = { always = yes }
+	icon = GFX_idea_generic_army_problems
+
+	army_infantry_defence_factor = -0.10
+}
+
+aot_garrison_strong = {
+	enable = { always = yes }
+	icon = GFX_idea_generic_fortify_the_borders
+
+	army_infantry_defence_factor = 0.10
+}
+
+aot_garrison_dominant = {
+	enable = { always = yes }
+	icon = GFX_idea_generic_disjointed_gov
+
+	industrial_capacity_factory = -0.05
+}
+
+aot_mp_neglected = {
+	enable = { always = yes }
+	icon = GFX_idea_generic_disjointed_gov
+
+	stability_factor = -0.10
+}
+
+aot_mp_strong = {
+	enable = { always = yes }
+	icon = GFX_idea_generic_political_support
+
+	political_power_factor = 0.10
+	stability_factor = 0.05
+}
+
+aot_mp_dominant = {
+	enable = { always = yes }
+	icon = GFX_idea_generic_secret_police
+
+	special_forces_training_time_factor = 0.20
+}

@@ -1,0 +1,349 @@
+# Cadet Corps (#32): four graduations hand out influence between the three branches.
+# While contingents are open: aot_inf_* + aot_cadet_pool = 100.
+
+# Scope: country (PDS). Call once at game start. Days count from 1 January 1936; the game has
+# no leap years. The last class graduates early enough to be handed out before Trost.
+aot_schedule_graduations = {
+	country_event = { id = aot_cadets.1 days = 152 }	# June 1936
+	country_event = { id = aot_cadets.1 days = 335 }	# December 1936
+	country_event = { id = aot_cadets.1 days = 517 }	# June 1937
+	country_event = { id = aot_cadets.2 days = 638 }	# October 1937, 104th
+}
+
+# Scope: country (PDS). Every branch loses up to 6 points, the sum becomes three contingents.
+aot_start_graduation = {
+	# A class that is still waiting is handed out first
+	aot_split_open_contingents = yes
+
+	set_variable = { aot_cadet_pool = 0 }
+
+	set_temp_variable = { aot_loss = aot_inf_scout }
+	clamp_temp_variable = {
+		var = aot_loss
+		min = 0
+		max = 6
+	}
+	subtract_from_variable = { aot_inf_scout = aot_loss }
+	add_to_variable = { aot_cadet_pool = aot_loss }
+
+	set_temp_variable = { aot_loss = aot_inf_garrison }
+	clamp_temp_variable = {
+		var = aot_loss
+		min = 0
+		max = 6
+	}
+	subtract_from_variable = { aot_inf_garrison = aot_loss }
+	add_to_variable = { aot_cadet_pool = aot_loss }
+
+	set_temp_variable = { aot_loss = aot_inf_mp }
+	clamp_temp_variable = {
+		var = aot_loss
+		min = 0
+		max = 6
+	}
+	subtract_from_variable = { aot_inf_mp = aot_loss }
+	add_to_variable = { aot_cadet_pool = aot_loss }
+
+	set_variable = { aot_cadet_contingents = 3 }
+	aot_update_cadet_share = yes
+
+	if = {
+		limit = { is_ai = yes }
+		aot_split_open_contingents = yes
+	}
+	else = {
+		activate_mission = aot_cadets_deadline
+	}
+}
+
+# Internal. Size of the next contingent, in whole points. The last one takes what is left,
+# so nothing is lost to rounding.
+aot_update_cadet_share = {
+	if = {
+		limit = { check_variable = { aot_cadet_contingents > 0 } }
+		set_variable = { aot_cadet_share = aot_cadet_pool }
+		divide_variable = { aot_cadet_share = aot_cadet_contingents }
+		round_variable = aot_cadet_share
+	}
+	else = {
+		set_variable = { aot_cadet_share = 0 }
+	}
+}
+
+# Scope: country (PDS). Hands one contingent to this branch.
+aot_give_contingent_to_scout = {
+	if = {
+		limit = { check_variable = { aot_cadet_contingents > 0 } }
+		add_to_variable = { aot_inf_scout = aot_cadet_share }
+		aot_take_contingent = yes
+	}
+}
+
+# Scope: country (PDS). Hands one contingent to this branch.
+aot_give_contingent_to_garrison = {
+	if = {
+		limit = { check_variable = { aot_cadet_contingents > 0 } }
+		add_to_variable = { aot_inf_garrison = aot_cadet_share }
+		aot_take_contingent = yes
+	}
+}
+
+# Scope: country (PDS). Hands one contingent to this branch.
+aot_give_contingent_to_mp = {
+	if = {
+		limit = { check_variable = { aot_cadet_contingents > 0 } }
+		add_to_variable = { aot_inf_mp = aot_cadet_share }
+		aot_take_contingent = yes
+	}
+}
+
+# Internal. Removes the contingent that was just handed out.
+aot_take_contingent = {
+	subtract_from_variable = { aot_cadet_pool = aot_cadet_share }
+	subtract_from_variable = { aot_cadet_contingents = 1 }
+	aot_update_cadet_share = yes
+
+	if = {
+		limit = { check_variable = { aot_cadet_contingents < 1 } }
+		aot_finish_graduation = yes
+	}
+}
+
+# Scope: country (PDS). Splits everything still open evenly: AI, deadline, or on request.
+aot_split_open_contingents = {
+	if = {
+		limit = { check_variable = { aot_cadet_contingents > 0 } }
+		set_temp_variable = { aot_third = aot_cadet_pool }
+		divide_temp_variable = { aot_third = 3 }
+		round_temp_variable = aot_third
+
+		add_to_variable = { aot_inf_scout = aot_third }
+		add_to_variable = { aot_inf_garrison = aot_third }
+		subtract_from_variable = { aot_cadet_pool = aot_third }
+		subtract_from_variable = { aot_cadet_pool = aot_third }
+		add_to_variable = { aot_inf_mp = aot_cadet_pool }
+
+		set_variable = { aot_cadet_pool = 0 }
+		set_variable = { aot_cadet_contingents = 0 }
+		aot_update_cadet_share = yes
+		aot_finish_graduation = yes
+	}
+}
+
+# Internal
+aot_finish_graduation = {
+	if = {
+		limit = { has_active_mission = aot_cadets_deadline }
+		remove_mission = aot_cadets_deadline
+	}
+	aot_update_branch_status = yes
+}
+
+# Scope: country (PDS). Call after EVERY change of aot_inf_*. Sets the modifiers and warns the
+# player when a branch becomes neglected or dominant.
+aot_update_branch_status = {
+	if = {
+		# Influence is incomplete while a class is waiting, aot_finish_graduation calls again
+		limit = { check_variable = { aot_cadet_contingents < 1 } }
+
+		if = {
+			limit = {
+				check_variable = {
+					var = aot_inf_scout
+					value = 15
+					compare = less_than
+				}
+			}
+			if = {
+				limit = {
+					NOT = { has_dynamic_modifier = { modifier = aot_scout_neglected } }
+				}
+				add_dynamic_modifier = { modifier = aot_scout_neglected }
+				if = {
+					limit = { is_ai = no }
+					country_event = aot_cadets.10
+				}
+			}
+		}
+		else_if = {
+			limit = { has_dynamic_modifier = { modifier = aot_scout_neglected } }
+			remove_dynamic_modifier = { modifier = aot_scout_neglected }
+		}
+		if = {
+			limit = {
+				check_variable = {
+					var = aot_inf_scout
+					value = 40
+					compare = greater_than_or_equals
+				}
+			}
+			if = {
+				limit = {
+					NOT = { has_dynamic_modifier = { modifier = aot_scout_strong } }
+				}
+				add_dynamic_modifier = { modifier = aot_scout_strong }
+			}
+		}
+		else_if = {
+			limit = { has_dynamic_modifier = { modifier = aot_scout_strong } }
+			remove_dynamic_modifier = { modifier = aot_scout_strong }
+		}
+		if = {
+			limit = {
+				check_variable = {
+					var = aot_inf_scout
+					value = 50
+					compare = greater_than_or_equals
+				}
+			}
+			if = {
+				limit = {
+					NOT = { has_dynamic_modifier = { modifier = aot_scout_dominant } }
+				}
+				add_dynamic_modifier = { modifier = aot_scout_dominant }
+				if = {
+					limit = { is_ai = no }
+					country_event = aot_cadets.11
+				}
+			}
+		}
+		else_if = {
+			limit = { has_dynamic_modifier = { modifier = aot_scout_dominant } }
+			remove_dynamic_modifier = { modifier = aot_scout_dominant }
+		}
+
+		if = {
+			limit = {
+				check_variable = {
+					var = aot_inf_garrison
+					value = 15
+					compare = less_than
+				}
+			}
+			if = {
+				limit = {
+					NOT = { has_dynamic_modifier = { modifier = aot_garrison_neglected } }
+				}
+				add_dynamic_modifier = { modifier = aot_garrison_neglected }
+				if = {
+					limit = { is_ai = no }
+					country_event = aot_cadets.12
+				}
+			}
+		}
+		else_if = {
+			limit = { has_dynamic_modifier = { modifier = aot_garrison_neglected } }
+			remove_dynamic_modifier = { modifier = aot_garrison_neglected }
+		}
+		if = {
+			limit = {
+				check_variable = {
+					var = aot_inf_garrison
+					value = 40
+					compare = greater_than_or_equals
+				}
+			}
+			if = {
+				limit = {
+					NOT = { has_dynamic_modifier = { modifier = aot_garrison_strong } }
+				}
+				add_dynamic_modifier = { modifier = aot_garrison_strong }
+			}
+		}
+		else_if = {
+			limit = { has_dynamic_modifier = { modifier = aot_garrison_strong } }
+			remove_dynamic_modifier = { modifier = aot_garrison_strong }
+		}
+		if = {
+			limit = {
+				check_variable = {
+					var = aot_inf_garrison
+					value = 50
+					compare = greater_than_or_equals
+				}
+			}
+			if = {
+				limit = {
+					NOT = { has_dynamic_modifier = { modifier = aot_garrison_dominant } }
+				}
+				add_dynamic_modifier = { modifier = aot_garrison_dominant }
+				if = {
+					limit = { is_ai = no }
+					country_event = aot_cadets.13
+				}
+			}
+		}
+		else_if = {
+			limit = { has_dynamic_modifier = { modifier = aot_garrison_dominant } }
+			remove_dynamic_modifier = { modifier = aot_garrison_dominant }
+		}
+
+		if = {
+			limit = {
+				check_variable = {
+					var = aot_inf_mp
+					value = 15
+					compare = less_than
+				}
+			}
+			if = {
+				limit = {
+					NOT = { has_dynamic_modifier = { modifier = aot_mp_neglected } }
+				}
+				add_dynamic_modifier = { modifier = aot_mp_neglected }
+				if = {
+					limit = { is_ai = no }
+					country_event = aot_cadets.14
+				}
+			}
+		}
+		else_if = {
+			limit = { has_dynamic_modifier = { modifier = aot_mp_neglected } }
+			remove_dynamic_modifier = { modifier = aot_mp_neglected }
+		}
+		if = {
+			limit = {
+				check_variable = {
+					var = aot_inf_mp
+					value = 40
+					compare = greater_than_or_equals
+				}
+			}
+			if = {
+				limit = {
+					NOT = { has_dynamic_modifier = { modifier = aot_mp_strong } }
+				}
+				add_dynamic_modifier = { modifier = aot_mp_strong }
+			}
+		}
+		else_if = {
+			limit = { has_dynamic_modifier = { modifier = aot_mp_strong } }
+			remove_dynamic_modifier = { modifier = aot_mp_strong }
+		}
+		if = {
+			limit = {
+				check_variable = {
+					var = aot_inf_mp
+					value = 50
+					compare = greater_than_or_equals
+				}
+			}
+			if = {
+				limit = {
+					NOT = { has_dynamic_modifier = { modifier = aot_mp_dominant } }
+				}
+				add_dynamic_modifier = { modifier = aot_mp_dominant }
+				if = {
+					limit = { is_ai = no }
+					country_event = aot_cadets.15
+				}
+			}
+		}
+		else_if = {
+			limit = { has_dynamic_modifier = { modifier = aot_mp_dominant } }
+			remove_dynamic_modifier = { modifier = aot_mp_dominant }
+		}
+
+		force_update_dynamic_modifier = yes
+	}
+}
