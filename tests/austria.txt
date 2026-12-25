@@ -1,0 +1,2 @@
+# Overrides the vanilla debug test of the same name: it needs a country that does not exist here
+# and writes to error.log every day. See docs/OVERRIDES.md.

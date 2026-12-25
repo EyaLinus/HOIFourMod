@@ -1,5 +1,11 @@
-# Scope: country (any). Vanilla decisions and triggers ask for this event target every day, but only the
-# removed country history sets it. PRC owns no land here, so nothing becomes available.
-aot_set_vanilla_event_targets = {
+# Scope: country (any). Keeps leftover vanilla content quiet, called once at startup.
+aot_silence_vanilla_content = {
+	# Vanilla decisions and triggers ask for this event target every day, but only the removed
+	# country history sets it. PRC owns no land here, so nothing becomes available.
 	PRC = { save_global_event_target_as = WTT_communist_china }
+
+	# These flags mark news events as already shown: NSB_news.200 (Fourth International) and
+	# mtg_news.61 (Second London Naval Treaty). Both fire without any country taking part.
+	set_global_flag = SOV_fourth_international_fired
+	set_global_flag = mtg_61_fired
 }
