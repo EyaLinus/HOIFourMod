@@ -96,6 +96,22 @@ aot_b = { tag = GER }
 
 
 class VanillaListTest(unittest.TestCase):
+    def test_copy_of_vanilla_needs_no_fallback(self):
+        text = """
+technologies = {
+	marines = {
+		on_research_complete = {
+			if = {
+				limit = { has_dlc = "La Resistance" }
+				add_political_power = 5
+			}
+		}
+	}
+}
+"""
+        self.assert_clean({"common/technologies/infantry.txt": text})
+        self.assert_error({"common/technologies/aot_x.txt": text}, "ohne else-Fallback")
+
     def test_lists_name_their_version(self):
         for name in ("effects", "triggers", "modifiers", "scripted_effects", "scripted_triggers", "dlcs"):
             text = (ROOT / "tools" / "vanilla" / f"{name}.txt").read_text(encoding="utf-8")

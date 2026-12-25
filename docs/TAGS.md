@@ -54,7 +54,7 @@ Alle Debug-Events stehen in `events/aot_debug_events.txt`. Jedes System hat dort
 | IDs | System | Issue |
 |---|---|---|
 | aot_debug.1–9 | Gemeinsamer Zustand | #4 |
-| aot_debug.10–19 | Einheiten | #18 |
+| aot_debug.10–19 | Einheiten, Start-Mali | #18, #20 |
 | aot_debug.20–29 | Titanen-Tag und Spawns | #21 |
 | aot_debug.30–39 | Mauern | #22 |
 | aot_debug.40–49 | Druck und Wellen | #24 |

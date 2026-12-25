@@ -1,0 +1,70 @@
+# Paradis under AI control (#20). Holds the gates and stays inside until the outside world opens.
+aot_paradis_holds_the_walls = {
+	allowed = { original_tag = PDS }
+	enable = {
+		NOT = { has_global_flag = aot_basement_reached }
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		country_trigger = { always = yes }
+		priority = 10
+		ordertype = front
+		execute_order = no
+		manual_attack = no
+	}
+	# Two of ten divisions at each gate of Wall Rose, whatever happens elsewhere on the front
+	ai_strategy = {
+		type = put_unit_buffers
+		ratio = 0.8
+		order_id = 1
+		states = {
+			1089
+			1090
+			1091
+			1092
+		}
+		area = africa
+		subtract_invasions_from_need = no
+		subtract_fronts_from_need = no
+	}
+}
+
+# Wall Maria is about to fall, nobody should march out there
+aot_paradis_leaves_maria = {
+	allowed = { original_tag = PDS }
+	enable = {
+		NOT = { has_global_flag = aot_maria_fallen }
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_unit_request
+		state = 1093
+		state = 1094
+		state = 1095
+		state = 1096
+		value = -100
+	}
+}
+
+# 576 cannons by the end of 1936 (#17)
+aot_paradis_arms = {
+	allowed = { original_tag = PDS }
+	enable = {
+		NOT = { has_global_flag = aot_basement_reached }
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = equipment_production_min_factories
+		id = anti_tank
+		value = 6
+	}
+	ai_strategy = {
+		type = equipment_production_min_factories_archetype
+		id = aot_odm_equipment
+		value = 3
+	}
+}
