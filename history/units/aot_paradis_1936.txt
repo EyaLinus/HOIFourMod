@@ -1,0 +1,52 @@
+# Templates only, the starting divisions follow with #20
+division_template = {
+	name = "Garrison"
+	division_names_group = PDS_GAR_01
+
+	regiments = {
+		infantry = { x = 0 y = 0 }
+		infantry = { x = 0 y = 1 }
+		infantry = { x = 0 y = 2 }
+		infantry = { x = 1 y = 0 }
+		infantry = { x = 1 y = 1 }
+		infantry = { x = 1 y = 2 }
+		infantry = { x = 2 y = 0 }
+		infantry = { x = 2 y = 1 }
+		infantry = { x = 2 y = 2 }
+	}
+}
+
+division_template = {
+	name = "Garrison with Cannons"
+	division_names_group = PDS_GAR_01
+
+	regiments = {
+		infantry = { x = 0 y = 0 }
+		infantry = { x = 0 y = 1 }
+		infantry = { x = 0 y = 2 }
+		infantry = { x = 1 y = 0 }
+		infantry = { x = 1 y = 1 }
+		infantry = { x = 1 y = 2 }
+		infantry = { x = 2 y = 0 }
+		infantry = { x = 2 y = 1 }
+		infantry = { x = 2 y = 2 }
+		anti_tank_brigade = { x = 3 y = 0 }
+		anti_tank_brigade = { x = 3 y = 1 }
+	}
+}
+
+division_template = {
+	name = "ODM Division"
+	division_names_group = PDS_ODM_01
+
+	regiments = {
+		aot_odm_infantry = { x = 0 y = 0 }
+		aot_odm_infantry = { x = 0 y = 1 }
+		aot_odm_infantry = { x = 0 y = 2 }
+		aot_odm_infantry = { x = 0 y = 3 }
+		aot_odm_infantry = { x = 1 y = 0 }
+		aot_odm_infantry = { x = 1 y = 1 }
+		aot_odm_infantry = { x = 1 y = 2 }
+		aot_odm_infantry = { x = 1 y = 3 }
+	}
+}

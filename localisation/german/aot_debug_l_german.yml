@@ -9,3 +9,8 @@
  aot_debug.2.a:0 "Schließen"
  aot_debug.2.b:0 "Marley enthüllen"
  aot_debug.2.c:0 "Marley wieder verbergen"
+ aot_debug.10.t:0 "Debug: Einheiten"
+ aot_debug.10.d:0 "Erzeugt Divisionen aus den Vorlagen von Paradis und den Titanen."
+ aot_debug.10.a:0 "Schließen"
+ aot_debug.10.b:0 "Je eine Division jeder Vorlage (Mitras, Südliche Wildnis)"
+ aot_debug.10.c:0 "Kampf in Trost (beginnt den Krieg)"

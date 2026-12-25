@@ -9,3 +9,8 @@
  aot_debug.2.a:0 "Close"
  aot_debug.2.b:0 "Reveal Marley"
  aot_debug.2.c:0 "Hide Marley again"
+ aot_debug.10.t:0 "Debug: Units"
+ aot_debug.10.d:0 "Creates divisions from the templates of Paradis and the Titans."
+ aot_debug.10.a:0 "Close"
+ aot_debug.10.b:0 "One division of every template (Mitras, Southern Wilds)"
+ aot_debug.10.c:0 "Fight in Trost (starts the war)"
