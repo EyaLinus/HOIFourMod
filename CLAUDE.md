@@ -7,7 +7,7 @@ Lies vor der Arbeit: `CONTRIBUTING.md` (Konventionen) und `docs/PIPELINE.md` (Ab
 
 - Du kannst HoI4 **nicht starten**. Deine Prüfung endet bei `python tools/check_mod.py` und der CI.
 - Sag im PR ehrlich, was ungetestet ist. „Checks grün“ heißt nicht „funktioniert im Spiel“.
-- Bei Unsicherheit über Syntax oder Effekte: im HoI4-Wiki (hoi4.paradoxwikis.com, Seiten „Effect“, „Triggers“, „Scopes“) oder in vanilla-Dateien nachsehen, nicht raten. Wenn du nicht nachsehen kannst, schreib es als offenen Punkt in den PR.
+- Bei Unsicherheit über Syntax oder Effekte: im HoI4-Wiki (hoi4.paradoxwikis.com, Seiten „Effect“, „Triggers“, „Scopes“) oder in vanilla-Dateien nachsehen, nicht raten. Gültige Namen stehen in `tools/vanilla/` (grep). Wenn du nicht nachsehen kannst, schreib es als offenen Punkt in den PR.
 
 ## Regeln
 

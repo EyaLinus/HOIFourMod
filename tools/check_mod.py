@@ -8,6 +8,8 @@ Ergänzt CWTools um Fehler, die im Spiel still kaputtgehen:
   * Doppelte Event- und Fokus-IDs, nicht deklarierte Namespaces
   * Mod-Präfix für Namespaces und Fokus-IDs
   * Fehlende Lokalisierung für Events und Fokusse
+  * Erfundene Effekte, Trigger, Modifier und DLC-Namen (siehe check_script.py)
+  * has_dlc-Blöcke ohne else-Fallback
 
 Aufruf:  python tools/check_mod.py [MOD_ROOT]
 Exit 1 bei Fehlern. In GitHub Actions erscheinen Fehler als Annotationen.
@@ -18,7 +20,11 @@ import os
 import re
 import sys
 from collections import defaultdict
+from functools import partial
 from pathlib import Path
+
+from check_script import Reference, ScriptCheck
+from pdx_script import parse
 
 # ---- Projekt-Einstellungen --------------------------------------------------
 MOD_PREFIX = "aot"                 # Präfix für Namespaces, Fokus-IDs, Flags
@@ -202,6 +208,7 @@ def main() -> int:
     root = Path(sys.argv[1] if len(sys.argv) > 1 else ".").resolve()
     ctx = {"event_ids": {}, "focus_ids": {}, "loc_refs": []}
     loc: dict[str, dict[str, str]] = defaultdict(dict)
+    scripts = {}
 
     for d in SCRIPT_DIRS:
         for path in sorted((root / d).rglob("*")):
@@ -217,6 +224,15 @@ def main() -> int:
                 scan_events(rel, text, ctx)
             elif parts[:2] == ("common", "national_focus"):
                 scan_focus(rel, text, ctx)
+            if path.suffix == ".txt":
+                scripts[rel] = parse(text)
+
+    # Erst alle eigenen Definitionen sammeln, dann prüfen
+    reference = Reference(MOD_PREFIX)
+    for rel, tree in scripts.items():
+        reference.add_mod_file(rel, tree)
+    for rel, tree in scripts.items():
+        ScriptCheck(reference, partial(report, "error", rel)).check_file(rel, tree)
 
     for path in sorted((root / "localisation").rglob("*.yml")):
         check_loc(path, root, loc)

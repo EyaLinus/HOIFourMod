@@ -21,7 +21,7 @@ Empfohlen zusätzlich: VS Code mit der Extension **CWTools** (`tboby.cwtools-vsc
 
 `.github/workflows/validate.yml` läuft bei jedem PR:
 
-- **Mod-Checks** (blockierend): Klammern, Encoding, Lokalisierung, doppelte IDs, Präfixe, fehlende Loc-Keys.
+- **Mod-Checks** (blockierend): Klammern, Encoding, Lokalisierung, doppelte IDs, Präfixe, fehlende Loc-Keys, erfundene Effekte/Trigger/Modifier/DLC-Namen, `has_dlc` ohne `else`. Grenzen und Fehlalarme: `tools/vanilla/README.md`.
 - **CWTools** (vorerst nur Hinweise): Scope- und Effekt-Validierung gegen die HoI4-Regeln. Wird blockierend, sobald sich gezeigt hat, dass die Regeln zum aktuellen Patch passen.
 
 ## Stufe 3: Spieltest (lokal)
