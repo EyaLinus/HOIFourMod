@@ -1,0 +1,7 @@
+version="0.1.0"
+tags={
+	"Alternative History"
+	"Gameplay"
+}
+name="AoT Mod (Working Title)"
+supported_version="1.20.*"

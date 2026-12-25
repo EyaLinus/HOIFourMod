@@ -1,0 +1,12 @@
+focus_tree = {
+	id = aot_example_focus_tree
+	country = { factor = 0 }
+	focus = {
+		id = aot_example_focus
+		icon = GFX_goal_generic_construct_civ_factory
+		x = 0
+		y = 0
+		cost = 10
+		completion_reward = { add_political_power = 50 }
+	}
+}

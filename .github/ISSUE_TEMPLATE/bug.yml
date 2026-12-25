@@ -1,0 +1,26 @@
+name: Bug
+description: Etwas funktioniert im Spiel nicht
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: Was passiert?
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: So reproduzierbar
+      description: Land, Datum, Konsolenbefehle
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Mod-Version / Commit und HoI4-Version
+  - type: textarea
+    id: log
+    attributes:
+      label: Auszug aus error.log
+      render: text

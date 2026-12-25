@@ -1,0 +1,9 @@
+add_namespace = foo
+country_event = {
+	id = foo.1
+	title = foo.1.t
+	option = { name = "quoted" }
+
+country_event = {
+	id = aot_x.1
+}
