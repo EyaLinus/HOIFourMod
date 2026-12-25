@@ -6,9 +6,8 @@
 | `common/bookmarks/` (ganzer Ordner, `replace_path`) | Nur Paradis soll zur Wahl stehen (#8) | 1.20.2.1 |
 | `history/states/` (ganzer Ordner, `replace_path`) | Marley besitzt die ganze Welt außer Paradis; reale Kernländer, Ansprüche und datierte Besitzwechsel entfallen (#9) | 1.20.2.1 |
 | `history/states/543-Madagascar.txt` | Übergang: gehört Paradis. Wird von #14 ersetzt | 1.20.2.1 |
-| `common/national_focus/` (81 leere Dateien) | Kein Länder-Fokusbaum mehr (#6) | 1.20.2.1 |
-| `common/decisions/` (84 leere Dateien) | Keine Länder-Entscheidungen mehr (#6) | 1.20.2.1 |
-| `common/decisions/categories/` (ganzer Ordner, `replace_path`) | Eigene Liste der Kategorien, siehe unten (#6) | 1.20.2.1 |
+| `common/decisions/categories/00_decision_categories.txt` | Sperrt Entscheidungen mit Bezug zur echten Welt, siehe unten (#6) | 1.20.2.1 |
+| `common/decisions/categories/00_formable_categories.txt` | Sperrt alle formbaren Nationen (#6) | 1.20.2.1 |
 
 Die Dateien `history/countries/* - vanilla stub.txt` enthalten nur die Hauptstadt. Ohne sie stürzt das Spiel beim Laden ab, weil `replace_path` alle vanilla-Länder leert (getestet in #8). Nach einem HoI4-Patch neu erzeugen: `python tools/build_country_stubs.py "<HoI4-Installationsordner>"`.
 
@@ -18,21 +17,19 @@ Achtung: Küstenprovinzen nie in einen anderen State verschieben, ohne `map/buil
 
 ## Abgeschaltete vanilla-Inhalte
 
-Zwei Methoden:
+Die vanilla-Länder besitzen seit #9 kein Land mehr und existieren damit nicht. Ihre Fokusbäume, Entscheidungen und Events bleiben als Dateien geladen, sind aber an ihre Tags gebunden und für Paradis, Marley und die Titanen unerreichbar. Überschrieben wird nur, was die Länder des Mods sonst sehen könnten.
 
-- **Leere Dateien:** Der Mod legt eine Datei mit demselben Namen an, die nur einen Kommentar enthält. HoI4 lädt dann diese statt der vanilla-Datei. Gilt für Ordner, in denen Generisches bleiben soll. So müssen keine Spieldateien von Paradox ins Repo. Angelegt werden sie von `tools/stub_vanilla.py`, dort steht auch die Liste der Dateien, die bleiben.
-- **`replace_path`:** Der ganze vanilla-Ordner fällt weg. Gilt, wenn daraus nichts gebraucht wird.
+**Fokusbäume und Entscheidungen nicht löschen.** Rund 470 andere vanilla-Dateien (Figuren, Ideen, Rüstungsfirmen, Texte) verweisen darauf. Im Test füllte das Löschen `error.log` mit 33.000 Zeilen, und das Spiel stürzte reproduzierbar in den ersten Januartagen 1936 ab.
 
-Nach jedem HoI4-Patch `python tools/stub_vanilla.py "<HoI4-Ordner>"` ausführen. Neue Länderdateien von Paradox werden dabei gemeldet und abgeschaltet.
+Nach jedem HoI4-Patch `python tools/vanilla_reachable.py "<HoI4-Ordner>" decisions` ausführen. Es listet alle Entscheidungen, die ein Land des Mods noch erreichen kann. Neue mit Bezug zur echten Welt über ihre Kategorie sperren.
 
 ### Fokusbäume und Entscheidungen (#6)
 
-| Bereich | Bleibt | Weg |
+| Bereich | Bleibt nutzbar | Gesperrt oder unerreichbar |
 |---|---|---|
-| Fokusbäume | `generic.txt` (generischer Baum für jedes Land ohne eigenen), `00_titlebar_styles.txt` | alle Länder- und geteilten Bäume |
+| Fokusbäume | `generic.txt`, der generische Baum für jedes Land ohne eigenen | alle Länder- und geteilten Bäume, über ihre Tags |
 | Dauerfokusse | alle, sie sind generisch | nichts |
-| Entscheidungen | Propaganda, Kriegsmaßnahmen, politische Aktionen, Wirtschaft, Ideologie-Wechsel, Krisen, Demobilisierung, Exilregierungen, Einfluss auf Subjects | alle Länderdateien, Rohstoffsuche (hätte Paradis den vanilla-Gummi auf Madagaskar angeboten), Flottenverträge, Formables, Agenten-Anwerbung nach Kontinenten, ausländische Rüstungsfirmen, Debug-Liste |
-| Kategorien | nur die für die Entscheidungen oben | alle anderen |
-| Gesetze | alle, sie liegen in `common/ideas/` und sind nicht betroffen | nichts |
+| Entscheidungen | Propaganda, Kriegsmaßnahmen, politische Aktionen, Wirtschaft, Ideologie-Wechsel, Krisen, Demobilisierung, Exilregierungen, Einfluss auf Subjects | per Tag: alle Länder-Entscheidungen. Per Kategorie: Rohstoffsuche (hätte Paradis den vanilla-Gummi auf Madagaskar angeboten), Flottenverträge, NATO, Suez- und Panamakanal, Burmastraße, Schiffskäufe, Agenten-Anwerbung nach Kontinenten, ausländische Rüstungsfirmen, formbare Nationen, Debug-Liste |
+| Gesetze | alle, sie liegen in `common/ideas/` | nichts |
 
-`_generic_decisions.txt` bleibt vanilla, enthält aber auch Suez- und Panamakanal, Burmastraße und Schiffskäufe bei vanilla-Ländern. Deren Kategorien sind in `aot_decision_categories.txt` mit `always = no` gesperrt.
+Gesperrte Kategorien stehen mit `always = no` in den beiden überschriebenen Dateien. Die Kategorien müssen definiert bleiben, weil die vanilla-Entscheidungen sie benutzen.

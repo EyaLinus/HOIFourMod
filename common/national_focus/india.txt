@@ -1,1 +1,0 @@
-# Switched off on purpose, see docs/OVERRIDES.md. Written by tools/stub_vanilla.py
