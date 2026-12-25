@@ -4,8 +4,8 @@
 Baut die Insel mit generate.py, verteilt die Seeprovinzen vor der neuen Küste neu und schreibt
 alle Dateien, die Provinzen und States kennen: provinces.bmp, definition.csv, unitstacks.txt,
 buildings.txt, supply_nodes.txt, railways.txt, Strategic Region, history/states, Namen in EN und
-DE und die Übersicht docs/PARADIS_MAP.md. Heightmap, Terrain- und Flussbilder folgen mit #15.
-Danach dieses Skript noch einmal ausführen, weil die Positionen ihre Höhe aus der Heightmap lesen.
+DE und die Übersicht docs/PARADIS_MAP.md. Höhen, Texturen, Flüsse, Bäume und Farbkarte zeichnet
+graphics.py, bevor die Positionen ihre Höhe aus der neuen Heightmap lesen.
 
 Aufruf: python tools/paradis_map/export.py HOI4_ORDNER [--out MOD_ORDNER]
 Braucht: pip install -r tools/paradis_map/requirements.txt
@@ -23,6 +23,7 @@ from scipy import ndimage as ndi
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import layout  # noqa: E402
+from graphics import Graphics  # noqa: E402
 from generate import FOUR, SEA, STEPS, Generator, MapError, crossings, read_vanilla, smooth_noise  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -121,7 +122,9 @@ class Exporter:
         self.assign_states()
         self.assign_terrain()
         self.find_railways()
-        self.read_heights()
+        graphics = Graphics(self).run()
+        self.heights = graphics.images["heightmap"].px
+        self.to_river = ndi.distance_transform_edt(~graphics.rivers)
 
         self.write_definition()
         self.write_image()
@@ -367,15 +370,6 @@ class Exporter:
             self.railways.append([stops[0]] + [p for a, b in zip(stops, stops[1:]) for p in route(a, b)[1:]])
 
     # -------- 3. Positionen
-    def read_heights(self):
-        path = next(p for p in (self.out / "map/heightmap.bmp", self.map / "heightmap.bmp") if p.exists())
-        raw = path.read_bytes()
-        start, width, height = (int.from_bytes(raw[o:o + 4], "little", signed=True) for o in (10, 18, 22))
-        if raw[:2] != b"BM" or raw[28] != 8 or (height, width) != self.ids.shape:
-            raise MapError(f"{path.name} hat ein unerwartetes Format")
-        stride = (width + 3) // 4 * 4
-        self.heights = np.frombuffer(raw, np.uint8, stride * height, start).reshape(height, stride)[::-1, :width]
-
     def spot(self, x, y, turn):
         """Position im Format der Kartendateien: x, Höhe, y von unten, Drehung."""
         rows, cols = self.ids.shape
@@ -453,9 +447,18 @@ class Exporter:
                 rows.append(f"{pid};20;{self.spot(*water, turn)};1.02")
         write(self.out / "map/unitstacks.txt", "\n".join(rows) + "\n", "latin-1")
 
+    def bunker_spot(self, pid):
+        """Weit weg vom Fluss, aber nicht am Rand der Provinz: Der Bunker ist mehrere Pixel breit."""
+        m, ox, oy = self.mask(pid)
+        room = np.minimum(self.to_river, 2 * ndi.distance_transform_edt(np.pad(m, 1))[1:-1, 1:-1])
+        y, x = np.unravel_index(np.where(m, room, -1).argmax(), m.shape)
+        return x + ox + .5, y + oy + .5
+
     def random_inside(self, pid):
         m, ox, oy = self.mask(pid)
         core = ndi.binary_erosion(m, FOUR)
+        if (core & (self.to_river >= 2)).any():         # Gebäude nicht in den Fluss stellen
+            core &= self.to_river >= 2
         y, x = self.rng.choice(np.argwhere(core if core.any() else m))
         return x + ox + .5, y + oy + .5
 
@@ -475,7 +478,8 @@ class Exporter:
             places = [(b, large[k % len(large)]) for b, n in PER_STATE.items() for k in range(n)]
             places += [(b, p) for p in land for b in PER_PROVINCE]
             for b, p in places:
-                rows.append(f"{sid};{b};{self.spot(*self.random_inside(p), self.rng.uniform(0, 6.28))};0")
+                place = self.bunker_spot(p) if b == "bunker" else self.random_inside(p)
+                rows.append(f"{sid};{b};{self.spot(*place, self.rng.uniform(0, 6.28))};0")
             for k, p in enumerate(p for p in land if self.coastal(p)):
                 shore, water, sea, turn = self.shore(p)
                 rows += [f"{sid};{b};{self.spot(*shore, turn)};0" for b in PER_COAST + ("dockyard",) * (k == 0)]

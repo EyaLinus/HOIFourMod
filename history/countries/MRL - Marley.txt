@@ -1,4 +1,4 @@
-# Backdrop until MVP-46, the restrictions follow with #10. Nothing here may give away the
+# Backdrop until MVP-46, all restrictions are in aot_frozen_world_idea. Nothing here may give away the
 # name "Marley" before the basement (docs/lore.md).
 capital = 275
 
@@ -10,6 +10,7 @@ add_ideas = {
 	disarmed_nation
 	undisturbed_isolation
 	closed_economy
+	aot_frozen_world_idea
 }
 
 set_politics = {

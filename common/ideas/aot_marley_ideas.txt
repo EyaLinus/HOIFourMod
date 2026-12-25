@@ -1,0 +1,42 @@
+ideas = {
+	country = {
+		# Keeps the world outside of Paradis a mere backdrop. All locks of MRL are here, the AI
+		# part is in common/ai_strategy/aot_marley.txt. MVP-46 replaces both.
+		aot_frozen_world_idea = {
+			picture = generic_neutrality_drift_bonus
+
+			allowed = { always = no }
+			allowed_civil_war = { always = no }
+			removal_cost = -1
+
+			rule = {
+				can_not_declare_war = yes
+				can_create_factions = no
+				can_join_factions = no
+				can_send_volunteers = no
+				can_guarantee_other_ideologies = no
+				can_boost_other_ideologies = no
+				can_force_government = no
+				can_puppet = no
+				can_access_market = no
+			}
+
+			modifier = {
+				# No political power means no paid decisions, laws, advisors or diplomacy.
+				# Below -1 because stability above 50% gives small bonuses to it and to production.
+				political_power_factor = -1.1
+				research_speed_factor = -1
+				industrial_capacity_factory = -2
+				industrial_capacity_dockyard = -2
+				production_speed_buildings_factor = -1
+				conscription_factor = -1
+
+				# Nobody can trade with or justify a war against these lands
+				min_export = -1
+				trade_opinion_factor = -1
+				generate_wargoal_tension_against = 1
+				enemy_justify_war_goal_time = 100
+			}
+		}
+	}
+}

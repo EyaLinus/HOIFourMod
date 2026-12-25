@@ -1,0 +1,240 @@
+# The AI half of the locks on MRL, see aot_frozen_world_idea. Active as long as the idea is.
+aot_marley_stays_home = {
+	allowed = { original_tag = MRL }
+	enable = { has_idea = aot_frozen_world_idea }
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = ai_wanted_divisions_factor
+		value = -100
+	}
+	ai_strategy = {
+		type = intelligence_agency_usable_factories
+		value = -100
+	}
+	ai_strategy = {
+		type = pp_spend_amount
+		id = decision
+		value = -100
+	}
+	# Sea around Paradis
+	ai_strategy = {
+		type = naval_avoid_region
+		id = 181
+		value = 1000
+	}
+}
+
+aot_marley_ignores_paradis = {
+	allowed = { original_tag = MRL }
+	enable = { has_idea = aot_frozen_world_idea }
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = conquer
+		id = PDS
+		value = -1000
+	}
+	ai_strategy = {
+		type = antagonize
+		id = PDS
+		value = -1000
+	}
+	ai_strategy = {
+		type = invade
+		id = PDS
+		value = -1000
+	}
+	ai_strategy = {
+		type = influence
+		id = PDS
+		value = -1000
+	}
+	ai_strategy = {
+		type = protect
+		id = PDS
+		value = -1000
+	}
+	ai_strategy = {
+		type = send_volunteers_desire
+		id = PDS
+		value = -1000
+	}
+	ai_strategy = {
+		type = send_lend_lease_desire
+		id = PDS
+		value = -1000
+	}
+	ai_strategy = {
+		type = equipment_market_trade_desire
+		id = PDS
+		value = -1000
+	}
+	ai_strategy = {
+		type = diplo_action_acceptance
+		id = PDS
+		target = military_access
+		value = -1000
+	}
+	ai_strategy = {
+		type = diplo_action_acceptance
+		id = PDS
+		target = docking_rights
+		value = -1000
+	}
+	ai_strategy = {
+		type = diplo_action_acceptance
+		id = PDS
+		target = join_allies
+		value = -1000
+	}
+	ai_strategy = {
+		type = diplo_action_acceptance
+		id = PDS
+		target = call_allies
+		value = -1000
+	}
+	ai_strategy = {
+		type = diplo_action_acceptance
+		id = PDS
+		target = guarantee
+		value = -1000
+	}
+	ai_strategy = {
+		type = diplo_action_desire
+		id = PDS
+		target = military_access
+		value = -1000
+	}
+	ai_strategy = {
+		type = diplo_action_desire
+		id = PDS
+		target = docking_rights
+		value = -1000
+	}
+	ai_strategy = {
+		type = diplo_action_desire
+		id = PDS
+		target = join_allies
+		value = -1000
+	}
+	ai_strategy = {
+		type = diplo_action_desire
+		id = PDS
+		target = call_allies
+		value = -1000
+	}
+	ai_strategy = {
+		type = diplo_action_desire
+		id = PDS
+		target = guarantee
+		value = -1000
+	}
+}
+
+aot_marley_ignores_titans = {
+	allowed = { original_tag = MRL }
+	enable = { has_idea = aot_frozen_world_idea }
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = conquer
+		id = TTN
+		value = -1000
+	}
+	ai_strategy = {
+		type = antagonize
+		id = TTN
+		value = -1000
+	}
+	ai_strategy = {
+		type = invade
+		id = TTN
+		value = -1000
+	}
+	ai_strategy = {
+		type = influence
+		id = TTN
+		value = -1000
+	}
+	ai_strategy = {
+		type = protect
+		id = TTN
+		value = -1000
+	}
+	ai_strategy = {
+		type = send_volunteers_desire
+		id = TTN
+		value = -1000
+	}
+	ai_strategy = {
+		type = send_lend_lease_desire
+		id = TTN
+		value = -1000
+	}
+	ai_strategy = {
+		type = equipment_market_trade_desire
+		id = TTN
+		value = -1000
+	}
+	ai_strategy = {
+		type = diplo_action_acceptance
+		id = TTN
+		target = military_access
+		value = -1000
+	}
+	ai_strategy = {
+		type = diplo_action_acceptance
+		id = TTN
+		target = docking_rights
+		value = -1000
+	}
+	ai_strategy = {
+		type = diplo_action_acceptance
+		id = TTN
+		target = join_allies
+		value = -1000
+	}
+	ai_strategy = {
+		type = diplo_action_acceptance
+		id = TTN
+		target = call_allies
+		value = -1000
+	}
+	ai_strategy = {
+		type = diplo_action_acceptance
+		id = TTN
+		target = guarantee
+		value = -1000
+	}
+	ai_strategy = {
+		type = diplo_action_desire
+		id = TTN
+		target = military_access
+		value = -1000
+	}
+	ai_strategy = {
+		type = diplo_action_desire
+		id = TTN
+		target = docking_rights
+		value = -1000
+	}
+	ai_strategy = {
+		type = diplo_action_desire
+		id = TTN
+		target = join_allies
+		value = -1000
+	}
+	ai_strategy = {
+		type = diplo_action_desire
+		id = TTN
+		target = call_allies
+		value = -1000
+	}
+	ai_strategy = {
+		type = diplo_action_desire
+		id = TTN
+		target = guarantee
+		value = -1000
+	}
+}

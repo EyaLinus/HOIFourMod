@@ -11,6 +11,7 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(ROOT / "tools"), str(ROOT / "tools" / "paradis_map"), str(ROOT / "tools" / "tests")]
+import graphics  # noqa: E402
 import layout  # noqa: E402
 from export import HEADER, Exporter  # noqa: E402
 from generate import MapError  # noqa: E402
@@ -22,6 +23,20 @@ from validate import Validator  # noqa: E402
 TILE = 40                       # Kantenlänge der erfundenen Seeprovinzen
 PORT = (3665, 1735)             # Hafen der Nachbarinsel, Blick nach Westen
 ISLAND_STATE, FAR_STATE = 1, 2
+
+
+def write_images(shape, folder):
+    """Einfarbige Kartenbilder in den Größen, die das Spiel benutzt."""
+    rows, cols = shape
+    for name, size, value in (("heightmap", shape, 89), ("terrain", shape, 15), ("rivers", shape, 254),
+                              ("cities", shape, 15), ("trees", (rows * 3 // 10, cols * 3 // 10), 0),
+                              ("world_normal", (rows // 2, cols // 2, 3), 128)):
+        Image.fromarray(np.full(size, value, np.uint8)).save(folder / f"{name}.bmp")
+    header = bytearray(128)
+    header[:4] = b"DDS "
+    header[12:20] = np.array([rows // 2, cols // 2], "<u4").tobytes()
+    (folder / "terrain").mkdir()
+    (folder / graphics.COLORMAP).write_bytes(header + bytes([140, 100, 80, 0]) * (rows * cols // 4))
 
 
 def make_game(cfg, folder):
@@ -47,7 +62,7 @@ def make_game(cfg, folder):
     for sub in ("map/strategicregions", "history/states"):
         (folder / sub).mkdir(parents=True)
     write_map(ids, folder)
-    Image.fromarray(np.full(ids.shape, 100, np.uint8)).save(folder / "map/heightmap.bmp")
+    write_images(ids.shape, folder / "map")
     (folder / "map/definition.csv").write_text("".join(
         f"{p};{';'.join(map(str, colour(p)))};{kinds[p]};{str(kinds[p] == 'land').lower()};plains;"
         f"{int(p > 0 and kinds[p] == 'land')}\n" for p in sorted(kinds)))
