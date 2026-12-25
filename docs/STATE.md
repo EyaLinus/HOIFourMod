@@ -1,0 +1,47 @@
+# Gemeinsamer Zustand: Variablen und Flags
+
+Hier steht jede Variable und jedes Flag, das mehr als ein Feature liest oder schreibt. Neue Einträge kommen im selben PR dazu, der sie einführt. Werte, die nur ein Feature intern braucht, gehören nicht hierher.
+
+„angelegt“ heißt, `aot_init_shared_state` setzt den Startwert. „reserviert“ heißt, nur der Name steht fest, und das genannte Issue führt ihn ein.
+
+## Variablen
+
+| Variable | Scope | Bereich | Startwert | Bedeutung | Issue | Stand |
+|---|---|---|---|---|---|---|
+| `aot_wall_maria` | PDS | 0–100 | 100 | Integrität Wall Maria | #22 | angelegt |
+| `aot_wall_rose` | PDS | 0–100 | 100 | Integrität Wall Rose | #22 | angelegt |
+| `aot_wall_sina` | PDS | 0–100 | 100 | Integrität Wall Sina | #22 | angelegt |
+| `aot_knowledge` | PDS | 0–100 | 0 | Wissen über Titanen und Außenwelt | MVP-28 | angelegt |
+| `aot_titan_pressure` | State | 0–100 | 0 (nicht gesetzt) | Druck der Titanen auf diesen Grenz-State | #24 | reserviert |
+| `aot_inf_scout` | PDS | 0–100 | 15 | Einfluss Survey Corps | #32 | angelegt |
+| `aot_inf_garrison` | PDS | 0–100 | 30 | Einfluss Garrison | #32 | angelegt |
+| `aot_inf_mp` | PDS | 0–100 | 30 | Einfluss Military Police | #32 | angelegt |
+| `aot_inf_nobility` | PDS | 0–100 | 25 | Einfluss des Adels | #32 | angelegt |
+| `aot_cadet_contingents` | PDS | 0–3, ganzzahlig | 0 | Noch nicht vergebene Kontingente des laufenden Abschlusses | #32 | angelegt |
+
+Startwerte der Mauern und des Wissens sind Platzhalter. Die Einfluss-Werte kommen aus #32 und sind im Spiel ungetestet.
+
+### Regeln
+
+- Die vier `aot_inf_*` ergeben zusammen immer 100. Wer einen Wert erhöht, senkt im selben Effekt einen anderen. Während ein Abschluss läuft (`aot_cadet_contingents` über 0) dürfen sie kurz darunter liegen.
+- `aot_clamp_shared_state` hält nur den Bereich 0–100 ein. Es repariert die Summe **nicht**.
+- Nach jeder Änderung an Mauern oder Wissen `aot_clamp_shared_state` aufrufen, nach einer Änderung am Druck `aot_clamp_titan_pressure` im State-Scope.
+- Nicht gesetzte Variablen zählen in HoI4 als 0. Deshalb muss `aot_titan_pressure` nicht in jedem State angelegt werden.
+
+## Flags
+
+| Flag | Art | Gesetzt wenn | Issue | Stand |
+|---|---|---|---|---|
+| `aot_shared_state_ready` | Country (PDS) | Startwerte wurden gesetzt; verhindert ein zweites Setzen | #4 | angelegt |
+| `aot_maria_fallen` | Global | Wall Maria ist an die Titanen gefallen | #22, #23 | reserviert |
+| `aot_basement_reached` | Global | „The Basement“ ist abgeschlossen; erst danach können Rose und Sina durch Integrität 0 fallen | #22, MVP-41 | reserviert |
+
+## Gemeinsame Dateien
+
+| Datei | Inhalt |
+|---|---|
+| `common/on_actions/aot_on_actions.txt` | Einziger Einstieg für `on_startup`, monatliche Pulse und andere on_actions des Mods |
+| `common/scripted_effects/aot_shared_effects.txt` | Effekte, die mehrere Features nutzen |
+| `events/aot_debug_events.txt` | Debug-Events, Nummernkreise in `docs/TAGS.md` |
+
+Effekte, die nur ein Feature braucht, kommen in eine eigene Datei `common/scripted_effects/aot_<thema>_effects.txt`. In die gemeinsamen Dateien kommt dann nur der Aufruf.
