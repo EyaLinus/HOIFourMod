@@ -12,7 +12,7 @@ Die Mauern sind die wichtigste Ressource von Paradis. Der Spieler hält ihre Int
 ## Ablauf
 
 1. Jede Mauer hat eine Integrität von 0 bis 100 (`aot_wall_maria`, `aot_wall_rose`, `aot_wall_sina`).
-2. `on_monthly_PDS` gibt jeder stehenden Mauer 2 Punkte, ab `aot_inf_garrison` 40 sind es 4, unter 15 nur 1.
+2. `on_monthly_PDS` gibt jeder stehenden Mauer 2 Punkte, ab `aot_inf_garrison` 40 sind es 4, unter 15 nur 1. Der Fokus „Masons of the Walls“ (`aot_pds_wall_masons`) legt 1 Punkt drauf.
 3. Die Decision „Repair Wall …“ kostet 50 politische Macht und 5.000 Manpower und bringt nach 30 Tagen 15 Punkte. Je Mauer läuft eine zur gleichen Zeit.
 4. Maria fällt bei 0. Rose und Sina bleiben bei 0 stehen, bis `aot_basement_reached` gesetzt ist.
 5. Drei Tage nach einem Durchbruch erscheint `aot_walls.1` (Flüchtlinge).
@@ -38,7 +38,7 @@ Ein Durchbruch wirkt sofort und nur einmal je Mauer:
 
 - Das Südtor der Mauer verliert seine Festung: Shiganshina, Trost oder Ehrmich.
 - Alle Divisionen von Paradis im Ring stehen danach im nächsten inneren Ring, Divisionen der Titanen bleiben. Wer den Truppen Zeit geben will, löst den Durchbruch später aus.
-- Die Hälfte der Einwohner zieht mit, `aot_refugees` steigt um dieselbe Zahl in Tausend.
+- Die Hälfte der Einwohner zieht mit, `aot_refugees` steigt um dieselbe Zahl in Tausend. Bei Maria ändert die Story die Zahl danach um +60 oder -100, siehe `aot_shiganshina.md`.
 - Der Ring samt seinen vier Districts geht an TTN. Paradis behält die Cores. Der Mauer-State folgt von selbst über `force_link_ownership_to`.
 - Bei Sina bleibt Mitras übrig.
 

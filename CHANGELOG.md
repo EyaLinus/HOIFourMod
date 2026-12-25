@@ -21,3 +21,4 @@
 - Startarmee für Paradis: acht Garrison-Divisionen an den Toren von Wall Rose, zwei ODM-Divisionen als Reserve, Produktion ab Tag 1
 - Start-Mali für Paradis in Stufen, die Fokusse abbauen. Panzer, Marine, Luftwaffe, vanilla-Special-Forces und Bahnbau sind gesperrt
 - Titanen-Druck je Tor von Wall Rose senkt Industrie und Rekruten. Fünf Angriffswellen bis August 1937, jede mit 14 Tagen Vorwarnung, einem Ziel-Tor und höchstens 30 Tagen Dauer
+- Fokusbaum für Paradis mit dem ersten Ast „Defense“: neun Fokusse zu Mauern, Garnison und Flüchtlingen bauen alle Start-Mali ab, einer bringt die dritte ODM-Division

@@ -1,0 +1,66 @@
+# Fall of Shiganshina (#23). Design and numbers: docs/events/aot_shiganshina.md
+
+# Scope: country (PDS), once from on_startup
+aot_schedule_shiganshina = {
+	country_event = {
+		id = aot_shiganshina.1
+		days = 2
+	}
+}
+
+# Scope: country (PDS). The breach moves half of the people. The first choice moves some more
+# or keeps some out. States and aot_refugees must change by the same number.
+aot_fall_of_maria = {
+	aot_breach_wall_maria = yes
+	if = {
+		limit = { has_country_flag = aot_fall_people_first }
+		1099 = { add_manpower = 15000 }
+		1100 = { add_manpower = 15000 }
+		1101 = { add_manpower = 15000 }
+		1102 = { add_manpower = 15000 }
+		add_to_variable = { aot_refugees = 60 }
+	}
+	else_if = {
+		limit = { has_country_flag = aot_fall_rose_sealed }
+		1099 = { add_manpower = -25000 }
+		1100 = { add_manpower = -25000 }
+		1101 = { add_manpower = -25000 }
+		1102 = { add_manpower = -25000 }
+		subtract_from_variable = { aot_refugees = 100 }
+	}
+	country_event = {
+		id = aot_shiganshina.3
+		days = 7
+	}
+}
+
+# Scope: country (PDS). The four influences must still add up to 100 afterwards.
+aot_fall_nobility_loses_to_scouts = {
+	if = {
+		limit = {
+			check_variable = {
+				var = aot_inf_nobility
+				value = 5
+				compare = greater_than_or_equals
+			}
+		}
+		subtract_from_variable = { aot_inf_nobility = 5 }
+		add_to_variable = { aot_inf_scout = 5 }
+		aot_update_branch_status = yes
+	}
+}
+
+aot_fall_garrison_loses_to_mp = {
+	if = {
+		limit = {
+			check_variable = {
+				var = aot_inf_garrison
+				value = 5
+				compare = greater_than_or_equals
+			}
+		}
+		subtract_from_variable = { aot_inf_garrison = 5 }
+		add_to_variable = { aot_inf_mp = 5 }
+		aot_update_branch_status = yes
+	}
+}

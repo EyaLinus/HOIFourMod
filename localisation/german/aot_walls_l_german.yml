@@ -1,6 +1,8 @@
 ﻿l_german:
  aot_walls_category:0 "Die Mauern"
- aot_walls_category_desc:0 "Drei Mauern stehen zwischen den Menschen und den Titanen. Ihre Integrität reicht von 0 bis 100.\n\nMauer Maria: [?aot_wall_maria|Y0] - [GetAotWallMariaStatus]\nMauer Rose: [?aot_wall_rose|Y0] - [GetAotWallRoseStatus]\nMauer Sina: [?aot_wall_sina|Y0] - [GetAotWallSinaStatus]\n\n[GetAotWallUpkeep]"
+ aot_walls_category_desc:0 "Drei Mauern stehen zwischen den Menschen und den Titanen. Ihre Integrität reicht von 0 bis 100.\n\nMauer Maria: [?aot_wall_maria|Y0] - [GetAotWallMariaStatus]\nMauer Rose: [?aot_wall_rose|Y0] - [GetAotWallRoseStatus]\nMauer Sina: [?aot_wall_sina|Y0] - [GetAotWallSinaStatus]\n\n[GetAotWallUpkeep][GetAotWallMasons]"
+ aot_wall_masons_active:0 " Die Maurer an den Toren schaffen §G1§! Punkt mehr."
+ aot_wall_masons_none:0 ""
  aot_wall_status_sound:0 "§GSteht§!"
  aot_wall_status_damaged:0 "§YSchwer beschädigt§!"
  aot_wall_status_fallen:0 "§RGefallen§!"
@@ -20,4 +22,4 @@
  aot_walls.1.d_rose:0 "Die Mauer Rose ist verloren. Die Straßen zur Mauer Sina sind voller Menschen, und viele von ihnen fliehen zum zweiten Mal.\n\nDie inneren Distrikte wurden nie für so viele gebaut. Die Tore bleiben offen, aber niemand weiß, wie lange das Brot reicht."
  aot_walls.1.d_sina:0 "Die letzte Mauer ist verloren. Wer noch lebt, drängt sich in Mitras, Adlige neben Bauern.\n\nHinter diesem Tor gibt es kein weiteres."
  aot_walls.1.a:0 "Lasst sie herein."
- aot_walls_refugees_tt:0 "Die Hälfte der Menschen aus dem verlorenen Ring hat den nächsten erreicht. Flüchtlinge bisher: §Y[?aot_refugees|0]§! Tausend."
+ aot_walls_refugees_tt:0 "Die Überlebenden aus dem verlorenen Ring haben den nächsten erreicht. Flüchtlinge bisher: §Y[?aot_refugees|0]§! Tausend."
