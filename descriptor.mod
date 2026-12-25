@@ -5,4 +5,6 @@ tags={
 }
 name="AoT Mod (Working Title)"
 supported_version="1.20.*"
+replace_path="history/countries"
+replace_path="common/bookmarks"
 replace_path="common/decisions/categories"

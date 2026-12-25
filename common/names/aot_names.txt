@@ -1,0 +1,59 @@
+# Random officers. Invented, no canon characters.
+PDS = {
+	male = {
+		names = {
+			Albrecht Anton Bernd Dieter Emil Ernst Felix Georg Gustav Heinz Jakob Klaus Konrad Lorenz Ludwig Moritz Oskar Ruprecht Theo Wilhelm
+		}
+	}
+	female = {
+		names = {
+			Adele Clara Elsa Frida Greta Helene Ida Johanna Klara Lotte Martha Rosa
+		}
+	}
+	surnames = {
+		Adler Berg Brandt Eckert Falk Graf Hartmann Keller Kraus Lang Lindner Maurer Neumann Richter Schreiber Stein Vogel Wagner Weiss Ziegler
+	}
+	callsigns = {
+		Adler Berg Brandt Eckert Falk Graf Hartmann Keller Kraus Lang Lindner Maurer Neumann Richter Schreiber Stein Vogel Wagner Weiss Ziegler
+	}
+}
+
+# Must not hint at Marley, see docs/lore.md
+MRL = {
+	male = {
+		names = {
+			"Unknown" "Unnamed" "Nameless" "Distant" "Foreign" "Veiled" "Silent" "Hidden" "Faceless" "Obscure" "Remote" "Shrouded"
+		}
+	}
+	female = {
+		names = {
+			"Unknown" "Unnamed" "Nameless" "Distant" "Foreign" "Veiled" "Silent" "Hidden" "Faceless" "Obscure" "Remote" "Shrouded"
+		}
+	}
+	surnames = {
+		"Officer" "Commander" "Captain" "Colonel" "Major" "Marshal" "Stranger" "Envoy" "Observer" "Figure"
+	}
+	callsigns = {
+		"Officer" "Commander" "Captain" "Colonel" "Major" "Marshal" "Stranger" "Envoy" "Observer" "Figure"
+	}
+}
+
+TTN = {
+	male = {
+		names = {
+			"Grinning" "Crawling" "Silent" "Staring" "Wandering" "Gaunt" "Bearded" "Hunched" "Hungry" "Lumbering" "Sleeping" "Laughing"
+		}
+	}
+	female = {
+		names = {
+			"Grinning" "Crawling" "Silent" "Staring" "Wandering" "Gaunt" "Bearded" "Hunched" "Hungry" "Lumbering" "Sleeping" "Laughing"
+		}
+	}
+	surnames = {
+		"Titan" "Giant" "Wanderer" "Devourer" "Stalker" "Runner" "Climber" "Crawler" "Brute" "Hulk"
+	}
+	callsigns = {
+		"Titan" "Giant" "Wanderer" "Devourer" "Stalker" "Runner" "Climber" "Crawler" "Brute" "Hulk"
+	}
+}
+

@@ -1,0 +1,71 @@
+# Placeholder art, see docs/ASSET_CREDITS.md
+spriteTypes = {
+	spriteType = {
+		name = "GFX_portrait_aot_king_fritz"
+		texturefile = "gfx/leaders/aot/aot_king_fritz.tga"
+	}
+	spriteType = {
+		name = "GFX_portrait_aot_king_fritz_small"
+		texturefile = "gfx/leaders/aot/aot_king_fritz_small.tga"
+	}
+	spriteType = {
+		name = "GFX_portrait_aot_dot_pixis"
+		texturefile = "gfx/leaders/aot/aot_dot_pixis.tga"
+	}
+	spriteType = {
+		name = "GFX_portrait_aot_dot_pixis_small"
+		texturefile = "gfx/leaders/aot/aot_dot_pixis_small.tga"
+	}
+	spriteType = {
+		name = "GFX_portrait_aot_erwin_smith"
+		texturefile = "gfx/leaders/aot/aot_erwin_smith.tga"
+	}
+	spriteType = {
+		name = "GFX_portrait_aot_erwin_smith_small"
+		texturefile = "gfx/leaders/aot/aot_erwin_smith_small.tga"
+	}
+	spriteType = {
+		name = "GFX_portrait_aot_levi"
+		texturefile = "gfx/leaders/aot/aot_levi.tga"
+	}
+	spriteType = {
+		name = "GFX_portrait_aot_levi_small"
+		texturefile = "gfx/leaders/aot/aot_levi_small.tga"
+	}
+	spriteType = {
+		name = "GFX_portrait_aot_nile_dok"
+		texturefile = "gfx/leaders/aot/aot_nile_dok.tga"
+	}
+	spriteType = {
+		name = "GFX_portrait_aot_nile_dok_small"
+		texturefile = "gfx/leaders/aot/aot_nile_dok_small.tga"
+	}
+	spriteType = {
+		name = "GFX_portrait_aot_unknown_leader"
+		texturefile = "gfx/leaders/aot/aot_unknown_leader.tga"
+	}
+	spriteType = {
+		name = "GFX_portrait_aot_unknown_leader_small"
+		texturefile = "gfx/leaders/aot/aot_unknown_leader_small.tga"
+	}
+	spriteType = {
+		name = "GFX_portrait_aot_titan_leader"
+		texturefile = "gfx/leaders/aot/aot_titan_leader.tga"
+	}
+	spriteType = {
+		name = "GFX_portrait_aot_titan_leader_small"
+		texturefile = "gfx/leaders/aot/aot_titan_leader_small.tga"
+	}
+	spriteType = {
+		name = "GFX_trait_aot_keeper_of_the_walls"
+		texturefile = "gfx/interface/aot_traits/aot_keeper_of_the_walls.tga"
+	}
+	spriteType = {
+		name = "GFX_trait_aot_bold_planner"
+		texturefile = "gfx/interface/aot_traits/aot_bold_planner.tga"
+	}
+	spriteType = {
+		name = "GFX_trait_aot_titan_killer"
+		texturefile = "gfx/interface/aot_traits/aot_titan_killer.tga"
+	}
+}
