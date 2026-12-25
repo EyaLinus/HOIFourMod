@@ -87,7 +87,8 @@ class ParadisImagesTest(unittest.TestCase):
     def test_rivers_follow_the_rules(self):
         px = np.where(self.land, self.image["rivers"], LAND)
         self.assertEqual(river_errors(px), [])
-        self.assertEqual(int((px == SOURCE).sum()), 1)
+        self.assertEqual(int((px == SOURCE).sum()),
+                         sum((r["from"], r["to"]) == ("source", "sea") for r in self.cfg["rivers"]))
         # Alle Stützpunkte liegen nahe an einem Fluss
         away = ndi.distance_transform_edt(px >= graphics.NO_RIVER_SEA)
         x0, y0 = self.cfg["island"]["window"][:2]

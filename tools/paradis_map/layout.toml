@@ -537,8 +537,8 @@ radius = [7, 5]
 # from: "source" (Quelle), "lake" oder Key des Flusses, von dem er abzweigt
 # to:   "sea" oder Key des Flusses, in den er mündet
 # Abzweig und Mündung liegen auf einem Stützpunkt des anderen Flusses.
-# rivers.bmp erlaubt je Flusssystem genau eine Quelle (grün). Das ist main = true, die
-# übrigen Anfänge bekommen keinen Quellpixel.
+# rivers.bmp erlaubt je Flusssystem genau eine Quelle (grün). Die bekommt jeder Fluss, der von
+# "source" bis "sea" läuft, die Anfänge der Nebenflüsse nicht. main = true ist der Hauptfluss.
 [[rivers]]
 key = "north_south"
 main = true
@@ -559,7 +559,7 @@ to = "north_south"
 points = [[3555, 1721], [3549, 1728], [3537, 1736], [3527, 1738]]
 [[rivers]]
 key = "east"
-from = "north_south"
+from = "source"                     # entspringt neben north_south: Als Abzweig endete er im Spiel vor der Küste
 to = "sea"
 points = [
     [3522, 1744], [3533, 1750], [3543, 1754], [3550, 1759], [3552, 1766], [3562, 1769],

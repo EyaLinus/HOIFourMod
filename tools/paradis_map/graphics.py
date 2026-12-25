@@ -127,7 +127,8 @@ def trace_rivers(rivers, ground, sea, lake, at):
         for field, point in (("from", points[0]), ("to", points[-1])):
             other = river[field]
             if other == "source":
-                spot = free & disc(ground.shape, point, 8)
+                # Auch über Eck Abstand halten, eine zweite Quelle wäre sonst Teil des fremden Flusses
+                spot = free & ~ndi.binary_dilation(taken, EIGHT) & disc(ground.shape, point, 8)
                 if spot.any():
                     away = np.where(spot, distance_to_line(ground.shape, [point, point]), np.inf)
                     spot = away == away.min()
@@ -268,7 +269,7 @@ class Graphics:
         bed = np.full(height.shape, np.inf)
         for path in self.paths.values():
             spot = tuple(np.array(path).T)
-            bed[spot] = np.maximum(np.minimum.accumulate(ndi.gaussian_filter(height, 1.5)[spot]) - 1, WATER + 1)
+            bed[spot] = np.maximum(np.minimum.accumulate(ndi.gaussian_filter(height, 1.5)[spot]) - 1, WATER + 2)
         away, (r, q) = ndi.distance_transform_edt(~np.isfinite(bed), return_indices=True)
         banks = bed[r, q] + 3 * np.maximum(away - 1, 0)
         return np.where((away <= 5) & self.dry, np.minimum(height, banks), height)
@@ -304,16 +305,17 @@ class Graphics:
         area[self.dry] = NO_RIVER_LAND
         for river in self.cfg["rivers"]:
             path = self.paths[river["key"]]
-            # Seitenarme bleiben schmal, der Hauptfluss wird zur Mündung hin breiter
-            steps = (NARROW, MEDIUM, WIDE) if river.get("main") else (NARROW, NARROW, MEDIUM)
+            # Seitenarme bleiben schmal, Flüsse zum Meer werden zur Mündung hin breiter
+            steps = (NARROW, MEDIUM, WIDE) if river["to"] == "sea" else (NARROW, NARROW, MEDIUM)
             for n, p in enumerate(path):
                 area[p] = steps[min(3 * n // len(path), 2)]
-            if river.get("main"):
+            if river["from"] == "source" and river["to"] == "sea":
                 area[path[0]] = SOURCE
             if river["from"] in self.paths:
                 area[path[0]] = SPLIT
             if river["to"] in self.paths:
                 area[path[-1]] = JOIN
+        self.rivers = area < NO_RIVER_SEA
         errors = river_errors(area)
         if errors:
             raise MapError("rivers.bmp: " + ", ".join(errors))
@@ -323,6 +325,8 @@ class Graphics:
         """trees.bmp hat eine eigene, gröbere Auflösung."""
         px = self.images["trees"].px
         ky, kx = (a / b for a, b in zip(self.export.ids.shape, px.shape))
+        # Eine Baumgruppe deckt mehrere Pixel ab, direkt an der Küste stünde sie halb im Wasser
+        inland = ndi.distance_transform_edt(self.dry) > 3
         wood = ndi.uniform_filter((self.kind["forest"] & self.dry & ~self.wall & ~self.town).astype(float), 3)
         chance = self.rng.random(px.shape)
         for r in range(px.shape[0]):
@@ -333,11 +337,11 @@ class Graphics:
                 x = int((q + .5) * kx) - self.export.x0
                 if not 0 <= x < self.land.shape[1] or not (self.land | self.old_island)[y, x]:
                     continue
-                share = wood[y, x] if self.land[y, x] else 0
+                share = wood[y, x] if inland[y, x] else 0
                 # Dazu einzelne Baumgruppen in Hügeln und Ebenen
                 lone = {"hills": .15, "plains": .05}
                 loose = any(self.kind[k][y, x] and chance[r, q] < v for k, v in lone.items())
-                loose &= bool(self.dry[y, x] and not self.wall[y, x] and not self.gate[y, x])
+                loose &= bool(inland[y, x] and not self.wall[y, x] and not self.gate[y, x])
                 px[r, q] = DENSE_TREES if share > .7 else LIGHT_TREES if share > .3 or loose else 0
 
     def draw_normals(self):
