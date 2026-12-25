@@ -4,6 +4,8 @@ oob = "aot_paradis_1936"
 
 set_technology = {
 	aot_odm_gear = 1
+	# Cannons, otherwise the divisions start without them
+	interwar_antitank = 1
 	popup = no
 }
 

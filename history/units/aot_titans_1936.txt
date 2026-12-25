@@ -19,7 +19,7 @@ division_template = {
 }
 
 # Waves only (#24). No wave template may be built like the standing one: the game seems to
-# merge identical templates, and delete_units then finds nothing.
+# merge identical templates, and delete_units then finds nothing. A different layout is enough (tested).
 division_template = {
 	name = "Titan Pack"
 	division_names_group = TTN_PACK_01
