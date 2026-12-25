@@ -3,7 +3,7 @@
 - **Issue:** #23
 - **Namespace:** `aot_shiganshina`
 - **Zeitraum im Spiel:** Januar 1936 (Anzeige 845)
-- **Status:** Entwurf, vom Maintainer noch **nicht** gelesen
+- **Status:** umgesetzt, im Spiel ungetestet, vom Maintainer noch **nicht** gelesen
 
 ## Zweck
 
@@ -99,7 +99,7 @@ Kein DLC.
 
 1. Neues Spiel als Paradis, 30 Tage laufen lassen. Am 3. Januar kommt Event 1, am Ende steht die Front an Wall Rose.
 2. Vorher eine Division nach Shiganshina schicken und stehen lassen: Nach Event 2 steht sie in Southern Rose.
-3. `event aot_debug.60` startet die Kette von vorn oder springt zu Event 2 und 3.
+3. `event aot_debug.60` startet die Kette neu oder springt zu Event 2 (beides nur, solange Maria steht) oder zu Event 3.
 4. Manpower und Stabilität mit der Rechnung oben vergleichen.
 
 ## Offene Punkte
