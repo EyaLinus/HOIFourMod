@@ -72,3 +72,15 @@ defined_text = {
 		localization_key = aot_wall_upkeep_steady
 	}
 }
+
+# The focus adds one point, see aot_monthly_wall_upkeep
+defined_text = {
+	name = GetAotWallMasons
+	text = {
+		trigger = { has_completed_focus = aot_pds_wall_masons }
+		localization_key = aot_wall_masons_active
+	}
+	text = {
+		localization_key = aot_wall_masons_none
+	}
+}

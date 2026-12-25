@@ -83,7 +83,7 @@ aot_repair_wall_sina = {
 }
 
 # Scope: country (PDS). Called by on_monthly_PDS. Same thresholds as aot_update_branch_status,
-# GetAotWallUpkeep shows the numbers.
+# GetAotWallUpkeep and GetAotWallMasons show the numbers.
 aot_monthly_wall_upkeep = {
 	set_temp_variable = { aot_wall_repair = 2 }
 	if = {
@@ -105,6 +105,10 @@ aot_monthly_wall_upkeep = {
 			}
 		}
 		set_temp_variable = { aot_wall_repair = 1 }
+	}
+	if = {
+		limit = { has_completed_focus = aot_pds_wall_masons }
+		add_to_temp_variable = { aot_wall_repair = 1 }
 	}
 	aot_repair_wall_maria = yes
 	aot_repair_wall_rose = yes

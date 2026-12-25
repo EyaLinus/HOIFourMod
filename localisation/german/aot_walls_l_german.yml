@@ -1,6 +1,8 @@
 ﻿l_german:
  aot_walls_category:0 "Die Mauern"
- aot_walls_category_desc:0 "Drei Mauern stehen zwischen den Menschen und den Titanen. Ihre Integrität reicht von 0 bis 100.\n\nMauer Maria: [?aot_wall_maria|Y0] - [GetAotWallMariaStatus]\nMauer Rose: [?aot_wall_rose|Y0] - [GetAotWallRoseStatus]\nMauer Sina: [?aot_wall_sina|Y0] - [GetAotWallSinaStatus]\n\n[GetAotWallUpkeep]"
+ aot_walls_category_desc:0 "Drei Mauern stehen zwischen den Menschen und den Titanen. Ihre Integrität reicht von 0 bis 100.\n\nMauer Maria: [?aot_wall_maria|Y0] - [GetAotWallMariaStatus]\nMauer Rose: [?aot_wall_rose|Y0] - [GetAotWallRoseStatus]\nMauer Sina: [?aot_wall_sina|Y0] - [GetAotWallSinaStatus]\n\n[GetAotWallUpkeep][GetAotWallMasons]"
+ aot_wall_masons_active:0 " Die Maurer an den Toren schaffen §G1§! Punkt mehr."
+ aot_wall_masons_none:0 ""
  aot_wall_status_sound:0 "§GSteht§!"
  aot_wall_status_damaged:0 "§YSchwer beschädigt§!"
  aot_wall_status_fallen:0 "§RGefallen§!"
