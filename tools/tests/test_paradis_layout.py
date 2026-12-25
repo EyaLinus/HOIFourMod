@@ -49,6 +49,9 @@ class ParadisLayoutTest(unittest.TestCase):
             self.assertIn(f"| {d['name']} | `{d['key']}` |", lore)
         for entry in self.cfg["walls"]["rings"] + self.cfg["landmarks"] + [self.cfg["lake"]]:
             self.assertIn(f"| {entry['name']}", lore)
+        for state in self.cfg["states"]:
+            for word in (state["name"], state.get("name_de", state["name"])):
+                self.assertIn(word, lore, state["key"])
 
     def test_broken_layouts_are_rejected(self):
         cases = {
@@ -66,6 +69,13 @@ class ParadisLayoutTest(unittest.TestCase):
             "lake: ragt": lambda c: c["lake"].update(centre=[3535, 1775]),
             "nicht auf einem Stützpunkt": lambda c: c["rivers"][1]["points"].pop(),
             "genau ein Fluss": lambda c: c["rivers"][0].pop("main"),
+            "State 1085 ist doppelt": lambda c: c["states"][1].update(id=1085),
+            "alte State-ID": lambda c: c["states"][0].update(id=2000),
+            "unbekannte Zone": lambda c: c["states"][0].update(zone="sea"),
+            "Unbekanntes Gelände: ['jungle']": lambda c: c["states"][0].update(terrain={"jungle": 1}),
+            "ist kein State": lambda c: c["walls"]["rings"][0].update(state_follows="trost"),
+            "fort_level muss": lambda c: c["districts"].update(fort_level=6),
+            "supply: harbor": lambda c: c["supply"]["nodes"].append("harbor"),
         }
         for message, change in cases.items():
             with self.subTest(message):

@@ -38,6 +38,9 @@ maria_inside_share = 0.42               # Anteil der Insel innerhalb von Wall Ma
 #
 # FORM ÄNDERN: radius = Größe in Ost-West und Nord-Süd, amplitude = Stärke der Beulen,
 # phase = Drehung der Beulen. shape = [] ergibt ein glattes Oval.
+#
+# state = ID des unpassierbaren States, den alle Segmente bilden. Er wechselt den Besitzer
+# zusammen mit dem State state_follows. district_* gilt für die vier Districts der Mauer.
 [walls]
 centre = [3535, 1775]
 thickness = 4
@@ -46,6 +49,11 @@ height_boost = 14                   # Heightmap-Stufen, 10 = 1 Höheneinheit
 [[walls.rings]]
 key = "sina"
 name = "Wall Sina"
+name_de = "Mauer Sina"
+state = 1084
+state_follows = "mitras"
+district_category = "town"
+district_manpower = 80000
 radius = [42, 52]                   # Kanon-Verhältnis wäre 0,52 von Maria, hier ca. 0,50
 segments = 8                        # unpassierbare Provinzen, gleich viele zwischen je zwei Toren
 shape = [                           # [n, amplitude, phase]
@@ -59,6 +67,11 @@ shape = [                           # [n, amplitude, phase]
 [[walls.rings]]
 key = "rose"
 name = "Wall Rose"
+name_de = "Mauer Rose"
+state = 1083
+state_follows = "rose_south"
+district_category = "town"
+district_manpower = 100000
 radius = [64, 79]                   # Kanon wäre 0,79, hier ca. 0,76: sonst sperren die Rose-Districts den Maria-Ring
 segments = 8
 shape = [
@@ -72,6 +85,11 @@ shape = [
 [[walls.rings]]
 key = "maria"
 name = "Wall Maria"
+name_de = "Mauer Maria"
+state = 1082
+state_follows = "maria_south"
+district_category = "rural"
+district_manpower = 50000
 radius = [86, 102]                  # Form aus dem Prototyp v2, freigegeben. Nicht ohne Rückfrage ändern
 segments = 8
 shape = [
@@ -83,84 +101,98 @@ shape = [
 ]
 
 # ---------------------------------------------------------------- Districts
-# Einzige Durchgänge durch die Mauern. Je zwei Provinzen: Stadt (innen) und Außentor.
+# Einzige Durchgänge durch die Mauern. Je zwei Provinzen: Stadt (innen, Siegpunkte) und Außentor
+# (Festung). Beide bilden einen eigenen State, weil die KI nur States als Angriffsziel kennt.
 [districts]
 radius = 6.5
 offset = 3                          # Stadtmitte liegt so weit außerhalb der Mauerlinie
 provinces_each = 2
-fort_level = 4                      # Startwert für alle Tor-Provinzen
+fort_level = 4                      # Startwert für alle Tor-Provinzen, höchstens 5 (Grenze für Ebene)
+infrastructure = 2
 
 [[districts.list]]
 key = "orvud"
 name = "Orvud"
 wall = "sina"
 angle = 90
+state = 1085
 vp = 10
 [[districts.list]]
 key = "stohess"
 name = "Stohess"
 wall = "sina"
 angle = 0
+state = 1086
 vp = 10
 [[districts.list]]
 key = "ehrmich"
 name = "Ehrmich"
 wall = "sina"
 angle = 270
+state = 1087
 vp = 10
 [[districts.list]]
 key = "yarckel"
 name = "Yarckel"
 wall = "sina"
 angle = 180
+state = 1088
 vp = 10
 [[districts.list]]
 key = "utopia"
 name = "Utopia"
 wall = "rose"
 angle = 90
+state = 1089
 vp = 10
 [[districts.list]]
 key = "karanes"
 name = "Karanes"
 wall = "rose"
 angle = 0
+state = 1090
 vp = 10
 [[districts.list]]
 key = "trost"
 name = "Trost"
 wall = "rose"
 angle = 270
+state = 1091
 vp = 10
 [[districts.list]]
 key = "krolva"
 name = "Krolva"
 wall = "rose"
 angle = 180
+state = 1092
 vp = 10
 [[districts.list]]
 key = "nedlay"
 name = "Nedlay"
 wall = "maria"
 angle = 90
+state = 1093
 vp = 5
 [[districts.list]]
 key = "holst"
 name = "Holst"
 wall = "maria"
 angle = 0
+state = 1094
 vp = 5
 [[districts.list]]
 key = "shiganshina"
 name = "Shiganshina"
 wall = "maria"
 angle = 270
+state = 1095
 vp = 5
 [[districts.list]]
 key = "quinta"
 name = "Quinta"
 wall = "maria"
 angle = 180
+state = 1096
 vp = 5
 
 # ---------------------------------------------------------------- Provinz-Ziele
@@ -181,10 +213,12 @@ lake = 1
 
 # ---------------------------------------------------------------- Landmarks
 # Die Provinz, die den Punkt enthält, bekommt Namen und Siegpunkte (vp, Startwerte).
-# province = feste Vanilla-ID, damit alte Verweise im Spiel gültig bleiben.
+# province = feste Vanilla-ID, damit alte Verweise im Spiel gültig bleiben. terrain ist optional.
+# name_de fehlt, wo der Name in beiden Sprachen gleich ist.
 [[landmarks]]
 key = "mitras"
 name = "Mitras"
+terrain = "urban"
 zone = "sina"
 pos = [3535, 1775]
 vp = 30
@@ -192,18 +226,23 @@ province = 5128
 [[landmarks]]
 key = "underground_city"
 name = "Underground City"
+name_de = "Unterirdische Stadt"
+terrain = "urban"
 zone = "sina"
 pos = [3528, 1763]                  # im Kanon unter Mitras, hier die Nachbarprovinz
 vp = 3
 [[landmarks]]
 key = "reiss_chapel"
 name = "Reiss Chapel"
+name_de = "Kapelle der Reiss"
 zone = "rose"
 pos = [3549, 1706]
 vp = 3
 [[landmarks]]
 key = "utgard_castle"
 name = "Utgard Castle"
+name_de = "Burg Utgard"
+terrain = "hills"
 zone = "rose"
 pos = [3489, 1816]
 vp = 1
@@ -222,47 +261,270 @@ vp = 1
 [[landmarks]]
 key = "old_survey_corps_hq"
 name = "Old Survey Corps HQ"
+name_de = "Altes Hauptquartier des Aufklärungstrupps"
 zone = "rose"
 pos = [3519, 1838]
 vp = 1
 [[landmarks]]
 key = "training_grounds"
 name = "Training Grounds"
+name_de = "Ausbildungslager"
 zone = "rose"
 pos = [3529, 1847]
 vp = 1
 [[landmarks]]
 key = "industrial_city"
 name = "Industrial City"
+name_de = "Industriestadt"
+terrain = "urban"
 zone = "rose"
 pos = [3560, 1832]
 vp = 1
 [[landmarks]]
 key = "giant_forest_southeast"
 name = "Forest of Giant Trees"
+name_de = "Wald der Riesenbäume"
+terrain = "forest"
 zone = "maria"
 pos = [3602, 1815]
 vp = 1
 [[landmarks]]
 key = "giant_forest_southwest"
 name = "Forest of Giant Trees"
+name_de = "Wald der Riesenbäume"
+terrain = "forest"
 zone = "maria"
 pos = [3481, 1835]
 vp = 1
 [[landmarks]]
 key = "giant_forest_south"
 name = "Forest of Giant Trees"
+name_de = "Wald der Riesenbäume"
+terrain = "forest"
 zone = "maria"
 pos = [3523, 1869]
 vp = 1
 [[landmarks]]
 key = "southern_harbor"
-name = "Southern Harbor"            # bis zum Kontakt mit der Außenwelt ein leerer Küstenort
+name = "Southern Coast"             # der Southern Harbor entsteht erst nach dem Kontakt mit der Außenwelt
+name_de = "Südküste"
 zone = "outside"
 pos = [3505, 1931]
 vp = 1
 province = 5222
 coastal = true
+
+# ---------------------------------------------------------------- States
+# Alle States außer Mauern und Districts. Eine Provinz gehört zum ersten Eintrag, der auf ihren
+# Schwerpunkt passt: zone, dazu wahlweise angles = [von, bis] (gegen den Uhrzeigersinn),
+# max_distance (Pixel vom Mittelpunkt) und north_of (y-Grenze).
+# terrain = Gewichte für die Verteilung der Provinzen auf Geländearten.
+# IDs nie umnummerieren, Scripts verweisen darauf. Industrie und Rohstoffe folgen mit #17.
+[[states]]
+key = "mitras"
+id = 543
+name = "Mitras"
+zone = "sina"
+max_distance = 21
+owner = "PDS"
+category = "large_city"
+manpower = 500000
+infrastructure = 3
+terrain = { plains = 1 }
+[[states]]
+key = "sina_north"
+id = 1097
+name = "Northern Sina"
+name_de = "Nord-Sina"
+zone = "sina"
+angles = [0, 180]
+owner = "PDS"
+category = "town"
+manpower = 350000
+infrastructure = 2
+terrain = { plains = 5, forest = 2, hills = 1 }
+[[states]]
+key = "sina_south"
+id = 1098
+name = "Southern Sina"
+name_de = "Süd-Sina"
+zone = "sina"
+angles = [180, 360]
+owner = "PDS"
+category = "town"
+manpower = 350000
+infrastructure = 2
+terrain = { plains = 5, forest = 2, hills = 1 }
+[[states]]
+key = "rose_north"
+id = 1099
+name = "Northern Rose"
+name_de = "Nord-Rose"
+zone = "rose"
+angles = [45, 135]
+owner = "PDS"
+category = "rural"
+manpower = 250000
+infrastructure = 2
+terrain = { plains = 4, forest = 3, hills = 3 }
+[[states]]
+key = "rose_east"
+id = 1100
+name = "Eastern Rose"
+name_de = "Ost-Rose"
+zone = "rose"
+angles = [315, 45]
+owner = "PDS"
+category = "rural"
+manpower = 250000
+infrastructure = 2
+terrain = { plains = 6, forest = 3, hills = 1 }
+[[states]]
+key = "rose_south"
+id = 1101
+name = "Southern Rose"
+name_de = "Süd-Rose"
+zone = "rose"
+angles = [225, 315]
+owner = "PDS"
+category = "rural"
+manpower = 250000
+infrastructure = 2
+terrain = { plains = 6, forest = 3, hills = 1 }
+[[states]]
+key = "rose_west"
+id = 1102
+name = "Western Rose"
+name_de = "West-Rose"
+zone = "rose"
+angles = [135, 225]
+owner = "PDS"
+category = "rural"
+manpower = 250000
+infrastructure = 2
+terrain = { plains = 6, forest = 3, hills = 1 }
+[[states]]
+key = "maria_north"
+id = 1103
+name = "Northern Maria"
+name_de = "Nord-Maria"
+zone = "maria"
+angles = [45, 135]
+owner = "PDS"
+category = "rural"
+manpower = 150000
+infrastructure = 1
+terrain = { plains = 4, forest = 3, hills = 3 }
+[[states]]
+key = "maria_east"
+id = 1104
+name = "Eastern Maria"
+name_de = "Ost-Maria"
+zone = "maria"
+angles = [315, 45]
+owner = "PDS"
+category = "rural"
+manpower = 150000
+infrastructure = 1
+terrain = { plains = 6, forest = 3, hills = 1 }
+[[states]]
+key = "maria_south"
+id = 1105
+name = "Southern Maria"
+name_de = "Süd-Maria"
+zone = "maria"
+angles = [225, 315]
+owner = "PDS"
+category = "rural"
+manpower = 150000
+infrastructure = 1
+terrain = { plains = 6, forest = 3, hills = 1 }
+[[states]]
+key = "maria_west"
+id = 1106
+name = "Western Maria"
+name_de = "West-Maria"
+zone = "maria"
+angles = [135, 225]
+owner = "PDS"
+category = "rural"
+manpower = 150000
+infrastructure = 1
+terrain = { plains = 6, forest = 3, hills = 1 }
+[[states]]
+key = "outside_peninsula"
+id = 1107
+name = "Northern Peninsula"
+name_de = "Nordhalbinsel"
+zone = "outside"
+north_of = 1600
+owner = "TTN"
+category = "wasteland"
+manpower = 1000
+infrastructure = 0
+terrain = { mountain = 5, hills = 4, forest = 2 }
+[[states]]
+key = "outside_north"
+id = 1108
+name = "Northern Wilds"
+name_de = "Nördliche Wildnis"
+zone = "outside"
+angles = [45, 135]
+owner = "TTN"
+category = "wasteland"
+manpower = 1000
+infrastructure = 1
+terrain = { mountain = 3, hills = 4, forest = 3 }
+[[states]]
+key = "outside_east"
+id = 1109
+name = "Eastern Wilds"
+name_de = "Östliche Wildnis"
+zone = "outside"
+angles = [315, 45]
+owner = "TTN"
+category = "wasteland"
+manpower = 1000
+infrastructure = 1
+terrain = { plains = 3, forest = 4, hills = 3 }
+[[states]]
+key = "outside_south"
+id = 1110
+name = "Southern Wilds"
+name_de = "Südliche Wildnis"
+zone = "outside"
+angles = [225, 315]
+owner = "TTN"
+category = "wasteland"
+manpower = 1000
+infrastructure = 1
+terrain = { plains = 6, forest = 3, hills = 1 }
+[[states]]
+key = "outside_west"
+id = 1111
+name = "Western Wilds"
+name_de = "Westliche Wildnis"
+zone = "outside"
+angles = [135, 225]
+owner = "TTN"
+category = "wasteland"
+manpower = 1000
+infrastructure = 1
+terrain = { plains = 4, forest = 4, hills = 2 }
+
+# ---------------------------------------------------------------- Nachschub
+# Vorhandene Strecken stehen für Handelswege, Eisenbahnen gibt es erst später in der Geschichte.
+# Die Namen sind Keys von Landmarks oder Districts (dort die Stadt). Den Weg dazwischen sucht
+# der Generator.
+[supply]
+nodes = ["mitras", "utopia", "karanes", "trost", "krolva"]
+railway_level = 1
+railways = [
+    ["mitras", "orvud", "utopia", "nedlay"],
+    ["mitras", "stohess", "karanes", "holst"],
+    ["mitras", "ehrmich", "trost", "shiganshina"],
+    ["mitras", "yarckel", "krolva", "quinta"],
+]
 
 # ---------------------------------------------------------------- Gewässer
 [lake]

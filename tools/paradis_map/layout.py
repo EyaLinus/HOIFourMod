@@ -12,6 +12,8 @@ LAYOUT = Path(__file__).resolve().parent / "layout.toml"
 RINGS = ["sina", "rose", "maria"]                       # von innen nach außen
 ZONES = RINGS + ["outside"]
 NUM = (int, float)
+TERRAINS = {"plains", "forest", "hills", "mountain", "marsh", "urban"}
+MAX_FORT = 5                                            # mehr lässt das Spiel in der Ebene nicht zu
 
 REQUIRED = {
     "island": {"vanilla_provinces": list, "vanilla_state": int, "strategic_region": int, "continent": int,
@@ -19,14 +21,19 @@ REQUIRED = {
                "coast_noise": NUM, "coast_gap": NUM, "seed": int, "coast_skip": int},
     "reference": {"land_pixels": int, "maria_bbox": list, "maria_inside_share": float},
     "walls": {"centre": list, "thickness": NUM, "height_boost": NUM, "rings": list},
-    "districts": {"radius": NUM, "offset": NUM, "provinces_each": int, "fort_level": int, "list": list},
+    "districts": {"radius": NUM, "offset": NUM, "provinces_each": int, "fort_level": int,
+                  "infrastructure": int, "list": list},
     "provinces": {"min_pixels": int, "total": int, "zones": dict},
     "lake": {"key": str, "name": str, "centre": list, "radius": list},
+    "supply": {"nodes": list, "railway_level": int, "railways": list},
 }
 ITEMS = {
-    "walls.rings": {"key": str, "name": str, "radius": list, "segments": int, "shape": list},
-    "districts.list": {"key": str, "name": str, "wall": str, "angle": NUM, "vp": int},
+    "walls.rings": {"key": str, "name": str, "radius": list, "segments": int, "shape": list, "state": int,
+                    "state_follows": str, "district_category": str, "district_manpower": int},
+    "districts.list": {"key": str, "name": str, "wall": str, "angle": NUM, "vp": int, "state": int},
     "landmarks": {"key": str, "name": str, "zone": str, "pos": list, "vp": int},
+    "states": {"key": str, "id": int, "name": str, "zone": str, "owner": str, "category": str, "manpower": int,
+               "infrastructure": int, "terrain": dict},
     "rivers": {"key": str, "from": str, "to": str, "points": list},
 }
 
@@ -210,9 +217,43 @@ def check_geometry(cfg: dict) -> list[str]:
     return errors
 
 
+def check_states(cfg: dict) -> list[str]:
+    errors = []
+    rings, towns, states = cfg["walls"]["rings"], cfg["districts"]["list"], cfg["states"]
+    keys = [s["key"] for s in states]
+    ids = [s["id"] for s in states] + [e["state"] for e in rings + towns]
+    for value in sorted({i for i in ids if ids.count(i) > 1}):
+        errors.append(f"State {value} ist doppelt vergeben")
+    for key in sorted({k for k in keys if keys.count(k) > 1}):
+        errors.append(f"states: Key {key} ist doppelt")
+    if cfg["island"]["vanilla_state"] not in ids:
+        errors.append("states: die alte State-ID der Insel wird nicht wiederverwendet")
+    for state in states:
+        if state["zone"] not in ZONES:
+            errors.append(f"{state['key']}: unbekannte Zone {state['zone']}")
+        if not state["terrain"] or not all(type(v) is int and v > 0 for v in state["terrain"].values()):
+            errors.append(f"{state['key']}: terrain braucht positive ganze Gewichte")
+    used = {t for s in states for t in s["terrain"]} | {m["terrain"] for m in cfg["landmarks"] if "terrain" in m}
+    if used - TERRAINS:
+        errors.append(f"Unbekanntes Gelände: {sorted(used - TERRAINS)}")
+    for ring in rings:
+        if ring["state_follows"] not in keys:
+            errors.append(f"{ring['key']}: state_follows = {ring['state_follows']} ist kein State")
+    if not 0 <= cfg["districts"]["fort_level"] <= MAX_FORT:
+        errors.append(f"districts: fort_level muss zwischen 0 und {MAX_FORT} liegen")
+
+    places = {e["key"] for e in towns + cfg["landmarks"]}
+    supply = cfg["supply"]
+    for key in {*supply["nodes"], *(k for line in supply["railways"] for k in line)} - places:
+        errors.append(f"supply: {key} ist weder District noch Landmark")
+    if any(len(line) < 2 for line in supply["railways"]):
+        errors.append("supply: eine Bahnlinie braucht mindestens zwei Orte")
+    return errors
+
+
 def validate(cfg: dict) -> list[str]:
     """Liste der Fehler, leer = in Ordnung. Spätere Prüfungen setzen die früheren voraus."""
-    return check_fields(cfg) or check_points(cfg) or check_geometry(cfg)
+    return check_fields(cfg) or check_points(cfg) or check_geometry(cfg) + check_states(cfg)
 
 
 if __name__ == "__main__":
