@@ -8,6 +8,10 @@
 | `common/decisions/MON.txt` | Leer. Marley besitzt die Mongolei und könnte sonst Ulan Bator umbenennen (#6) | 1.20.2.1 |
 | `common/decisions/categories/00_decision_categories.txt` | Sperrt Entscheidungen mit Bezug zur echten Welt, siehe unten (#6) | 1.20.2.1 |
 | `common/decisions/categories/00_formable_categories.txt` | Sperrt alle formbaren Nationen (#6) | 1.20.2.1 |
+| `common/ai_strategy_plans/` (ganzer Ordner, `replace_path`) | Nur Pläne für vanilla-Länder (#7) | 1.20.2.1 |
+| `common/ai_strategy/` (46 leere Dateien) | KI-Strategien der vanilla-Länder (#7) | 1.20.2.1 |
+| `common/on_actions/` (15 leere Dateien) | Verändern beim Start Staaten, Kernländer und Ideen der echten Welt (#7) | 1.20.2.1 |
+| `tests/austria.txt`, `tests/spain.txt` | Leer. Debug-Tests von Paradox, die jeden Tag in `error.log` schreiben (#7) | 1.20.2.1 |
 | `map/provinces.bmp`, `map/definition.csv` | Madagaskar ist auf rund das Fünffache der Fläche vergrößert und in 365 Provinzen geteilt, 69 Seeprovinzen davor sind verschoben (#14) | 1.20.2.1 |
 | `map/unitstacks.txt`, `map/buildings.txt` | Positionen für die neuen Provinzen und States, ohne sie stürzt das Spiel ab (#14) | 1.20.2.1 |
 | `map/supply_nodes.txt`, `map/railways.txt` | 5 Versorgungsknoten und 4 Strecken auf Paradis angehängt, der Rest ist vanilla (#14) | 1.20.2.1 |
@@ -42,3 +46,13 @@ Nach jedem HoI4-Patch `python tools/vanilla_reachable.py "<HoI4-Ordner>" decisio
 Gesperrte Kategorien stehen mit `always = no` in den beiden überschriebenen Dateien. Die Kategorien müssen definiert bleiben, weil die vanilla-Entscheidungen sie benutzen.
 
 Bekannter Rest: Marley kann als Besitzer der ganzen Welt noch die Ölfelder in Burma sprengen und reparieren (`JAP.txt`) und mit Trial of Allegiance Guaporé umbenennen (`BRA.txt`). Beides betrifft nur die KI oder einen Wechsel per `tag MRL`. Die Dateien enthalten viele andere Entscheidungen und bleiben deshalb unberührt.
+
+### Events, on_actions und KI (#7)
+
+| Bereich | Bleibt | Weg |
+|---|---|---|
+| Events | alle Dateien. Generische Events (Ideologie, Stabilität, Wahlen, Kapitulation, Kriegsgründe) können erscheinen | Länder-Events, über ihre Tags. Zwei News-Events ohne Länderbindung sperrt `aot_silence_vanilla_content` |
+| on_actions | `00_on_actions.txt` (Generisches), `05_lar` (Agenten), `07_nsb` (Generals-Eigenschaften durch Armee-Ideen) | die Dateien aller anderen DLCs. Darin steckt fast nur Länder-Inhalt. Verloren geht auch die Generals-Eigenschaft für Exilregierungen |
+| KI-Strategien | `default.txt`, `doctrines.txt`, `generic_operation_strats.txt`, `operatives_default.txt` | alle Länderdateien und alle Pläne |
+
+Auf on_actions und KI-Strategien verweist keine andere vanilla-Datei, deshalb darf man sie leeren. Die leeren Dateien schreibt `python tools/stub_vanilla.py "<HoI4-Ordner>"`. Nach jedem HoI4-Patch erneut ausführen. Neue Events prüft `python tools/vanilla_reachable.py "<HoI4-Ordner>" events`.
