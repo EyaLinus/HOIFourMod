@@ -1,0 +1,15 @@
+ideas = {
+	hidden_ideas = {
+		# Paradis must never capture Titans as equipment. The modifiers outweigh every vanilla source
+		# (maintenance company, commander traits, medals), so those can stay in the game.
+		aot_no_titan_capture_idea = {
+			allowed = {
+				always = no
+			}
+			modifier = {
+				equipment_capture = -1
+				equipment_capture_factor = -1
+			}
+		}
+	}
+}

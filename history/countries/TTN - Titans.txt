@@ -1,6 +1,12 @@
 # Enemy only. Divisions, spawns and AI follow with #21.
 # Southern Wilds, the coast south of Shiganshina
 capital = 1110
+oob = "aot_titans_1936"
+
+set_technology = {
+	aot_titan_biology = 1
+	popup = no
+}
 
 set_research_slots = 0
 set_stability = 1
