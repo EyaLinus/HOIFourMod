@@ -1,0 +1,23 @@
+add_namespace = aot_example
+
+# Beispiel-Event: zeigt Konventionen (Präfix, Loc-Keys, DLC-Fallback). Vor Release löschen.
+country_event = {
+	id = aot_example.1
+	title = aot_example.1.t
+	desc = aot_example.1.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+
+	option = {
+		name = aot_example.1.a
+		if = {
+			limit = { has_dlc = "La Resistance" }
+			# DLC-Inhalt hier
+			add_political_power = 25
+		}
+		else = {
+			# Fallback ohne DLC: Spiel muss gleichwertig spielbar bleiben
+			add_political_power = 25
+		}
+	}
+}

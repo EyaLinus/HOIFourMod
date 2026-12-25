@@ -1,0 +1,15 @@
+# OS / Editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/*
+!.vscode/extensions.json
+.idea/
+# Build / Release
+dist/
+*.zip
+# Python
+__pycache__/
+*.pyc
+# HoI4-Logs, die beim Testen kopiert werden
+*.log

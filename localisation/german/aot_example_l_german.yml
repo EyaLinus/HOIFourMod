@@ -1,0 +1,6 @@
+﻿l_german:
+ aot_example.1.t:0 "Ein Beispiel"
+ aot_example.1.d:0 "Beispielbeschreibung."
+ aot_example.1.a:0 "Gut."
+ aot_example_focus:0 "Beispiel-Fokus"
+ aot_example_focus_desc:0 "Beschreibung des Beispiel-Fokus."

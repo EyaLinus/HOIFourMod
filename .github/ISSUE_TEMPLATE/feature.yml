@@ -1,0 +1,42 @@
+name: Feature
+description: Neues Feature oder Content aus dem GDD
+labels: [feature]
+body:
+  - type: input
+    id: gdd
+    attributes:
+      label: GDD-Abschnitt
+      description: Kapitel im GDD, ohne privaten Link
+    validations:
+      required: true
+  - type: textarea
+    id: goal
+    attributes:
+      label: Ziel
+      description: Was soll der Spieler erleben?
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Akzeptanzkriterien
+      description: Prüfbare Punkte, z. B. „Fokus X gibt Idee Y für 180 Tage“
+      value: |
+        - [ ]
+    validations:
+      required: true
+  - type: dropdown
+    id: dlc
+    attributes:
+      label: DLC-Bezug
+      options:
+        - Kein DLC nötig
+        - Nutzt DLC-Mechanik, Fallback nötig
+        - Nur mit DLC (bitte begründen)
+    validations:
+      required: true
+  - type: textarea
+    id: playtest
+    attributes:
+      label: Spieltest-Anweisung
+      description: Wie prüft der Maintainer das im Spiel?

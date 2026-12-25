@@ -1,0 +1,9 @@
+focus_tree = {
+	focus = {
+		id = no_prefix
+	}
+	focus = {
+		id = no_prefix
+	}
+}
+}

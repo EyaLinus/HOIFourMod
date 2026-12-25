@@ -1,0 +1,4 @@
+l_english:
+ foo.1.t:0 "Hi"
+ foo.1.t:0 "dup"
+badline

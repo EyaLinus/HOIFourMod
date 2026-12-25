@@ -1,0 +1,45 @@
+name: Validate
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  mod-checks:
+    name: Mod-Checks (blockierend)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Selbsttest der Checks
+        run: python -m unittest discover -s tools/tests -v
+      - name: Mod prüfen
+        run: python tools/check_mod.py .
+
+  cwtools:
+    name: CWTools (vorerst nur Hinweise)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    # Nicht blockierend, bis klar ist, wie aktuell die HoI4-Regeln sind.
+    # Wenn die Meldungen über ein paar PRs sauber sind: continue-on-error entfernen.
+    continue-on-error: true
+    permissions:
+      contents: read
+      checks: write
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - uses: cwtools/cwtools-action@v1.1.0
+        with:
+          game: hoi4
+          locLanguages: "english german"
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

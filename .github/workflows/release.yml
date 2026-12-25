@@ -1,0 +1,31 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          lfs: true  # sonst landen nur LFS-Zeiger statt Grafiken im ZIP
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Checks
+        run: python tools/check_mod.py .
+      - name: Paket bauen
+        run: python tools/build_release.py "${GITHUB_REF_NAME}"
+      - name: GitHub-Release anlegen
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >
+          gh release create "${GITHUB_REF_NAME}" dist/*.zip
+          --title "${GITHUB_REF_NAME}" --generate-notes
+          $([[ "${GITHUB_REF_NAME}" == *-* ]] && echo --prerelease)
