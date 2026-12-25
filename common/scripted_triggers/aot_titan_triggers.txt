@@ -1,0 +1,9 @@
+# Scope: country (TTN). A wave runs as long as one of these flags is set, the AI attacks that gate.
+aot_titan_wave_active = {
+	OR = {
+		has_country_flag = aot_titan_wave_utopia
+		has_country_flag = aot_titan_wave_karanes
+		has_country_flag = aot_titan_wave_trost
+		has_country_flag = aot_titan_wave_krolva
+	}
+}

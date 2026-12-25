@@ -11,6 +11,13 @@ on_actions = {
 				aot_init_shared_state = yes
 				aot_redirect_player_to_paradis = yes
 			}
+			TTN = { aot_init_titans = yes }
+		}
+	}
+
+	on_monthly_TTN = {
+		effect = {
+			aot_titans_monthly = yes
 		}
 	}
 

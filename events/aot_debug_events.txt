@@ -159,6 +159,56 @@ country_event = {
 
 ##### 20-29 Titan country and spawns (#21) #####
 
+# Wall Maria, a wave at Trost and its end
+country_event = {
+	id = aot_debug.20
+	title = aot_debug.20.t
+	desc = aot_debug.20.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+
+	# Close
+	option = {
+		name = aot_debug.20.a
+	}
+	# Only the land and the Hordes, without the story (#22, #23)
+	option = {
+		name = aot_debug.20.b
+		TTN = {
+			transfer_state = 1082
+			transfer_state = 1093
+			transfer_state = 1094
+			transfer_state = 1095
+			transfer_state = 1096
+			transfer_state = 1103
+			transfer_state = 1104
+			transfer_state = 1105
+			transfer_state = 1106
+		}
+		aot_station_titans_at_rose = yes
+	}
+	# Works only after Wall Maria has fallen
+	option = {
+		name = aot_debug.20.c
+		trigger = {
+			1105 = { is_controlled_by = TTN }
+		}
+		TTN = { set_country_flag = aot_titan_wave_trost }
+		1105 = {
+			set_temp_variable = { aot_spawn_count = 2 }
+			aot_spawn_titan_packs = yes
+		}
+	}
+	option = {
+		name = aot_debug.20.e
+		TTN = { aot_end_titan_wave = yes }
+	}
+	option = {
+		name = aot_debug.20.f
+		TTN = { aot_titans_monthly = yes }
+	}
+}
+
 ##### 30-39 Walls (#22) #####
 
 ##### 40-49 Pressure and waves (#24) #####

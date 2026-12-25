@@ -13,6 +13,7 @@ Hier steht jede Variable und jedes Flag, das mehr als ein Feature liest oder sch
 | `aot_wall_sina` | PDS | 0–100 | 100 | Integrität Wall Sina | #22 | angelegt |
 | `aot_knowledge` | PDS | 0–100 | 0 | Wissen über Titanen und Außenwelt | MVP-28 | angelegt |
 | `aot_titan_pressure` | State | 0–100 | 0 (nicht gesetzt) | Druck der Titanen auf diesen Grenz-State | #24 | reserviert |
+| `aot_titan_target` | TTN | 12–14 | 12 | Stehende Titanen-Divisionen, ohne Wellen. Setzt `aot_set_titan_target` nach Jahr | #21 | angelegt |
 | `aot_inf_scout` | PDS | 0–100 | 15 | Einfluss Survey Corps | #32 | angelegt |
 | `aot_inf_garrison` | PDS | 0–100 | 30 | Einfluss Garrison | #32 | angelegt |
 | `aot_inf_mp` | PDS | 0–100 | 30 | Einfluss Military Police | #32 | angelegt |
@@ -35,6 +36,20 @@ Startwerte der Mauern und des Wissens sind Platzhalter. Die Einfluss-Werte komme
 | `aot_shared_state_ready` | Country (PDS) | Startwerte wurden gesetzt; verhindert ein zweites Setzen | #4 | angelegt |
 | `aot_maria_fallen` | Global | Wall Maria ist an die Titanen gefallen | #22, #23 | reserviert |
 | `aot_basement_reached` | Global | „The Basement“ ist abgeschlossen; erst danach können Rose und Sina durch Integrität 0 fallen. Nur über den Effekt `aot_reach_basement` setzen, er deckt auch Name und Flagge von Marley auf | #8, #22, MVP-41 | angelegt |
+| `aot_titan_wave_utopia`, `_karanes`, `_trost`, `_krolva` | Country (TTN) | Eine Welle greift dieses Tor an. Solange ein Flag gesetzt ist, greift die KI dort an, und es kommen keine neuen stehenden Divisionen. Löschen nur über `aot_end_titan_wave`, Abfrage über den Trigger `aot_titan_wave_active` | #21, #24 | angelegt |
+
+## Titanen erzeugen
+
+Titanen-Divisionen entstehen nur über die Effekte `aot_spawn_*` in `common/scripted_effects/aot_titan_effects.txt`. Sie halten die Obergrenze von 24 Divisionen ein, Wellen eingeschlossen. Vorher im State-Scope die Temp-Variable `aot_spawn_count` setzen:
+
+```
+1105 = {
+	set_temp_variable = { aot_spawn_count = 2 }
+	aot_spawn_titan_packs = yes
+}
+```
+
+Nachdem Wall Maria an TTN übergeben ist, `aot_station_titans_at_rose` aufrufen (#22, #23).
 
 ## Gemeinsame Dateien
 

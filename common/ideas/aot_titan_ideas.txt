@@ -1,0 +1,51 @@
+ideas = {
+	country = {
+		# TTN only, added by aot_init_titans
+		aot_titan_nature_idea = {
+			picture = generic_manpower_bonus
+
+			allowed = { always = no }
+			allowed_civil_war = { always = no }
+			removal_cost = -1
+
+			rule = {
+				can_not_declare_war = yes
+				can_create_factions = no
+				can_join_factions = no
+				can_send_volunteers = no
+				can_guarantee_other_ideologies = no
+				can_boost_other_ideologies = no
+				can_force_government = no
+				can_puppet = no
+				can_access_market = no
+			}
+
+			modifier = {
+				# Titans need no supply. Tested in #5 with these values
+				out_of_supply_factor = -1
+				attrition = -1
+				no_supply_grace = 720
+				supply_consumption_factor = -0.99
+
+				# No laws, decisions or research
+				political_power_factor = -1.1
+				research_speed_factor = -1
+
+				# Never capitulates, see aot_no_surrender_idea
+				surrender_limit = 1
+				max_surrender_limit_offset = 1
+			}
+		}
+	}
+	hidden_ideas = {
+		# Paradis cannot surrender to Titans, otherwise a peace conference ends the war and TTN
+		# annexes Paradis. MVP-48 has to remove this for a war against Marley.
+		aot_no_surrender_idea = {
+			allowed = { always = no }
+			modifier = {
+				surrender_limit = 1
+				max_surrender_limit_offset = 1
+			}
+		}
+	}
+}
