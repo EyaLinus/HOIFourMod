@@ -1,6 +1,8 @@
 ﻿l_english:
  aot_cadet_corps_category:0 "Training Corps"
- aot_cadet_corps_category_desc:0 "Every graduating class shifts the balance between the three branches. Influence always adds up to 100. The nobility never receives cadets.\n\nSurvey Corps: [?aot_inf_scout|Y0] - [GetAotScoutStatus]\nGarrison: [?aot_inf_garrison|Y0] - [GetAotGarrisonStatus]\nMilitary Police: [?aot_inf_mp|Y0] - [GetAotMpStatus]\nNobility: [?aot_inf_nobility|Y0]\n\nContingents waiting: [?aot_cadet_contingents|Y0]. The next one is worth [?aot_cadet_share|Y0] influence."
+ aot_cadet_corps_category_desc:0 "Every graduating class shifts the balance between the three branches. Influence always adds up to 100. The nobility never receives cadets.\n\nSurvey Corps: [?aot_inf_scout|Y0] - [GetAotScoutStatus]\nGarrison: [?aot_inf_garrison|Y0] - [GetAotGarrisonStatus]\nMilitary Police: [?aot_inf_mp|Y0] - [GetAotMpStatus]\nNobility: [?aot_inf_nobility|Y0]\n\n[GetAotCadetsWaiting]"
+ aot_cadets_waiting:0 "Contingents waiting: [?aot_cadet_contingents|Y0]. The next one is worth [?aot_cadet_share|Y0] influence.\nThe effects of the branches change once the whole class is assigned."
+ aot_cadets_none_waiting:0 "No class is waiting for orders."
  aot_status_steady:0 "Steady"
  aot_status_scout_neglected:0 "§RNeglected§! (ODM training time §R+25%§!, special forces attack §R-10%§!)"
  aot_status_scout_strong:0 "§GStrong§! (ODM training time §G-20%§!, special forces attack §G+10%§!)"

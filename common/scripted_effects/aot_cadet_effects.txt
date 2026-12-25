@@ -7,7 +7,7 @@ aot_schedule_graduations = {
 	country_event = { id = aot_cadets.1 days = 152 }	# June 1936
 	country_event = { id = aot_cadets.1 days = 335 }	# December 1936
 	country_event = { id = aot_cadets.1 days = 517 }	# June 1937
-	country_event = { id = aot_cadets.2 days = 639 }	# October 1937, 104th
+	country_event = { id = aot_cadets.2 days = 638 }	# October 1937, 104th
 }
 
 # Scope: country (PDS). Every branch loses up to 6 points, the sum becomes three contingents.

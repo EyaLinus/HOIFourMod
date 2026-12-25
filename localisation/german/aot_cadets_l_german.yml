@@ -1,6 +1,8 @@
 ﻿l_german:
  aot_cadet_corps_category:0 "Kadettenkorps"
- aot_cadet_corps_category_desc:0 "Jeder Abschlussjahrgang verschiebt das Gleichgewicht zwischen den drei Zweigen. Der Einfluss ergibt zusammen immer 100. Der Adel bekommt nie Kadetten.\n\nAufklärungstrupp: [?aot_inf_scout|Y0] - [GetAotScoutStatus]\nMauergarnison: [?aot_inf_garrison|Y0] - [GetAotGarrisonStatus]\nMilitärpolizei: [?aot_inf_mp|Y0] - [GetAotMpStatus]\nAdel: [?aot_inf_nobility|Y0]\n\nOffene Kontingente: [?aot_cadet_contingents|Y0]. Das nächste bringt [?aot_cadet_share|Y0] Einfluss."
+ aot_cadet_corps_category_desc:0 "Jeder Abschlussjahrgang verschiebt das Gleichgewicht zwischen den drei Zweigen. Der Einfluss ergibt zusammen immer 100. Der Adel bekommt nie Kadetten.\n\nAufklärungstrupp: [?aot_inf_scout|Y0] - [GetAotScoutStatus]\nMauergarnison: [?aot_inf_garrison|Y0] - [GetAotGarrisonStatus]\nMilitärpolizei: [?aot_inf_mp|Y0] - [GetAotMpStatus]\nAdel: [?aot_inf_nobility|Y0]\n\n[GetAotCadetsWaiting]"
+ aot_cadets_waiting:0 "Offene Kontingente: [?aot_cadet_contingents|Y0]. Das nächste bringt [?aot_cadet_share|Y0] Einfluss.\nDie Wirkungen der Zweige ändern sich erst, wenn der ganze Jahrgang verteilt ist."
+ aot_cadets_none_waiting:0 "Kein Jahrgang wartet auf Befehle."
  aot_status_steady:0 "Stabil"
  aot_status_scout_neglected:0 "§RVernachlässigt§! (Ausbildungszeit für 3D-Truppen §R+25 %§!, Angriff der Spezialkräfte §R-10 %§!)"
  aot_status_scout_strong:0 "§GStark§! (Ausbildungszeit für 3D-Truppen §G-20 %§!, Angriff der Spezialkräfte §G+10 %§!)"

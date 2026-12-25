@@ -56,3 +56,15 @@ defined_text = {
 		localization_key = aot_status_steady
 	}
 }
+
+# Contingents of the class that is waiting. The modifiers change only after the last one.
+defined_text = {
+	name = GetAotCadetsWaiting
+	text = {
+		trigger = { check_variable = { aot_cadet_contingents > 0 } }
+		localization_key = aot_cadets_waiting
+	}
+	text = {
+		localization_key = aot_cadets_none_waiting
+	}
+}
