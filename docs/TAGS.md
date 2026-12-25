@@ -62,3 +62,4 @@ Alle Debug-Events stehen in `events/aot_debug_events.txt`. Jedes System hat dort
 | aot_debug.60–69 | Story: Shiganshina, Rückeroberung, Trost | #23, #26, #28 |
 | aot_debug.70–79 | Flüchtlinge und Zufallsevents | #27 |
 | aot_debug.80–99 | Expeditionen, Wissen | MVP-28, MVP-32 |
+| aot_debug.100–109 | Tuning der ODM-Ausrüstung | #19 |

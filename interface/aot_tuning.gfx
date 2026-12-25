@@ -1,0 +1,33 @@
+spriteTypes = {
+	spriteType = {
+		name = "GFX_aot_tune_bar"
+		texturefile = "gfx/interface/aot_tuning/aot_tune_bar.tga"
+		noOfFrames = 5
+	}
+	spriteType = {
+		name = "GFX_aot_tune_plus"
+		texturefile = "gfx/interface/aot_tuning/aot_tune_plus.tga"
+		effectFile = "gfx/FX/buttonstate.lua"
+	}
+	spriteType = {
+		name = "GFX_aot_tune_minus"
+		texturefile = "gfx/interface/aot_tuning/aot_tune_minus.tga"
+		effectFile = "gfx/FX/buttonstate.lua"
+	}
+	spriteType = {
+		name = "GFX_aot_tune_blades"
+		texturefile = "gfx/interface/aot_tuning/aot_tune_blades.tga"
+	}
+	spriteType = {
+		name = "GFX_aot_tune_nape"
+		texturefile = "gfx/interface/aot_tuning/aot_tune_nape.tga"
+	}
+	spriteType = {
+		name = "GFX_aot_tune_gas"
+		texturefile = "gfx/interface/aot_tuning/aot_tune_gas.tga"
+	}
+	spriteType = {
+		name = "GFX_aot_tune_formation"
+		texturefile = "gfx/interface/aot_tuning/aot_tune_formation.tga"
+	}
+}
