@@ -326,7 +326,7 @@ class Graphics:
         px = self.images["trees"].px
         ky, kx = (a / b for a, b in zip(self.export.ids.shape, px.shape))
         # Eine Baumgruppe deckt mehrere Pixel ab, direkt an der Küste stünde sie halb im Wasser
-        inland = ndi.distance_transform_edt(self.dry) > 3
+        inland = ndi.distance_transform_edt(self.dry) > 5
         wood = ndi.uniform_filter((self.kind["forest"] & self.dry & ~self.wall & ~self.town).astype(float), 3)
         chance = self.rng.random(px.shape)
         for r in range(px.shape[0]):
