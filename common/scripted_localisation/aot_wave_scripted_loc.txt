@@ -1,0 +1,83 @@
+# Texts of the Titan waves (#24)
+
+defined_text = {
+	name = GetAotWaveGate
+	text = {
+		trigger = { check_variable = { TTN.aot_wave_gate = 1 } }
+		localization_key = aot_wave_gate_utopia
+	}
+	text = {
+		trigger = { check_variable = { TTN.aot_wave_gate = 2 } }
+		localization_key = aot_wave_gate_karanes
+	}
+	text = {
+		trigger = { check_variable = { TTN.aot_wave_gate = 3 } }
+		localization_key = aot_wave_gate_trost
+	}
+	text = {
+		trigger = { check_variable = { TTN.aot_wave_gate = 4 } }
+		localization_key = aot_wave_gate_krolva
+	}
+}
+
+defined_text = {
+	name = GetAotWaveForce
+	text = {
+		trigger = { check_variable = { TTN.aot_wave_number = 1 } }
+		localization_key = aot_wave_force_1
+	}
+	text = {
+		trigger = { check_variable = { TTN.aot_wave_number = 2 } }
+		localization_key = aot_wave_force_2
+	}
+	text = {
+		trigger = { check_variable = { TTN.aot_wave_number = 3 } }
+		localization_key = aot_wave_force_3
+	}
+	text = {
+		trigger = { check_variable = { TTN.aot_wave_number = 4 } }
+		localization_key = aot_wave_force_4
+	}
+	text = {
+		trigger = { check_variable = { TTN.aot_wave_number = 5 } }
+		localization_key = aot_wave_force_5
+	}
+	text = {
+		trigger = { check_variable = { TTN.aot_wave_number = 6 } }
+		localization_key = aot_wave_force_6
+	}
+}
+
+defined_text = {
+	name = GetAotWaveStatus
+	text = {
+		trigger = { TTN = { aot_titan_wave_active = yes } }
+		localization_key = aot_wave_status_attack
+	}
+	text = {
+		trigger = { aot_titan_wave_gathering = yes }
+		localization_key = aot_wave_status_gathering
+	}
+	text = {
+		trigger = { aot_titans_hold_a_gate = yes }
+		localization_key = aot_wave_status_breach
+	}
+	text = {
+		localization_key = aot_wave_status_quiet
+	}
+}
+
+defined_text = {
+	name = GetAotPressureGrowth
+	text = {
+		trigger = { check_variable = { var = aot_inf_garrison value = 40 compare = greater_than_or_equals } }
+		localization_key = aot_pressure_growth_strong
+	}
+	text = {
+		trigger = { check_variable = { var = aot_inf_garrison value = 15 compare = less_than } }
+		localization_key = aot_pressure_growth_neglected
+	}
+	text = {
+		localization_key = aot_pressure_growth_steady
+	}
+}
