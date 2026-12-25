@@ -1,0 +1,5 @@
+# Scope: country (any). Vanilla decisions and triggers ask for this event target every day, but only the
+# removed country history sets it. PRC owns no land here, so nothing becomes available.
+aot_set_vanilla_event_targets = {
+	PRC = { save_global_event_target_as = WTT_communist_china }
+}

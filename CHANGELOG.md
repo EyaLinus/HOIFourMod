@@ -8,3 +8,4 @@
 - Paradis steht als echte Karte im Spiel: 31 States, drei unpassierbare Mauern, 12 Districts mit Festung, Siegpunkte und Bahnlinien. Die Titanen besitzen das Land außerhalb der Mauern
 - Technischer Vorabtest zu Titanen-KI, Mauern und Boni: docs/spikes/titans.md
 - Checks melden erfundene Script-Befehle und `has_dlc` ohne `else`
+- Entscheidungen mit Bezug zur echten Welt sind gesperrt (Kanäle, formbare Nationen, Rohstoffsuche und andere)
