@@ -161,6 +161,42 @@ country_event = {
 
 ##### 30-39 Walls (#22) #####
 
+# Integrity, breach. Start values: aot_debug.1, but lost rings do not come back
+country_event = {
+	id = aot_debug.30
+	title = aot_debug.30.t
+	desc = aot_debug.30.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+
+	# Close
+	option = {
+		name = aot_debug.30.a
+	}
+	option = {
+		name = aot_debug.30.b
+		set_variable = { aot_wall_maria = 50 }
+		set_variable = { aot_wall_rose = 50 }
+		set_variable = { aot_wall_sina = 50 }
+	}
+	# Rose must stay with Paradis at 0
+	option = {
+		name = aot_debug.30.c
+		hidden_effect = {
+			set_temp_variable = { aot_wall_damage = 100 }
+			aot_damage_wall_rose = yes
+		}
+	}
+	option = {
+		name = aot_debug.30.e
+		hidden_effect = { aot_breach_wall_maria = yes }
+	}
+	option = {
+		name = aot_debug.30.f
+		hidden_effect = { aot_breach_wall_rose = yes }
+	}
+}
+
 ##### 40-49 Pressure and waves (#24) #####
 
 ##### 50-59 Cadet Corps (#32) #####

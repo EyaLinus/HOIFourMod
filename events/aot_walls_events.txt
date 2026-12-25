@@ -1,0 +1,35 @@
+add_namespace = aot_walls
+
+# Design and texts: docs/events/aot_walls.md
+
+# Refugees, three days after a ring is lost
+country_event = {
+	id = aot_walls.1
+	title = aot_walls.1.t
+	desc = {
+		text = aot_walls.1.d_sina
+		trigger = { has_global_flag = aot_sina_fallen }
+	}
+	desc = {
+		text = aot_walls.1.d_rose
+		trigger = {
+			has_global_flag = aot_rose_fallen
+			NOT = { has_global_flag = aot_sina_fallen }
+		}
+	}
+	desc = {
+		text = aot_walls.1.d_maria
+		trigger = {
+			NOT = { has_global_flag = aot_rose_fallen }
+			NOT = { has_global_flag = aot_sina_fallen }
+		}
+	}
+	picture = GFX_report_event_generic_train
+	is_triggered_only = yes
+
+	# People and divisions were moved by the breach itself
+	option = {
+		name = aot_walls.1.a
+		custom_effect_tooltip = aot_walls_refugees_tt
+	}
+}

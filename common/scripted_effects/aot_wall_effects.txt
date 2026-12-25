@@ -1,0 +1,383 @@
+# Walls (#22). Integrity is 0 to 100 per wall, gates and rings change only through the breach
+# effects. How to call them: docs/events/aot_walls.md
+
+# Scope: country (PDS). Set temp variable aot_wall_damage first.
+# Maria falls at 0. Rose and Sina stay at 0 until the basement, before that only the story breaches them.
+aot_damage_wall_maria = {
+	if = {
+		limit = {
+			NOT = { has_global_flag = aot_maria_fallen }
+		}
+		subtract_from_variable = { aot_wall_maria = aot_wall_damage }
+		aot_clamp_shared_state = yes
+		if = {
+			limit = { check_variable = { aot_wall_maria < 1 } }
+			aot_breach_wall_maria = yes
+		}
+	}
+}
+
+aot_damage_wall_rose = {
+	if = {
+		limit = {
+			NOT = { has_global_flag = aot_rose_fallen }
+		}
+		subtract_from_variable = { aot_wall_rose = aot_wall_damage }
+		aot_clamp_shared_state = yes
+		if = {
+			limit = {
+				check_variable = { aot_wall_rose < 1 }
+				has_global_flag = aot_basement_reached
+			}
+			aot_breach_wall_rose = yes
+		}
+	}
+}
+
+aot_damage_wall_sina = {
+	if = {
+		limit = {
+			NOT = { has_global_flag = aot_sina_fallen }
+		}
+		subtract_from_variable = { aot_wall_sina = aot_wall_damage }
+		aot_clamp_shared_state = yes
+		if = {
+			limit = {
+				check_variable = { aot_wall_sina < 1 }
+				has_global_flag = aot_basement_reached
+			}
+			aot_breach_wall_sina = yes
+		}
+	}
+}
+
+# Scope: country (PDS). Set temp variable aot_wall_repair first. A fallen wall is not repaired.
+aot_repair_wall_maria = {
+	if = {
+		limit = {
+			NOT = { has_global_flag = aot_maria_fallen }
+		}
+		add_to_variable = { aot_wall_maria = aot_wall_repair }
+		aot_clamp_shared_state = yes
+	}
+}
+
+aot_repair_wall_rose = {
+	if = {
+		limit = {
+			NOT = { has_global_flag = aot_rose_fallen }
+		}
+		add_to_variable = { aot_wall_rose = aot_wall_repair }
+		aot_clamp_shared_state = yes
+	}
+}
+
+aot_repair_wall_sina = {
+	if = {
+		limit = {
+			NOT = { has_global_flag = aot_sina_fallen }
+		}
+		add_to_variable = { aot_wall_sina = aot_wall_repair }
+		aot_clamp_shared_state = yes
+	}
+}
+
+# Scope: country (PDS). Called by on_monthly_PDS. Same thresholds as aot_update_branch_status,
+# GetAotWallUpkeep shows the numbers.
+aot_monthly_wall_upkeep = {
+	set_temp_variable = { aot_wall_repair = 2 }
+	if = {
+		limit = {
+			check_variable = {
+				var = aot_inf_garrison
+				value = 40
+				compare = greater_than_or_equals
+			}
+		}
+		set_temp_variable = { aot_wall_repair = 4 }
+	}
+	else_if = {
+		limit = {
+			check_variable = {
+				var = aot_inf_garrison
+				value = 15
+				compare = less_than
+			}
+		}
+		set_temp_variable = { aot_wall_repair = 1 }
+	}
+	aot_repair_wall_maria = yes
+	aot_repair_wall_rose = yes
+	aot_repair_wall_sina = yes
+}
+
+##### Breach #####
+# Each one opens the southern gate, moves half of the people and all divisions of Paradis one
+# ring inwards and gives the ring to the Titans. tools/tests/test_walls.py checks the numbers.
+
+# Scope: country (PDS). Shiganshina falls, the Titans get everything between Maria and Rose.
+aot_breach_wall_maria = {
+	if = {
+		limit = {
+			NOT = { has_global_flag = aot_maria_fallen }
+		}
+		set_global_flag = aot_maria_fallen
+		set_variable = { aot_wall_maria = 0 }
+
+		1095 = {
+			set_building_level = {
+				type = bunker
+				level = 0
+				province = { id = 13757 }
+			}
+		}
+
+		1093 = {
+			add_manpower = -25000
+			teleport_armies = {
+				limit = { tag = PDS }
+				to_state = 1099
+			}
+			aot_give_state_to_titans = yes
+		}
+		1103 = {
+			add_manpower = -75000
+			teleport_armies = {
+				limit = { tag = PDS }
+				to_state = 1099
+			}
+			aot_give_state_to_titans = yes
+		}
+		1094 = {
+			add_manpower = -25000
+			teleport_armies = {
+				limit = { tag = PDS }
+				to_state = 1100
+			}
+			aot_give_state_to_titans = yes
+		}
+		1104 = {
+			add_manpower = -75000
+			teleport_armies = {
+				limit = { tag = PDS }
+				to_state = 1100
+			}
+			aot_give_state_to_titans = yes
+		}
+		1095 = {
+			add_manpower = -25000
+			teleport_armies = {
+				limit = { tag = PDS }
+				to_state = 1101
+			}
+			aot_give_state_to_titans = yes
+		}
+		1105 = {
+			add_manpower = -75000
+			teleport_armies = {
+				limit = { tag = PDS }
+				to_state = 1101
+			}
+			aot_give_state_to_titans = yes
+		}
+		1096 = {
+			add_manpower = -25000
+			teleport_armies = {
+				limit = { tag = PDS }
+				to_state = 1102
+			}
+			aot_give_state_to_titans = yes
+		}
+		1106 = {
+			add_manpower = -75000
+			teleport_armies = {
+				limit = { tag = PDS }
+				to_state = 1102
+			}
+			aot_give_state_to_titans = yes
+		}
+
+		1099 = { add_manpower = 100000 }
+		1100 = { add_manpower = 100000 }
+		1101 = { add_manpower = 100000 }
+		1102 = { add_manpower = 100000 }
+		add_to_variable = { aot_refugees = 400 }
+		country_event = {
+			id = aot_walls.1
+			days = 3
+		}
+	}
+}
+
+# Scope: country (PDS). Trost falls, the Titans get everything between Rose and Sina.
+aot_breach_wall_rose = {
+	if = {
+		limit = {
+			NOT = { has_global_flag = aot_rose_fallen }
+		}
+		set_global_flag = aot_rose_fallen
+		set_variable = { aot_wall_rose = 0 }
+
+		1091 = {
+			set_building_level = {
+				type = bunker
+				level = 0
+				province = { id = 13741 }
+			}
+		}
+
+		1089 = {
+			add_manpower = -50000
+			teleport_armies = {
+				limit = { tag = PDS }
+				to_state = 1097
+			}
+			aot_give_state_to_titans = yes
+		}
+		1099 = {
+			add_manpower = -125000
+			teleport_armies = {
+				limit = { tag = PDS }
+				to_state = 1097
+			}
+			aot_give_state_to_titans = yes
+		}
+		1090 = {
+			add_manpower = -50000
+			teleport_armies = {
+				limit = { tag = PDS }
+				to_state = 1098
+			}
+			aot_give_state_to_titans = yes
+		}
+		1100 = {
+			add_manpower = -125000
+			teleport_armies = {
+				limit = { tag = PDS }
+				to_state = 1098
+			}
+			aot_give_state_to_titans = yes
+		}
+		1091 = {
+			add_manpower = -50000
+			teleport_armies = {
+				limit = { tag = PDS }
+				to_state = 1098
+			}
+			aot_give_state_to_titans = yes
+		}
+		1101 = {
+			add_manpower = -125000
+			teleport_armies = {
+				limit = { tag = PDS }
+				to_state = 1098
+			}
+			aot_give_state_to_titans = yes
+		}
+		1092 = {
+			add_manpower = -50000
+			teleport_armies = {
+				limit = { tag = PDS }
+				to_state = 1097
+			}
+			aot_give_state_to_titans = yes
+		}
+		1102 = {
+			add_manpower = -125000
+			teleport_armies = {
+				limit = { tag = PDS }
+				to_state = 1097
+			}
+			aot_give_state_to_titans = yes
+		}
+
+		1097 = { add_manpower = 350000 }
+		1098 = { add_manpower = 350000 }
+		add_to_variable = { aot_refugees = 700 }
+		country_event = {
+			id = aot_walls.1
+			days = 3
+		}
+	}
+}
+
+# Scope: country (PDS). Ehrmich falls, only Mitras is left.
+aot_breach_wall_sina = {
+	if = {
+		limit = {
+			NOT = { has_global_flag = aot_sina_fallen }
+		}
+		set_global_flag = aot_sina_fallen
+		set_variable = { aot_wall_sina = 0 }
+
+		1087 = {
+			set_building_level = {
+				type = bunker
+				level = 0
+				province = { id = 13725 }
+			}
+		}
+
+		1085 = {
+			add_manpower = -40000
+			teleport_armies = {
+				limit = { tag = PDS }
+				to_state = 543
+			}
+			aot_give_state_to_titans = yes
+		}
+		1086 = {
+			add_manpower = -40000
+			teleport_armies = {
+				limit = { tag = PDS }
+				to_state = 543
+			}
+			aot_give_state_to_titans = yes
+		}
+		1087 = {
+			add_manpower = -40000
+			teleport_armies = {
+				limit = { tag = PDS }
+				to_state = 543
+			}
+			aot_give_state_to_titans = yes
+		}
+		1088 = {
+			add_manpower = -40000
+			teleport_armies = {
+				limit = { tag = PDS }
+				to_state = 543
+			}
+			aot_give_state_to_titans = yes
+		}
+		1097 = {
+			add_manpower = -175000
+			teleport_armies = {
+				limit = { tag = PDS }
+				to_state = 543
+			}
+			aot_give_state_to_titans = yes
+		}
+		1098 = {
+			add_manpower = -175000
+			teleport_armies = {
+				limit = { tag = PDS }
+				to_state = 543
+			}
+			aot_give_state_to_titans = yes
+		}
+
+		543 = { add_manpower = 510000 }
+		add_to_variable = { aot_refugees = 510 }
+		country_event = {
+			id = aot_walls.1
+			days = 3
+		}
+	}
+}
+
+# Internal. Scope: state. Nobody is left to resist, and the Titans have no garrisons to pay.
+aot_give_state_to_titans = {
+	force_disable_resistance = TTN
+	transfer_state_to = TTN
+}

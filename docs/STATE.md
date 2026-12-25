@@ -11,6 +11,7 @@ Hier steht jede Variable und jedes Flag, das mehr als ein Feature liest oder sch
 | `aot_wall_maria` | PDS | 0–100 | 100 | Integrität Wall Maria | #22 | angelegt |
 | `aot_wall_rose` | PDS | 0–100 | 100 | Integrität Wall Rose | #22 | angelegt |
 | `aot_wall_sina` | PDS | 0–100 | 100 | Integrität Wall Sina | #22 | angelegt |
+| `aot_refugees` | PDS | ab 0 | 0 | Flüchtlinge in Tausend, die bisher einen Ring nach innen gezogen sind. #27 darf den Wert senken | #22, #27 | angelegt |
 | `aot_knowledge` | PDS | 0–100 | 0 | Wissen über Titanen und Außenwelt | MVP-28 | angelegt |
 | `aot_titan_pressure` | State | 0–100 | 0 (nicht gesetzt) | Druck der Titanen auf diesen Grenz-State | #24 | reserviert |
 | `aot_inf_scout` | PDS | 0–100 | 15 | Einfluss Survey Corps | #32 | angelegt |
@@ -27,6 +28,7 @@ Startwerte der Mauern und des Wissens sind Platzhalter. Die Einfluss-Werte komme
 - Die vier `aot_inf_*` ergeben zusammen immer 100. Wer einen Wert erhöht, senkt im selben Effekt einen anderen. Während ein Abschluss läuft (`aot_cadet_contingents` über 0) dürfen sie darunter liegen, dann gilt: Summe der vier plus `aot_cadet_pool` = 100.
 - Nach jeder Änderung an `aot_inf_*` `aot_update_branch_status` aufrufen. Der Effekt setzt die Modifier der Zweige und warnt den Spieler. Der Adel ändert sich nur durch Events und Fokusse.
 - `aot_clamp_shared_state` hält nur den Bereich 0–100 ein. Es repariert die Summe **nicht**.
+- Mauern nur über die Effekte aus `docs/events/aot_walls.md` ändern, nicht direkt.
 - Nach jeder Änderung an Mauern oder Wissen `aot_clamp_shared_state` aufrufen. Für den Druck je State legt #24 einen eigenen Begrenzungs-Effekt an.
 - Nicht gesetzte Variablen zählen in HoI4 als 0. Deshalb muss `aot_titan_pressure` nicht in jedem State angelegt werden.
 
@@ -35,7 +37,9 @@ Startwerte der Mauern und des Wissens sind Platzhalter. Die Einfluss-Werte komme
 | Flag | Art | Gesetzt wenn | Issue | Stand |
 |---|---|---|---|---|
 | `aot_shared_state_ready` | Country (PDS) | Startwerte wurden gesetzt; verhindert ein zweites Setzen | #4 | angelegt |
-| `aot_maria_fallen` | Global | Wall Maria ist an die Titanen gefallen | #22, #23 | reserviert |
+| `aot_maria_fallen` | Global | Wall Maria ist an die Titanen gefallen. Nur über `aot_breach_wall_maria` setzen | #22, #23 | angelegt |
+| `aot_rose_fallen` | Global | wie oben für Wall Rose, nur über `aot_breach_wall_rose` | #22 | angelegt |
+| `aot_sina_fallen` | Global | wie oben für Wall Sina, nur über `aot_breach_wall_sina` | #22 | angelegt |
 | `aot_basement_reached` | Global | „The Basement“ ist abgeschlossen; erst danach können Rose und Sina durch Integrität 0 fallen. Nur über den Effekt `aot_reach_basement` setzen, er deckt auch Name und Flagge von Marley auf | #8, #22, MVP-41 | angelegt |
 
 ## Gemeinsame Dateien
