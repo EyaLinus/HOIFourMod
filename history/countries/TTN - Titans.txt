@@ -1,5 +1,6 @@
 # Enemy only. Divisions, spawns and AI follow with #21.
-capital = 1082
+# Interim, #14 moves the capital to Paradis
+capital = 897
 
 set_research_slots = 0
 set_stability = 1

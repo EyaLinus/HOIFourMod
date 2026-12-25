@@ -5,8 +5,11 @@ on_actions = {
 		effect = {
 			log = "aot: on_startup"
 
-			PDS = { aot_init_shared_state = yes }
-			aot_redirect_player_to_paradis = yes
+			# on_startup has no country scope of its own
+			PDS = {
+				aot_init_shared_state = yes
+				aot_redirect_player_to_paradis = yes
+			}
 		}
 	}
 

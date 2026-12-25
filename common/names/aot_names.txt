@@ -22,38 +22,38 @@ PDS = {
 MRL = {
 	male = {
 		names = {
-			Unknown
+			"Unknown" "Unnamed" "Nameless" "Distant" "Foreign" "Veiled" "Silent" "Hidden" "Faceless" "Obscure" "Remote" "Shrouded"
 		}
 	}
 	female = {
 		names = {
-			Unknown
+			"Unknown" "Unnamed" "Nameless" "Distant" "Foreign" "Veiled" "Silent" "Hidden" "Faceless" "Obscure" "Remote" "Shrouded"
 		}
 	}
 	surnames = {
-		Officer
+		"Officer" "Commander" "Captain" "Colonel" "Major" "Marshal" "Stranger" "Envoy" "Observer" "Figure"
 	}
 	callsigns = {
-		Officer
+		"Officer" "Commander" "Captain" "Colonel" "Major" "Marshal" "Stranger" "Envoy" "Observer" "Figure"
 	}
 }
 
 TTN = {
 	male = {
 		names = {
-			Nameless
+			"Grinning" "Crawling" "Silent" "Staring" "Wandering" "Gaunt" "Bearded" "Hunched" "Hungry" "Lumbering" "Sleeping" "Laughing"
 		}
 	}
 	female = {
 		names = {
-			Nameless
+			"Grinning" "Crawling" "Silent" "Staring" "Wandering" "Gaunt" "Bearded" "Hunched" "Hungry" "Lumbering" "Sleeping" "Laughing"
 		}
 	}
 	surnames = {
-		Titan
+		"Titan" "Giant" "Wanderer" "Devourer" "Stalker" "Runner" "Climber" "Crawler" "Brute" "Hulk"
 	}
 	callsigns = {
-		Titan
+		"Titan" "Giant" "Wanderer" "Devourer" "Stalker" "Runner" "Climber" "Crawler" "Brute" "Hulk"
 	}
 }
 

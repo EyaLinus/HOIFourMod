@@ -5,7 +5,7 @@ aot_reach_basement = {
 	MRL = { set_cosmetic_tag = MRL_MARLEY }
 }
 
-# Scope: any. The bookmark offers only Paradis, but the map still allows picking other
+# Scope: country (PDS). The bookmark offers only Paradis, but the map still allows picking other
 # countries. Whoever starts as Marley or the Titans is moved to Paradis.
 aot_redirect_player_to_paradis = {
 	if = {
