@@ -4,39 +4,41 @@ Erzeugt von `tools/paradis_map/export.py`, nicht von Hand ändern. State-IDs ste
 
 ## States
 
-| ID | Key | Name | Besitzer | Provinzen |
-|---|---|---|---|---|
-| 543 | `mitras` | Mitras | PDS | 7 |
-| 1082 | `wall_maria` | Wall Maria | PDS | 8 |
-| 1083 | `wall_rose` | Wall Rose | PDS | 8 |
-| 1084 | `wall_sina` | Wall Sina | PDS | 8 |
-| 1085 | `orvud` | Orvud District | PDS | 2 |
-| 1086 | `stohess` | Stohess District | PDS | 2 |
-| 1087 | `ehrmich` | Ehrmich District | PDS | 2 |
-| 1088 | `yarckel` | Yarckel District | PDS | 2 |
-| 1089 | `utopia` | Utopia District | PDS | 2 |
-| 1090 | `karanes` | Karanes District | PDS | 2 |
-| 1091 | `trost` | Trost District | PDS | 2 |
-| 1092 | `krolva` | Krolva District | PDS | 2 |
-| 1093 | `nedlay` | Nedlay District | PDS | 2 |
-| 1094 | `holst` | Holst District | PDS | 2 |
-| 1095 | `shiganshina` | Shiganshina District | PDS | 2 |
-| 1096 | `quinta` | Quinta District | PDS | 2 |
-| 1097 | `sina_north` | Northern Sina | PDS | 14 |
-| 1098 | `sina_south` | Southern Sina | PDS | 14 |
-| 1099 | `rose_north` | Northern Rose | PDS | 26 |
-| 1100 | `rose_east` | Eastern Rose | PDS | 14 |
-| 1101 | `rose_south` | Southern Rose | PDS | 19 |
-| 1102 | `rose_west` | Western Rose | PDS | 12 |
-| 1103 | `maria_north` | Northern Maria | PDS | 27 |
-| 1104 | `maria_east` | Eastern Maria | PDS | 21 |
-| 1105 | `maria_south` | Southern Maria | PDS | 25 |
-| 1106 | `maria_west` | Western Maria | PDS | 22 |
-| 1107 | `outside_peninsula` | Northern Peninsula | TTN | 19 |
-| 1108 | `outside_north` | Northern Wilds | TTN | 44 |
-| 1109 | `outside_east` | Eastern Wilds | TTN | 14 |
-| 1110 | `outside_south` | Southern Wilds | TTN | 26 |
-| 1111 | `outside_west` | Western Wilds | TTN | 13 |
+| ID | Key | Name | Besitzer | Provinzen | Bevölkerung | Zivil | Militär | Rohstoffe |
+|---|---|---|---|---|---|---|---|---|
+| 543 | `mitras` | Mitras | PDS | 7 | 500000 | 4 | 2 | – |
+| 1082 | `wall_maria` | Wall Maria | PDS | 8 | 1 | 0 | 0 | – |
+| 1083 | `wall_rose` | Wall Rose | PDS | 8 | 1 | 0 | 0 | – |
+| 1084 | `wall_sina` | Wall Sina | PDS | 8 | 1 | 0 | 0 | – |
+| 1085 | `orvud` | Orvud District | PDS | 2 | 80000 | 1 | 0 | – |
+| 1086 | `stohess` | Stohess District | PDS | 2 | 80000 | 0 | 1 | – |
+| 1087 | `ehrmich` | Ehrmich District | PDS | 2 | 80000 | 0 | 1 | – |
+| 1088 | `yarckel` | Yarckel District | PDS | 2 | 80000 | 1 | 0 | – |
+| 1089 | `utopia` | Utopia District | PDS | 2 | 100000 | 0 | 1 | – |
+| 1090 | `karanes` | Karanes District | PDS | 2 | 100000 | 1 | 0 | – |
+| 1091 | `trost` | Trost District | PDS | 2 | 100000 | 0 | 1 | – |
+| 1092 | `krolva` | Krolva District | PDS | 2 | 100000 | 1 | 0 | – |
+| 1093 | `nedlay` | Nedlay District | PDS | 2 | 50000 | 0 | 1 | – |
+| 1094 | `holst` | Holst District | PDS | 2 | 50000 | 0 | 1 | – |
+| 1095 | `shiganshina` | Shiganshina District | PDS | 2 | 50000 | 1 | 0 | – |
+| 1096 | `quinta` | Quinta District | PDS | 2 | 50000 | 1 | 0 | – |
+| 1097 | `sina_north` | Northern Sina | PDS | 14 | 350000 | 1 | 1 | tungsten 2 |
+| 1098 | `sina_south` | Southern Sina | PDS | 14 | 350000 | 1 | 1 | steel 2 |
+| 1099 | `rose_north` | Northern Rose | PDS | 26 | 250000 | 0 | 1 | steel 3, tungsten 4 |
+| 1100 | `rose_east` | Eastern Rose | PDS | 14 | 250000 | 1 | 0 | coal 2 |
+| 1101 | `rose_south` | Southern Rose | PDS | 19 | 250000 | 1 | 3 | steel 3, coal 3 |
+| 1102 | `rose_west` | Western Rose | PDS | 12 | 250000 | 1 | 0 | steel 2, tungsten 3 |
+| 1103 | `maria_north` | Northern Maria | PDS | 27 | 150000 | 0 | 1 | steel 5, tungsten 3 |
+| 1104 | `maria_east` | Eastern Maria | PDS | 21 | 150000 | 1 | 0 | steel 3 |
+| 1105 | `maria_south` | Southern Maria | PDS | 25 | 150000 | 1 | 1 | coal 3, tungsten 1 |
+| 1106 | `maria_west` | Western Maria | PDS | 22 | 150000 | 1 | 0 | steel 3 |
+| 1107 | `outside_peninsula` | Northern Peninsula | TTN | 19 | 1000 | 0 | 0 | – |
+| 1108 | `outside_north` | Northern Wilds | TTN | 44 | 1000 | 0 | 0 | – |
+| 1109 | `outside_east` | Eastern Wilds | TTN | 14 | 1000 | 0 | 0 | – |
+| 1110 | `outside_south` | Southern Wilds | TTN | 26 | 1000 | 0 | 0 | – |
+| 1111 | `outside_west` | Western Wilds | TTN | 13 | 1000 | 0 | 0 | – |
+
+Zivil und Militär sind Fabriken. Rohstoffe stehen ohne die Zuschläge des Spiels für Infrastruktur und Bahnanschluss.
 
 ## Districts
 

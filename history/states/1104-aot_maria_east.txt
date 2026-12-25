@@ -4,12 +4,16 @@ state = {
 	name = "aot_state_maria_east"
 	manpower = 150000
 	state_category = rural
+	resources = {
+		steel = 3
+	}
 	history = {
 		owner = PDS
 		add_core_of = PDS
 		victory_points = { 13510 1 }
 		buildings = {
 			infrastructure = 1
+			industrial_complex = 1
 		}
 	}
 	provinces = {
