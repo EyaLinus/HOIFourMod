@@ -22,9 +22,9 @@ on_actions = {
 		}
 	}
 
-	# Monthly pulse for Paradis, enable with the first feature that needs it (#22):
-	# on_monthly_PDS = {
-	# 	effect = {
-	# 	}
-	# }
+	on_monthly_PDS = {
+		effect = {
+			aot_monthly_wall_upkeep = yes
+		}
+	}
 }

@@ -12,6 +12,7 @@ aot_init_shared_state = {
 		set_variable = { aot_wall_maria = 100 }
 		set_variable = { aot_wall_rose = 100 }
 		set_variable = { aot_wall_sina = 100 }
+		set_variable = { aot_refugees = 0 }
 
 		set_variable = { aot_knowledge = 0 }
 

@@ -15,3 +15,4 @@
 - Entscheidungen mit Bezug zur echten Welt sind gesperrt (Kanäle, formbare Nationen, Rohstoffsuche und andere)
 - KI-Strategien und Ereignis-Auslöser der vanilla-Länder sind abgeschaltet
 - Kadettenkorps: Vier Jahrgänge schließen bis Oktober 1937 ab, der Spieler verteilt sie auf Aufklärungstrupp, Mauergarnison und Militärpolizei
+- Mauern: Integrität von 0 bis 100 je Mauer, Reparatur per Entscheidung, monatliche Pflege durch die Mauergarnison, Durchbruch mit Verlust des Rings und Flüchtlingen

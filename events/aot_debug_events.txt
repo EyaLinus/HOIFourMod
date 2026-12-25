@@ -159,7 +159,7 @@ country_event = {
 
 ##### 20-29 Titan country and spawns (#21) #####
 
-# Wall Maria, a wave at Trost and its end
+# A wave at Trost and its end
 country_event = {
 	id = aot_debug.20
 	title = aot_debug.20.t
@@ -171,23 +171,7 @@ country_event = {
 	option = {
 		name = aot_debug.20.a
 	}
-	# Only the land and the Hordes, without the story (#22, #23)
-	option = {
-		name = aot_debug.20.b
-		TTN = {
-			transfer_state = 1082
-			transfer_state = 1093
-			transfer_state = 1094
-			transfer_state = 1095
-			transfer_state = 1096
-			transfer_state = 1103
-			transfer_state = 1104
-			transfer_state = 1105
-			transfer_state = 1106
-		}
-		aot_station_titans_at_rose = yes
-	}
-	# Works only after Wall Maria has fallen
+	# Works only after Wall Maria has fallen, see aot_debug.30
 	option = {
 		name = aot_debug.20.c
 		trigger = {
@@ -210,6 +194,42 @@ country_event = {
 }
 
 ##### 30-39 Walls (#22) #####
+
+# Integrity, breach. Start values: aot_debug.1, but lost rings do not come back
+country_event = {
+	id = aot_debug.30
+	title = aot_debug.30.t
+	desc = aot_debug.30.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+
+	# Close
+	option = {
+		name = aot_debug.30.a
+	}
+	option = {
+		name = aot_debug.30.b
+		set_variable = { aot_wall_maria = 50 }
+		set_variable = { aot_wall_rose = 50 }
+		set_variable = { aot_wall_sina = 50 }
+	}
+	# Rose must stay with Paradis at 0
+	option = {
+		name = aot_debug.30.c
+		hidden_effect = {
+			set_temp_variable = { aot_wall_damage = 100 }
+			aot_damage_wall_rose = yes
+		}
+	}
+	option = {
+		name = aot_debug.30.e
+		hidden_effect = { aot_breach_wall_maria = yes }
+	}
+	option = {
+		name = aot_debug.30.f
+		hidden_effect = { aot_breach_wall_rose = yes }
+	}
+}
 
 ##### 40-49 Pressure and waves (#24) #####
 

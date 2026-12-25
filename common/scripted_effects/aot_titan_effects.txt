@@ -200,7 +200,7 @@ aot_titans_monthly = {
 
 ##### Movement and waves #####
 
-# Scope: any. Call after TTN has taken Wall Maria (#22, #23): the Hordes move up to Wall Rose,
+# Scope: any. Called by aot_breach_wall_maria: the Hordes move up to Wall Rose,
 # two to each side and the rest in the south.
 aot_station_titans_at_rose = {
 	1107 = {
