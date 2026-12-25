@@ -32,6 +32,27 @@ aot_titans_hold = {
 	}
 }
 
+# After the fall of Wall Maria: a third of the Hordes stays behind the front in the south
+aot_titans_southern_reserve = {
+	allowed = { original_tag = TTN }
+	enable = {
+		1105 = { is_controlled_by = TTN }
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = put_unit_buffers
+		ratio = 0.33
+		order_id = 1
+		states = {
+			1105
+		}
+		area = africa
+		subtract_invasions_from_need = no
+		subtract_fronts_from_need = no
+	}
+}
+
 # Waves, one per gate of Wall Rose. The flags belong to TTN, aot_end_titan_wave clears them.
 aot_titans_wave_utopia = {
 	allowed = { original_tag = TTN }

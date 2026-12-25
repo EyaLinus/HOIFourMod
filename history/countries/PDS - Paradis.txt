@@ -40,7 +40,6 @@ recruit_character = aot_levi
 recruit_character = aot_nile_dok
 
 add_ideas = aot_no_titan_capture_idea
-add_ideas = aot_no_surrender_idea
 
 # Nile Dok is in office from the start, without paying for him
 add_ideas = aot_nile_dok

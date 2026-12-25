@@ -135,8 +135,8 @@ aot_limit_titan_spawn = {
 aot_titans_monthly = {
 	aot_set_titan_target = yes
 
-	# One Titan is one piece of equipment. The stockpile is set to the ration instead of
-	# growing by it, otherwise the AI could train divisions from years of saved-up Titans.
+	# One Titan is one piece of equipment. The stockpile is emptied before the ration comes
+	# in, otherwise the AI could train divisions from years of saved-up Titans.
 	if = {
 		limit = { date < 1937.1.1 }
 		set_temp_variable = { aot_ration_small = 60 }
@@ -148,9 +148,11 @@ aot_titans_monthly = {
 		set_temp_variable = { aot_ration_large = 15 }
 		set_temp_variable = { aot_ration_abnormal = 10 }
 	}
-	subtract_from_temp_variable = { aot_ration_small = num_equipment@aot_small_titan_equipment }
-	subtract_from_temp_variable = { aot_ration_large = num_equipment@aot_large_titan_equipment }
-	subtract_from_temp_variable = { aot_ration_abnormal = num_equipment@aot_abnormal_equipment }
+	add_equipment_to_stockpile = {
+		type = aot_small_titan_equipment_1
+		amount = -100000
+		producer = TTN
+	}
 	add_equipment_to_stockpile = {
 		type = aot_small_titan_equipment_1
 		amount = aot_ration_small
@@ -158,7 +160,17 @@ aot_titans_monthly = {
 	}
 	add_equipment_to_stockpile = {
 		type = aot_large_titan_equipment_1
+		amount = -100000
+		producer = TTN
+	}
+	add_equipment_to_stockpile = {
+		type = aot_large_titan_equipment_1
 		amount = aot_ration_large
+		producer = TTN
+	}
+	add_equipment_to_stockpile = {
+		type = aot_abnormal_equipment_1
+		amount = -100000
 		producer = TTN
 	}
 	add_equipment_to_stockpile = {

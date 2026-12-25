@@ -31,20 +31,8 @@ ideas = {
 				political_power_factor = -1.1
 				research_speed_factor = -1
 
-				# Never capitulates, see aot_no_surrender_idea
-				surrender_limit = 1
-				max_surrender_limit_offset = 1
-			}
-		}
-	}
-	hidden_ideas = {
-		# Paradis cannot surrender to Titans, otherwise a peace conference ends the war and TTN
-		# annexes Paradis. MVP-48 has to remove this for a war against Marley.
-		aot_no_surrender_idea = {
-			allowed = { always = no }
-			modifier = {
-				surrender_limit = 1
-				max_surrender_limit_offset = 1
+				# Occupied land needs no garrison, it would eat up the manpower pool
+				required_garrison_factor = -1
 			}
 		}
 	}
