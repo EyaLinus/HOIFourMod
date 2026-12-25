@@ -335,8 +335,9 @@ coastal = true
 #
 # civ, mil = zivile und Militärfabriken, resources = Rohstoffe vor den Zuschlägen des Spiels für
 # Infrastruktur und Bahnanschluss. Alle drei sind optional und gelten auch für Districts.
-# Ziele (#17): Ohne Wall Maria reichen 6 der 12 Militärfabriken für 576 Pak im Jahr 1936, Eisen
-# (steel) reicht nicht für alle zwölf. Mit Maria gehen ein Viertel der Fabriken und die halbe Förderung verloren.
+# Ziele (#17): Ohne Wall Maria bauen 6 der 12 Militärfabriken bis Ende 1936 mindestens 576 Pak. Eisen
+# (steel) reicht nicht für alle zwölf. Mit Maria gehen ein Viertel der Fabriken und das halbe Eisen verloren.
+# Gemessen: 826 Pak, also rund 30 % Luft für die Start-Mali aus #20.
 [[states]]
 key = "mitras"
 id = 543
