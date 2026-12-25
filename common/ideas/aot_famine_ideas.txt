@@ -1,0 +1,51 @@
+# Famine behind Wall Rose. Starts with the reclamation (#26), #27 ends it.
+# Change it only with aot_lower_famine and aot_raise_famine. No combat values: the waves are
+# balanced for the plain divisions.
+ideas = {
+	country = {
+		aot_famine_idea_1 = {
+			picture = generic_economic_crisis
+			name = aot_famine_idea
+
+			allowed = { always = no }
+			allowed_civil_war = { always = no }
+			removal_cost = -1
+
+			modifier = {
+				stability_factor = -0.06
+				industrial_capacity_factory = -0.09
+				monthly_population = -0.6
+			}
+		}
+
+		aot_famine_idea_2 = {
+			picture = generic_economic_crisis
+			name = aot_famine_idea
+
+			allowed = { always = no }
+			allowed_civil_war = { always = no }
+			removal_cost = -1
+
+			modifier = {
+				stability_factor = -0.04
+				industrial_capacity_factory = -0.06
+				monthly_population = -0.4
+			}
+		}
+
+		aot_famine_idea_3 = {
+			picture = generic_economic_crisis
+			name = aot_famine_idea
+
+			allowed = { always = no }
+			allowed_civil_war = { always = no }
+			removal_cost = -1
+
+			modifier = {
+				stability_factor = -0.02
+				industrial_capacity_factory = -0.03
+				monthly_population = -0.2
+			}
+		}
+	}
+}

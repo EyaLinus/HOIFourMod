@@ -21,3 +21,4 @@
 - Startarmee für Paradis: acht Garrison-Divisionen an den Toren von Wall Rose, zwei ODM-Divisionen als Reserve, Produktion ab Tag 1
 - Start-Mali für Paradis in Stufen, die Fokusse abbauen. Panzer, Marine, Luftwaffe, vanilla-Special-Forces und Bahnbau sind gesperrt
 - Fokusbaum für Paradis mit dem ersten Ast „Defense“: neun Fokusse zu Mauern, Garnison und Flüchtlingen bauen alle Start-Mali ab, einer bringt die dritte ODM-Division
+- Gescheiterte Rückeroberung von Wall Maria im Februar bis April 1937: Der Spieler entscheidet, wie viele Flüchtlinge gehen, und tauscht damit Menschen gegen eine mildere Hungersnot

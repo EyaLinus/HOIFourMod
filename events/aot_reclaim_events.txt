@@ -1,0 +1,192 @@
+add_namespace = aot_reclaim
+
+# Design and numbers: docs/events/aot_reclaim.md
+
+# The granaries are empty. The choice decides how many march
+country_event = {
+	id = aot_reclaim.1
+	title = aot_reclaim.1.t
+	desc = aot_reclaim.1.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+
+	trigger = {
+		has_global_flag = aot_maria_fallen
+		NOT = { has_global_flag = aot_rose_fallen }
+		NOT = { has_country_flag = aot_reclaim_started }
+	}
+
+	# Three calls reach the worst stage from any other
+	immediate = {
+		hidden_effect = {
+			set_country_flag = aot_reclaim_started
+			aot_raise_famine = yes
+			aot_raise_famine = yes
+			aot_raise_famine = yes
+		}
+	}
+
+	# 250,000 leave
+	option = {
+		name = aot_reclaim.1.a
+		add_stability = -0.04
+		custom_effect_tooltip = aot_reclaim_everyone_tt
+		set_country_flag = aot_reclaim_everyone
+		hidden_effect = {
+			country_event = {
+				id = aot_reclaim.10
+				days = 14
+			}
+		}
+		ai_chance = { base = 50 }
+	}
+	# 125,000 leave
+	option = {
+		name = aot_reclaim.1.b
+		add_stability = -0.02
+		custom_effect_tooltip = aot_reclaim_volunteers_tt
+		set_country_flag = aot_reclaim_volunteers
+		hidden_effect = {
+			country_event = {
+				id = aot_reclaim.10
+				days = 14
+			}
+		}
+		ai_chance = { base = 35 }
+	}
+	# 45,000 leave
+	option = {
+		name = aot_reclaim.1.c
+		add_political_power = -50
+		custom_effect_tooltip = aot_reclaim_few_tt
+		set_country_flag = aot_reclaim_few
+		hidden_effect = {
+			country_event = {
+				id = aot_reclaim.10
+				days = 14
+			}
+		}
+		ai_chance = { base = 15 }
+	}
+}
+
+# The gate stays shut while a wave attacks, but not forever
+country_event = {
+	id = aot_reclaim.10
+	hidden = yes
+	is_triggered_only = yes
+
+	trigger = {
+		NOT = { has_country_flag = aot_reclaim_departed }
+	}
+
+	immediate = {
+		if = {
+			limit = {
+				date < 1937.5.1
+				TTN = { aot_titan_wave_active = yes }
+			}
+			country_event = {
+				id = aot_reclaim.10
+				days = 7
+			}
+		}
+		else = {
+			country_event = aot_reclaim.2
+		}
+	}
+}
+
+# The gate of Trost opens
+country_event = {
+	id = aot_reclaim.2
+	title = aot_reclaim.2.t
+	desc = aot_reclaim.2.d
+	picture = GFX_report_event_generic_train
+	is_triggered_only = yes
+
+	trigger = {
+		NOT = { has_global_flag = aot_rose_fallen }
+		NOT = { has_country_flag = aot_reclaim_departed }
+	}
+
+	immediate = {
+		hidden_effect = {
+			set_country_flag = aot_reclaim_departed
+			country_event = {
+				id = aot_reclaim.3
+				days = 21
+			}
+		}
+	}
+
+	option = {
+		name = aot_reclaim.2.a
+		trigger = {
+			has_equipment = { infantry_equipment > 1999 }
+		}
+		add_equipment_to_stockpile = {
+			type = infantry_equipment
+			amount = -2000
+		}
+		custom_effect_tooltip = aot_reclaim_armed_tt
+		set_country_flag = aot_reclaim_armed
+		ai_chance = { base = 50 }
+	}
+	option = {
+		name = aot_reclaim.2.b
+		ai_chance = { base = 50 }
+	}
+}
+
+# It failed, whatever was chosen
+country_event = {
+	id = aot_reclaim.3
+	title = aot_reclaim.3.t
+	desc = {
+		text = aot_reclaim.3.d_everyone
+		trigger = { has_country_flag = aot_reclaim_everyone }
+	}
+	desc = {
+		text = aot_reclaim.3.d_volunteers
+		trigger = { has_country_flag = aot_reclaim_volunteers }
+	}
+	desc = {
+		text = aot_reclaim.3.d_few
+		trigger = { has_country_flag = aot_reclaim_few }
+	}
+	picture = GFX_report_event_generic_army
+	is_triggered_only = yes
+
+	trigger = {
+		NOT = { has_global_flag = aot_rose_fallen }
+		NOT = { has_country_flag = aot_reclaim_failed }
+	}
+
+	immediate = {
+		hidden_effect = {
+			set_country_flag = aot_reclaim_failed
+			aot_fail_reclaim = yes
+		}
+	}
+
+	option = {
+		name = aot_reclaim.3.a
+		custom_effect_tooltip = aot_reclaim_losses_tt
+		add_stability = -0.03
+		add_war_support = 0.05
+		custom_effect_tooltip = aot_reclaim_names_read_tt
+		set_country_flag = aot_reclaim_names_read
+		hidden_effect = { aot_fall_nobility_loses_to_scouts = yes }
+		ai_chance = { base = 50 }
+	}
+	option = {
+		name = aot_reclaim.3.b
+		custom_effect_tooltip = aot_reclaim_losses_tt
+		add_stability = 0.03
+		custom_effect_tooltip = aot_reclaim_called_heroes_tt
+		set_country_flag = aot_reclaim_called_heroes
+		hidden_effect = { aot_reclaim_scouts_lose_to_nobility = yes }
+		ai_chance = { base = 50 }
+	}
+}

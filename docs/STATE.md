@@ -11,7 +11,8 @@ Hier steht jede Variable und jedes Flag, das mehr als ein Feature liest oder sch
 | `aot_wall_maria` | PDS | 0–100 | 100 | Integrität Wall Maria | #22 | angelegt |
 | `aot_wall_rose` | PDS | 0–100 | 100 | Integrität Wall Rose | #22 | angelegt |
 | `aot_wall_sina` | PDS | 0–100 | 100 | Integrität Wall Sina | #22 | angelegt |
-| `aot_refugees` | PDS | ab 0 | 0 | Flüchtlinge in Tausend, die bisher einen Ring nach innen gezogen sind. #27 darf den Wert senken | #22, #27 | angelegt |
+| `aot_refugees` | PDS | ab 0 | 0 | Flüchtlinge in Tausend, die bisher einen Ring nach innen gezogen sind. Die Toten der Rückeroberung (#26) sind abgezogen, #27 darf den Wert senken | #22, #26, #27 | angelegt |
+| `aot_reclaim_dead` | PDS | 32–240 | 0 (nicht gesetzt) | Tote der gescheiterten Rückeroberung in Tausend | #26 | angelegt |
 | `aot_knowledge` | PDS | 0–100 | 0 | Wissen über Titanen und Außenwelt | MVP-28 | angelegt |
 | `aot_titan_pressure` | State | 0–100 | 0 (nicht gesetzt) | Druck der Titanen auf diesen Grenz-State | #24 | reserviert |
 | `aot_titan_target` | TTN | 12–14 | 12 | Stehende Titanen-Divisionen, ohne Wellen. Setzt `aot_set_titan_target` nach Jahr | #21 | angelegt |
@@ -44,6 +45,10 @@ Startwerte der Mauern und des Wissens sind Platzhalter. Die Einfluss-Werte komme
 | `aot_sina_fallen` | Global | wie oben für Wall Sina, nur über `aot_breach_wall_sina` | #22 | angelegt |
 | `aot_fall_people_first`, `aot_fall_gate_held`, `aot_fall_rose_sealed` | Country (PDS) | Was der Spieler nach dem Angriff auf Shiganshina zuerst tat: Menschen retten, Tor halten oder Wall Rose schließen. Genau eines ist gesetzt | #23 | angelegt |
 | `aot_fall_truth_told`, `aot_fall_garrison_blamed`, `aot_fall_silenced` | Country (PDS) | Was Mitras über den Fall erzählt: Wahrheit, Schuld der Garrison oder nichts. Genau eines ist gesetzt | #23 | angelegt |
+| `aot_reclaim_everyone`, `aot_reclaim_volunteers`, `aot_reclaim_few` | Country (PDS) | Wer in die Rückeroberung von Wall Maria geschickt wurde. Genau eines ist gesetzt | #26 | angelegt |
+| `aot_reclaim_armed` | Country (PDS) | Die Flüchtlinge bekamen Gewehre mit | #26 | angelegt |
+| `aot_reclaim_failed` | Country (PDS) | Die Rückeroberung ist gescheitert und abgeschlossen, regulär Ende März bis Mitte April 1937 | #26, #28 | angelegt |
+| `aot_reclaim_names_read`, `aot_reclaim_called_heroes` | Country (PDS) | Was danach erzählt wird: jeder Name oder ein Heldentod mit Schuld beim Survey Corps. Genau eines ist gesetzt | #26 | angelegt |
 | `aot_basement_reached` | Global | „The Basement“ ist abgeschlossen; erst danach können Rose und Sina durch Integrität 0 fallen. Nur über den Effekt `aot_reach_basement` setzen, er deckt auch Name und Flagge von Marley auf | #8, #22, MVP-41 | angelegt |
 | `aot_titan_wave_utopia`, `_karanes`, `_trost`, `_krolva` | Country (TTN) | Eine Welle greift dieses Tor an. Solange ein Flag gesetzt ist, greift die KI dort an, und es kommen keine neuen stehenden Divisionen. Löschen nur über `aot_end_titan_wave`, Abfrage über den Trigger `aot_titan_wave_active` | #21, #24 | angelegt |
 
@@ -73,6 +78,15 @@ Paradis startet mit vier Nationalgeistern (`common/ideas/aot_paradis_ideas.txt`)
 Die neun Fokusse des Asts „Defense“ (#25) rufen jeden der drei Effekte genau dreimal auf und bauen so alle drei Geister vollständig ab. Ruft ein Event sie zusätzlich auf, laufen spätere Fokusse an dieser Stelle ins Leere. Aufbau des Baums: `docs/FOCUS_TREE.md`.
 
 „Behind the Walls“ (`aot_behind_the_walls_idea`: Forschung -25 %, keine Bahn, Häfen, Werften und Flugplätze) bleibt, bis sich die Außenwelt öffnet. Wer sie öffnet, entfernt den Geist. Die Reiter für Panzer, Marine und Luftwaffe hängen am Flag `aot_basement_reached`.
+
+## Hungersnot
+
+Der Nationalgeist „Famine“ (`common/ideas/aot_famine_ideas.txt`) hat drei Stufen, Stufe 1 ist die schlimmste. Er beginnt mit der Rückeroberung (#26) am 20. Februar 1937. Im Scope PDS nur über diese Effekte ändern:
+
+- `aot_lower_famine`: eine Stufe besser, nach Stufe 3 ist der Geist weg
+- `aot_raise_famine`: eine Stufe schlimmer, ohne Geist beginnt er bei Stufe 3
+
+Ab der Rückeroberung bleiben je nach Wahl Stufe 1, 2 oder 3 übrig. Das Ende der Hungersnot gehört zu #27. Werte: `docs/events/aot_reclaim.md`.
 
 ## Gemeinsame Dateien
 

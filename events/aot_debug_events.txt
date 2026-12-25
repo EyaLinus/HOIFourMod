@@ -340,6 +340,58 @@ country_event = {
 	}
 }
 
+# Failed reclamation. Works only after Wall Maria has fallen, see aot_debug.60
+country_event = {
+	id = aot_debug.61
+	title = aot_debug.61.t
+	desc = aot_debug.61.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+
+	# Close
+	option = {
+		name = aot_debug.61.a
+	}
+	option = {
+		name = aot_debug.61.b
+		trigger = { has_global_flag = aot_maria_fallen }
+		clr_country_flag = aot_reclaim_started
+		clr_country_flag = aot_reclaim_departed
+		clr_country_flag = aot_reclaim_everyone
+		clr_country_flag = aot_reclaim_volunteers
+		clr_country_flag = aot_reclaim_few
+		clr_country_flag = aot_reclaim_armed
+		clr_country_flag = aot_reclaim_failed
+		clr_country_flag = aot_reclaim_names_read
+		clr_country_flag = aot_reclaim_called_heroes
+		country_event = aot_reclaim.1
+	}
+	option = {
+		name = aot_debug.61.c
+		trigger = {
+			has_country_flag = aot_reclaim_started
+			NOT = { has_country_flag = aot_reclaim_departed }
+		}
+		country_event = aot_reclaim.2
+	}
+	option = {
+		name = aot_debug.61.e
+		trigger = {
+			has_country_flag = aot_reclaim_departed
+			NOT = { has_country_flag = aot_reclaim_failed }
+		}
+		country_event = aot_reclaim.3
+	}
+	option = {
+		name = aot_debug.61.f
+		aot_raise_famine = yes
+	}
+	option = {
+		name = aot_debug.61.g
+		aot_lower_famine = yes
+	}
+}
+
 ##### 70-79 Refugees and random events (#27) #####
 
 ##### 80-99 Expeditions, knowledge (MVP-28, MVP-32) #####

@@ -35,7 +35,7 @@ Muster: ein Namespace je Thema, Datei `events/<namespace>_events.txt`. „geplan
 | aot_waves | Titanen-Wellen: Warnung, Beginn, Ende | #24 | geplant |
 | aot_cadets | Kadettenkorps: Abschlüsse, Warnungen | #32 | vorhanden |
 | aot_shiganshina | Fall von Shiganshina | #23 | vorhanden |
-| aot_reclaim | Gescheiterte Rückeroberung 846 | #26 | geplant |
+| aot_reclaim | Gescheiterte Rückeroberung 846 | #26 | vorhanden |
 | aot_refugees | Flüchtlinge und Hungersnot | #27 | geplant |
 | aot_random | Zufallsevents | #27 | geplant |
 | aot_trost | Schlacht um Trost | #28 | geplant |
