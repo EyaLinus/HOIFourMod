@@ -1,0 +1,11 @@
+# On the four gate states of Wall Rose and the quarters behind them (#24).
+# The variables belong to the state, aot_apply_pressure_here sets them.
+aot_titan_pressure_modifier = {
+	enable = { always = yes }
+	remove_trigger = { has_global_flag = aot_rose_fallen }
+	icon = GFX_idea_generic_army_problems
+
+	local_factories = aot_pressure_industry
+	state_resources_factor = aot_pressure_industry
+	local_manpower = aot_pressure_manpower
+}

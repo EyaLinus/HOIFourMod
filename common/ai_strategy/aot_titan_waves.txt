@@ -1,0 +1,49 @@
+# During the 14 days of warning the Titans gather at the gate, the attack itself is in
+# aot_titans.txt. Without this the attack began up to 26 days late (#5).
+aot_titans_gather_utopia = {
+	allowed = { original_tag = TTN }
+	enable = { has_country_flag = aot_titan_gather_utopia }
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_unit_request
+		state = 1089
+		value = 1000
+	}
+}
+
+aot_titans_gather_karanes = {
+	allowed = { original_tag = TTN }
+	enable = { has_country_flag = aot_titan_gather_karanes }
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_unit_request
+		state = 1090
+		value = 1000
+	}
+}
+
+aot_titans_gather_trost = {
+	allowed = { original_tag = TTN }
+	enable = { has_country_flag = aot_titan_gather_trost }
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_unit_request
+		state = 1091
+		value = 1000
+	}
+}
+
+aot_titans_gather_krolva = {
+	allowed = { original_tag = TTN }
+	enable = { has_country_flag = aot_titan_gather_krolva }
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_unit_request
+		state = 1092
+		value = 1000
+	}
+}

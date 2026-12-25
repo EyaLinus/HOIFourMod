@@ -259,6 +259,80 @@ country_event = {
 
 ##### 40-49 Pressure and waves (#24) #####
 
+# Wall Maria has to fall first, see aot_debug.30
+country_event = {
+	id = aot_debug.40
+	title = aot_debug.40.t
+	desc = aot_debug.40.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+
+	immediate = {
+		hidden_effect = {
+			if = {
+				limit = {
+					has_global_flag = aot_maria_fallen
+					NOT = { has_global_flag = aot_pressure_ready }
+				}
+				aot_init_titan_pressure = yes
+			}
+		}
+	}
+
+	# Close
+	option = {
+		name = aot_debug.40.a
+	}
+	# Wave 1 from the start, ignores schedule and safety net
+	option = {
+		name = aot_debug.40.b
+		trigger = {
+			has_global_flag = aot_maria_fallen
+			aot_titan_wave_gathering = no
+			TTN = { aot_titan_wave_active = no }
+		}
+		hidden_effect = {
+			TTN = {
+				set_variable = { aot_wave_number = 0 }
+				aot_pick_wave_gate = yes
+				set_variable = { aot_wave_gate = aot_picked_gate }
+				aot_announce_titan_wave = yes
+			}
+		}
+	}
+	option = {
+		name = aot_debug.40.c
+		trigger = { has_global_flag = aot_maria_fallen }
+		hidden_effect = {
+			set_temp_variable = { aot_pressure_change = 100 }
+			1089 = { aot_change_titan_pressure = yes }
+			1090 = { aot_change_titan_pressure = yes }
+			1091 = { aot_change_titan_pressure = yes }
+			1092 = { aot_change_titan_pressure = yes }
+		}
+	}
+	# The same way a wave ends after 30 days
+	option = {
+		name = aot_debug.40.e
+		trigger = { TTN = { aot_titan_wave_active = yes } }
+		hidden_effect = {
+			TTN = { aot_finish_wave_repelled = yes }
+		}
+	}
+	# Wave 6 at Trost, as #28 will call it
+	option = {
+		name = aot_debug.40.f
+		trigger = {
+			has_global_flag = aot_maria_fallen
+			aot_titan_wave_gathering = no
+			TTN = { aot_titan_wave_active = no }
+		}
+		hidden_effect = {
+			TTN = { aot_announce_trost_wave = yes }
+		}
+	}
+}
+
 ##### 50-59 Cadet Corps (#32) #####
 
 # Starts a graduation. aot_debug.1 shows and resets the values.

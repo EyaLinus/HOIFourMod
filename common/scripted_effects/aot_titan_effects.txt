@@ -183,6 +183,7 @@ aot_titans_monthly = {
 	if = {
 		limit = {
 			aot_titan_wave_active = no
+			aot_titan_wave_gathering = no
 			check_variable = { num_divisions < aot_titan_target }
 		}
 		set_temp_variable = { aot_spawn_count = 1 }
@@ -238,6 +239,7 @@ aot_station_titans_at_rose = {
 # Scope: country (TTN). Ends the attack: survivors become standing Hordes until the target is
 # reached, the rest disappears.
 aot_end_titan_wave = {
+	aot_clear_gather_flags = yes
 	clr_country_flag = aot_titan_wave_utopia
 	clr_country_flag = aot_titan_wave_karanes
 	clr_country_flag = aot_titan_wave_trost
@@ -256,4 +258,5 @@ aot_end_titan_wave = {
 		subtract_from_temp_variable = { aot_surplus = 1 }
 		random_country_division = { destroy_unit = yes }
 	}
+	aot_exhaust_titans_at_gate = yes
 }
