@@ -52,6 +52,8 @@ Paradis startet mit vier Nationalgeistern (`common/ideas/aot_paradis_ideas.txt`)
 | Neglected Regiments | `aot_ease_neglected_regiments` | Ausbildungszeit +30 / +20 / +10 %, Heereserfahrung -30 / -20 / -10 % |
 | A Hundred Years of Peace | `aot_ease_hundred_years` | Kriegsunterstützung -15 / -10 / -5 %, Mobilisierungstempo -30 / -20 / -10 % |
 
+Die neun Fokusse des Asts „Defense“ (#25) rufen jeden der drei Effekte genau dreimal auf und bauen so alle drei Geister vollständig ab. Ruft ein Event sie zusätzlich auf, laufen spätere Fokusse an dieser Stelle ins Leere. Aufbau des Baums: `docs/FOCUS_TREE.md`.
+
 „Behind the Walls“ (`aot_behind_the_walls_idea`: Forschung -25 %, keine Bahn, Häfen, Werften und Flugplätze) bleibt, bis sich die Außenwelt öffnet. Wer sie öffnet, entfernt den Geist. Die Reiter für Panzer, Marine und Luftwaffe hängen am Flag `aot_basement_reached`.
 
 ## Gemeinsame Dateien
