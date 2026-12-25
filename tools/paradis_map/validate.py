@@ -281,7 +281,8 @@ class Validator:
                     self.error(f"{path.name}: {label} {gid} gibt es doppelt")
                 blocks[gid] = node.value
                 members = [p for n in node.value if n.key == "provinces" and n.is_block for p in numbers(n.value)]
-                if not members:
+                # vanilla hat selbst drei leere Regionen (15, 189, 253), im Mod wäre es ein Fehler
+                if not members and self.mod in path.parents:
                     self.error(f"{path.name}: {label} {gid} hat keine Provinzen")
                 for p in members:
                     if p in owner:
