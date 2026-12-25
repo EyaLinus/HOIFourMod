@@ -1,0 +1,9 @@
+aot_cadet_corps_category = {
+	icon = GFX_decision_category_army_reform
+
+	allowed = { original_tag = PDS }
+
+	priority = 100
+	# Shows the influence of the branches between graduations too
+	visible_when_empty = yes
+}

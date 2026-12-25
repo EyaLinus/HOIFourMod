@@ -21,6 +21,7 @@ aot_init_shared_state = {
 		set_variable = { aot_inf_mp = 30 }
 		set_variable = { aot_inf_nobility = 25 }
 		set_variable = { aot_cadet_contingents = 0 }
+		aot_update_branch_status = yes
 	}
 }
 
