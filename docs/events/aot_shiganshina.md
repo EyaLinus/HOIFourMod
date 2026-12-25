@@ -78,6 +78,8 @@ Manpower: 3,72 Mio. Einwohner × 2,5 % = 93.000, davon 88.000 in den zehn Divisi
 | Schlechtester: Rose geschlossen, nur Freiwillige | ca. 4.500 |
 | Bester: Menschen zuerst, jeder mit Gewehr | ca. 14.500 |
 
+Der erste Fokus aus #25 bringt nach 35 Tagen etwa 33.000 dazu. Die Rechnung hier deckt die Wochen davor.
+
 Stabilität: Start 50 %, danach je nach Wahl 31 bis 47 %.
 
 ## Flags und Variablen
