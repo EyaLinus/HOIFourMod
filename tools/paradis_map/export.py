@@ -288,7 +288,8 @@ class Exporter:
             self.states[d["state"]] = {
                 "id": d["state"], "key": d["key"], "name": f"{d['name']} District", "name_de": f"Distrikt {d['name']}",
                 "category": ring["district_category"], "manpower": ring["district_manpower"],
-                "infrastructure": self.cfg["districts"]["infrastructure"], "provinces": []}
+                "infrastructure": self.cfg["districts"]["infrastructure"], "provinces": [],
+                **{k: d[k] for k in ("civ", "mil", "resources") if k in d}}
         follows = {r["state"]: next(s for s in self.cfg["states"] if s["key"] == r["state_follows"])
                    for r in rings.values()}
         for sid, other in follows.items():
@@ -570,9 +571,12 @@ class Exporter:
                      f"state_category = {s['category']}"]
             if "wall" in s:
                 lines += ["impassable = yes", f"force_link_ownership_to = {s['follows']}"]
+            if s.get("resources"):
+                lines += ["resources = {", *(f"\t{k} = {v}" for k, v in s["resources"].items()), "}"]
             lines += ["history = {", f"\towner = {s['owner']}", f"\tadd_core_of = {s['owner']}"]
             lines += [f"\tvictory_points = {{ {p} {points[p]} }}" for p in s["provinces"] if points.get(p)]
             built = [f"infrastructure = {s['infrastructure']}"] if s["infrastructure"] else []
+            built += [f"{b} = {s[k]}" for b, k in (("industrial_complex", "civ"), ("arms_factory", "mil")) if k in s]
             built += [f"{p} = {{ bunker = {fort} }}" for p in s["provinces"] if fort and p in gates]
             if built:
                 lines += ["\tbuildings = {", *("\t\t" + b for b in built), "\t}"]
@@ -597,9 +601,14 @@ class Exporter:
                 "Erzeugt von `tools/paradis_map/export.py`, nicht von Hand ändern. State-IDs stehen fest in "
                 "`tools/paradis_map/layout.toml`. Provinz-IDs können sich ändern, wenn sich dort Zonen oder Mauern "
                 "ändern. Mauern sind unpassierbar.", "",
-                "## States", "", "| ID | Key | Name | Besitzer | Provinzen |", "|---|---|---|---|---|"]
-        rows += [f"| {sid} | `{s['key']}` | {s['name']} | {s['owner']} | {len(s['provinces'])} |"
+                "## States", "", "| ID | Key | Name | Besitzer | Provinzen | Bevölkerung | Zivil | Militär | Rohstoffe |",
+                "|---|---|---|---|---|---|---|---|---|"]
+        rows += [f"| {sid} | `{s['key']}` | {s['name']} | {s['owner']} | {len(s['provinces'])} | "
+                 f"{s['manpower']} | {s.get('civ', 0)} | {s.get('mil', 0)} | "
+                 f"{', '.join(f'{k} {v}' for k, v in s.get('resources', {}).items()) or '–'} |"
                  for sid, s in self.states.items()]
+        rows += ["", "Zivil und Militär sind Fabriken. Rohstoffe stehen ohne die Zuschläge des Spiels für "
+                 "Infrastruktur und Bahnanschluss."]
         rows += ["", "## Districts", "", "Die Stadt trägt die Siegpunkte, das Tor davor die Festung.", "",
                  "| Key | Mauer | State | Stadt | Tor | Innen | Außen |", "|---|---|---|---|---|---|---|"]
         states = lambda p, but: ", ".join(str(s) for s in sorted({

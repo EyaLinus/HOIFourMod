@@ -4,11 +4,16 @@ state = {
 	name = "aot_state_sina_south"
 	manpower = 350000
 	state_category = town
+	resources = {
+		steel = 2
+	}
 	history = {
 		owner = PDS
 		add_core_of = PDS
 		buildings = {
 			infrastructure = 2
+			industrial_complex = 1
+			arms_factory = 1
 		}
 	}
 	provinces = {
