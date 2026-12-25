@@ -117,6 +117,7 @@ wall = "sina"
 angle = 90
 state = 1085
 vp = 10
+civ = 1
 [[districts.list]]
 key = "stohess"
 name = "Stohess"
@@ -124,6 +125,7 @@ wall = "sina"
 angle = 0
 state = 1086
 vp = 10
+mil = 1
 [[districts.list]]
 key = "ehrmich"
 name = "Ehrmich"
@@ -131,6 +133,7 @@ wall = "sina"
 angle = 270
 state = 1087
 vp = 10
+mil = 1
 [[districts.list]]
 key = "yarckel"
 name = "Yarckel"
@@ -138,6 +141,7 @@ wall = "sina"
 angle = 180
 state = 1088
 vp = 10
+civ = 1
 [[districts.list]]
 key = "utopia"
 name = "Utopia"
@@ -145,6 +149,7 @@ wall = "rose"
 angle = 90
 state = 1089
 vp = 10
+mil = 1
 [[districts.list]]
 key = "karanes"
 name = "Karanes"
@@ -152,6 +157,7 @@ wall = "rose"
 angle = 0
 state = 1090
 vp = 10
+civ = 1
 [[districts.list]]
 key = "trost"
 name = "Trost"
@@ -159,6 +165,7 @@ wall = "rose"
 angle = 270
 state = 1091
 vp = 10
+mil = 1
 [[districts.list]]
 key = "krolva"
 name = "Krolva"
@@ -166,6 +173,7 @@ wall = "rose"
 angle = 180
 state = 1092
 vp = 10
+civ = 1
 [[districts.list]]
 key = "nedlay"
 name = "Nedlay"
@@ -173,6 +181,7 @@ wall = "maria"
 angle = 90
 state = 1093
 vp = 5
+mil = 1
 [[districts.list]]
 key = "holst"
 name = "Holst"
@@ -180,6 +189,7 @@ wall = "maria"
 angle = 0
 state = 1094
 vp = 5
+mil = 1
 [[districts.list]]
 key = "shiganshina"
 name = "Shiganshina"
@@ -187,6 +197,7 @@ wall = "maria"
 angle = 270
 state = 1095
 vp = 5
+civ = 1
 [[districts.list]]
 key = "quinta"
 name = "Quinta"
@@ -194,6 +205,7 @@ wall = "maria"
 angle = 180
 state = 1096
 vp = 5
+civ = 1
 
 # ---------------------------------------------------------------- Provinz-Ziele
 # zone der Landmarks: sina = innerhalb von Wall Sina, rose = zwischen Sina und Rose,
@@ -319,7 +331,12 @@ coastal = true
 # Schwerpunkt passt: zone, dazu wahlweise angles = [von, bis] (gegen den Uhrzeigersinn),
 # max_distance (Pixel vom Mittelpunkt) und north_of (y-Grenze).
 # terrain = Gewichte für die Verteilung der Provinzen auf Geländearten.
-# IDs nie umnummerieren, Scripts verweisen darauf. Industrie und Rohstoffe folgen mit #17.
+# IDs nie umnummerieren, Scripts verweisen darauf.
+#
+# civ, mil = zivile und Militärfabriken, resources = Rohstoffe vor den Zuschlägen des Spiels für
+# Infrastruktur und Bahnanschluss. Alle drei sind optional und gelten auch für Districts.
+# Ziele (#17): Ohne Wall Maria reichen 6 der 12 Militärfabriken für 576 Pak im Jahr 1936, Eisen
+# (steel) reicht nicht für alle zwölf. Mit Maria gehen ein Viertel der Fabriken und die halbe Förderung verloren.
 [[states]]
 key = "mitras"
 id = 543
@@ -330,6 +347,8 @@ owner = "PDS"
 category = "large_city"
 manpower = 500000
 infrastructure = 3
+civ = 4
+mil = 2
 terrain = { plains = 1 }
 [[states]]
 key = "sina_north"
@@ -342,6 +361,9 @@ owner = "PDS"
 category = "town"
 manpower = 350000
 infrastructure = 2
+civ = 1
+mil = 1
+resources = { tungsten = 2 }
 terrain = { plains = 5, forest = 2, hills = 1 }
 [[states]]
 key = "sina_south"
@@ -354,6 +376,9 @@ owner = "PDS"
 category = "town"
 manpower = 350000
 infrastructure = 2
+civ = 1
+mil = 1
+resources = { steel = 2 }
 terrain = { plains = 5, forest = 2, hills = 1 }
 [[states]]
 key = "rose_north"
@@ -366,6 +391,8 @@ owner = "PDS"
 category = "rural"
 manpower = 250000
 infrastructure = 2
+mil = 1
+resources = { steel = 3, tungsten = 4 }
 terrain = { plains = 4, forest = 3, hills = 3 }
 [[states]]
 key = "rose_east"
@@ -378,6 +405,8 @@ owner = "PDS"
 category = "rural"
 manpower = 250000
 infrastructure = 2
+civ = 1
+resources = { coal = 2 }
 terrain = { plains = 6, forest = 3, hills = 1 }
 [[states]]
 key = "rose_south"
@@ -387,9 +416,12 @@ name_de = "Süd-Rose"
 zone = "rose"
 angles = [225, 315]
 owner = "PDS"
-category = "rural"
+category = "town"                   # mehr Bauplätze für die Industrial City
 manpower = 250000
 infrastructure = 2
+civ = 1
+mil = 3
+resources = { steel = 3, coal = 3 }
 terrain = { plains = 6, forest = 3, hills = 1 }
 [[states]]
 key = "rose_west"
@@ -402,6 +434,8 @@ owner = "PDS"
 category = "rural"
 manpower = 250000
 infrastructure = 2
+civ = 1
+resources = { steel = 2, tungsten = 3 }
 terrain = { plains = 6, forest = 3, hills = 1 }
 [[states]]
 key = "maria_north"
@@ -414,6 +448,8 @@ owner = "PDS"
 category = "rural"
 manpower = 150000
 infrastructure = 1
+mil = 1
+resources = { steel = 5, tungsten = 3 }
 terrain = { plains = 4, forest = 3, hills = 3 }
 [[states]]
 key = "maria_east"
@@ -426,6 +462,8 @@ owner = "PDS"
 category = "rural"
 manpower = 150000
 infrastructure = 1
+civ = 1
+resources = { steel = 3 }
 terrain = { plains = 6, forest = 3, hills = 1 }
 [[states]]
 key = "maria_south"
@@ -438,6 +476,9 @@ owner = "PDS"
 category = "rural"
 manpower = 150000
 infrastructure = 1
+civ = 1
+mil = 1
+resources = { coal = 3, tungsten = 1 }
 terrain = { plains = 6, forest = 3, hills = 1 }
 [[states]]
 key = "maria_west"
@@ -450,6 +491,8 @@ owner = "PDS"
 category = "rural"
 manpower = 150000
 infrastructure = 1
+civ = 1
+resources = { steel = 3 }
 terrain = { plains = 6, forest = 3, hills = 1 }
 [[states]]
 key = "outside_peninsula"

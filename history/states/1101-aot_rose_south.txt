@@ -3,7 +3,11 @@ state = {
 	id = 1101
 	name = "aot_state_rose_south"
 	manpower = 250000
-	state_category = rural
+	state_category = town
+	resources = {
+		steel = 3
+		coal = 3
+	}
 	history = {
 		owner = PDS
 		add_core_of = PDS
@@ -13,6 +17,8 @@ state = {
 		victory_points = { 13446 1 }
 		buildings = {
 			infrastructure = 2
+			industrial_complex = 1
+			arms_factory = 3
 		}
 	}
 	provinces = {

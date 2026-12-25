@@ -213,6 +213,16 @@ class ParadisFilesTest(unittest.TestCase):
         for s in self.cfg["states"]:
             self.assertEqual(get(get(self.states[s["id"]], "history")[0], "owner"), [s["owner"]])
 
+    def test_industry_matches_the_layout(self):
+        for e in self.cfg["states"] + self.cfg["districts"]["list"]:
+            with self.subTest(e["key"]):
+                block = self.states[e.get("id", e.get("state"))]
+                built = (get(get(block, "history")[0], "buildings") or [[]])[0]
+                self.assertEqual(get(built, "industrial_complex"), [str(e["civ"])] if "civ" in e else [])
+                self.assertEqual(get(built, "arms_factory"), [str(e["mil"])] if "mil" in e else [])
+                found = {n.key: int(n.value) for n in (get(block, "resources") or [[]])[0]}
+                self.assertEqual(found, e.get("resources", {}))
+
     def test_every_gate_has_the_fort_from_the_layout(self):
         for d in self.cfg["districts"]["list"]:
             with self.subTest(d["key"]):
