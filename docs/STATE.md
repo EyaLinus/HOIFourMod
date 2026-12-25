@@ -57,6 +57,18 @@ Titanen-Divisionen entstehen nur über die Effekte `aot_spawn_*` in `common/scri
 
 `aot_breach_wall_maria` verlegt die Titanen danach selbst vor Wall Rose.
 
+## Start-Mali von Paradis abbauen
+
+Paradis startet mit vier Nationalgeistern (`common/ideas/aot_paradis_ideas.txt`). Drei davon haben drei Stufen. Fokusse und Events rufen im Scope PDS den passenden Effekt auf, jeder Aufruf nimmt eine Stufe weg, der dritte entfernt den Geist:
+
+| Geist | Effekt | Stufen 1 / 2 / 3 |
+|---|---|---|
+| Idle Workshops | `aot_ease_idle_workshops` | Fabrikleistung und Bautempo -15 / -10 / -5 % |
+| Neglected Regiments | `aot_ease_neglected_regiments` | Ausbildungszeit +30 / +20 / +10 %, Heereserfahrung -30 / -20 / -10 % |
+| A Hundred Years of Peace | `aot_ease_hundred_years` | Kriegsunterstützung -15 / -10 / -5 %, Mobilisierungstempo -30 / -20 / -10 % |
+
+„Behind the Walls“ (`aot_behind_the_walls_idea`: Forschung -25 %, keine Bahn, Häfen, Werften und Flugplätze) bleibt, bis sich die Außenwelt öffnet. Wer sie öffnet, entfernt den Geist. Die Reiter für Panzer, Marine und Luftwaffe hängen am Flag `aot_basement_reached`.
+
 ## Gemeinsame Dateien
 
 | Datei | Inhalt |

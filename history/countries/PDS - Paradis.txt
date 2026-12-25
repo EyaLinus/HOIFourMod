@@ -1,11 +1,15 @@
-# Starting army, more technologies and start penalties follow with #20.
+# Start penalties come from aot_init_paradis_spirits at startup.
 capital = 543
 oob = "aot_paradis_1936"
 
 set_technology = {
 	aot_odm_gear = 1
-	# Cannons, otherwise the divisions start without them
+	# Rifles of 1918, everybody else had better ones in 1936
+	infantry_weapons = 1
+	# Ahead of the rest on purpose: wave 3 needs cannons
 	interwar_antitank = 1
+	# Supply runs on the trade routes between the Walls
+	basic_train = 1
 	popup = no
 }
 

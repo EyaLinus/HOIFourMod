@@ -68,6 +68,8 @@ TAG_RE = re.compile(r"[A-Z][A-Z0-9]{2}$")
 CHARACTER_RE = re.compile(r"[A-Z][A-Z0-9]{1,2}_[\w-]+$")
 # Diese Ordner enthalten keine Trigger/Effekte oder benutzen dieselben Schlüssel anders.
 SKIP_DIRS = {("common", "names"), ("history", "units")}
+# Kopien von vanilla aus tools/lock_techs.py. Paradox lässt dort `else` weg, wo ohne DLC nichts passiert.
+VANILLA_COPIES = {("common", "technologies", "infantry.txt")}
 
 
 def load_list(name: str) -> list[str]:
@@ -130,6 +132,7 @@ class ScriptCheck:
         self.ref = ref
         self.report = report
         self.is_event_file = False
+        self.is_vanilla_copy = False
 
     # ---- Einstieg ------------------------------------------------------------
     def check_file(self, rel: Path, tree: list[Node]) -> None:
@@ -137,6 +140,7 @@ class ScriptCheck:
         if parts[0] not in ("common", "events", "history") or parts[:2] in SKIP_DIRS:
             return
         self.is_event_file = parts[0] == "events"
+        self.is_vanilla_copy = parts in VANILLA_COPIES
         self.check_dlc(tree)
         folder = parts[1] if len(parts) > 2 else ""
         if parts[0] == "common" and folder == "scripted_effects":
@@ -292,7 +296,7 @@ class ScriptCheck:
                 self.report(node.line, f"Unbekannter DLC-Name '{node.value}'{hint}")
             if not node.is_block:
                 continue
-            if key == "if":
+            if key == "if" and not self.is_vanilla_copy:
                 self.check_dlc_fallback(node, nodes[i + 1:])
             self.check_dlc(node.value)
 

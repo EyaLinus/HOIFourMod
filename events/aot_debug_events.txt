@@ -157,6 +157,32 @@ country_event = {
 	}
 }
 
+# Start penalties of Paradis (#20)
+country_event = {
+	id = aot_debug.11
+	title = aot_debug.11.t
+	desc = aot_debug.11.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+
+	# Close
+	option = {
+		name = aot_debug.11.a
+	}
+	option = {
+		name = aot_debug.11.b
+		aot_ease_idle_workshops = yes
+	}
+	option = {
+		name = aot_debug.11.c
+		aot_ease_neglected_regiments = yes
+	}
+	option = {
+		name = aot_debug.11.e
+		aot_ease_hundred_years = yes
+	}
+}
+
 ##### 20-29 Titan country and spawns (#21) #####
 
 # A wave at Trost and its end
