@@ -94,8 +94,6 @@ aot_b = { tag = GER }
         self.assert_clean({self.EFFECTS: block % (dlc, "\telse = { add_stability = 0.1 }\n")})
         self.assert_clean({self.EFFECTS: block % ("NOT = { %s }" % dlc, "")})
 
-
-class VanillaListTest(unittest.TestCase):
     def test_copy_of_vanilla_needs_no_fallback(self):
         text = """
 technologies = {
@@ -112,6 +110,8 @@ technologies = {
         self.assert_clean({"common/technologies/infantry.txt": text})
         self.assert_error({"common/technologies/aot_x.txt": text}, "ohne else-Fallback")
 
+
+class VanillaListTest(unittest.TestCase):
     def test_lists_name_their_version(self):
         for name in ("effects", "triggers", "modifiers", "scripted_effects", "scripted_triggers", "dlcs"):
             text = (ROOT / "tools" / "vanilla" / f"{name}.txt").read_text(encoding="utf-8")
