@@ -13,6 +13,9 @@ RINGS = ["sina", "rose", "maria"]                       # von innen nach außen
 ZONES = RINGS + ["outside"]
 NUM = (int, float)
 TERRAINS = {"plains", "forest", "hills", "mountain", "marsh", "urban"}
+RESOURCES = {"oil", "aluminium", "rubber", "tungsten", "steel", "chromium", "coal"}
+# Bauplätze je State-Kategorie, vanilla common/state_category
+SLOTS = {"wasteland": 0, "rural": 2, "town": 4, "large_town": 5, "city": 6, "large_city": 8}
 MAX_FORT = 5                                            # mehr lässt das Spiel in der Ebene nicht zu
 
 REQUIRED = {
@@ -241,6 +244,21 @@ def check_states(cfg: dict) -> list[str]:
             errors.append(f"{ring['key']}: state_follows = {ring['state_follows']} ist kein State")
     if not 0 <= cfg["districts"]["fort_level"] <= MAX_FORT:
         errors.append(f"districts: fort_level muss zwischen 0 und {MAX_FORT} liegen")
+
+    category = {r["key"]: r["district_category"] for r in rings}
+    for entry in states + towns:
+        kind = entry["category"] if "category" in entry else category.get(entry["wall"])
+        found = entry.get("resources", {})
+        if kind not in SLOTS:
+            errors.append(f"{entry['key']}: unbekannte Kategorie {kind}")
+            continue
+        if set(found) - RESOURCES:
+            errors.append(f"{entry['key']}: unbekannter Rohstoff {sorted(set(found) - RESOURCES)}")
+        amounts = [entry.get("civ", 1), entry.get("mil", 1), *found.values()]
+        if not all(type(v) is int and v > 0 for v in amounts):
+            errors.append(f"{entry['key']}: civ, mil und resources brauchen positive ganze Zahlen")
+        elif entry.get("civ", 0) + entry.get("mil", 0) > SLOTS[kind]:
+            errors.append(f"{entry['key']}: mehr Fabriken als die {SLOTS[kind]} Bauplätze von {kind}")
 
     places = {e["key"] for e in towns + cfg["landmarks"]}
     supply = cfg["supply"]

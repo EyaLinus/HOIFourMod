@@ -2,6 +2,7 @@
 import copy
 import sys
 import unittest
+from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -53,6 +54,25 @@ class ParadisLayoutTest(unittest.TestCase):
             for word in (state["name"], state.get("name_de", state["name"])):
                 self.assertIn(word, lore, state["key"])
 
+    def test_losing_wall_maria_hurts(self):
+        """Ziele aus #17: Verlust spürbar, danach Eisenmangel, aber genug Fabriken und Wolfram für die Pak."""
+        rings = {r["key"]: r["district_manpower"] for r in self.cfg["walls"]["rings"]}
+        lost, kept = Counter(), Counter()
+        for e in self.cfg["states"] + self.cfg["districts"]["list"]:
+            ring = e.get("wall") or e["zone"]
+            total = lost if ring == "maria" else kept
+            if ring == "outside":
+                continue
+            total.update({"civ": e.get("civ", 0), "mil": e.get("mil", 0),
+                          "people": e.get("manpower", rings.get(ring)), **e.get("resources", {})})
+        for key, share in (("civ", 0.2), ("mil", 0.2), ("people", 0.2), ("steel", 0.4)):
+            self.assertGreaterEqual(lost[key] / (lost[key] + kept[key]), share, key)
+        self.assertGreaterEqual(kept["mil"], 12)
+        # Eine Militärfabrik braucht je 2 Eisen, an der Pak auch 2 Wolfram. Zuschläge: 30 bis 50 %
+        self.assertLess(kept["steel"] * 1.5, kept["mil"] * 2)
+        self.assertGreaterEqual(kept["steel"] * 1.3, 6 * 2)
+        self.assertGreaterEqual(kept["tungsten"] * 1.3, 6 * 2 - 1)
+
     def test_broken_layouts_are_rejected(self):
         cases = {
             "Pflichtfeld seed fehlt": lambda c: c["island"].pop("seed"),
@@ -75,6 +95,10 @@ class ParadisLayoutTest(unittest.TestCase):
             "Unbekanntes Gelände: ['jungle']": lambda c: c["states"][0].update(terrain={"jungle": 1}),
             "ist kein State": lambda c: c["walls"]["rings"][0].update(state_follows="trost"),
             "fort_level muss": lambda c: c["districts"].update(fort_level=6),
+            "mehr Fabriken als die 8": lambda c: c["states"][0].update(mil=5),
+            "unbekannter Rohstoff ['iron']": lambda c: c["states"][0].update(resources={"iron": 1}),
+            "positive ganze Zahlen": lambda c: c["districts"]["list"][0].update(civ=0),
+            "unbekannte Kategorie village": lambda c: c["states"][0].update(category="village"),
             "supply: harbor": lambda c: c["supply"]["nodes"].append("harbor"),
         }
         for message, change in cases.items():
