@@ -481,7 +481,8 @@ class Exporter:
                 rows += [f"{sid};{b};{self.spot(*shore, turn)};0" for b in PER_COAST + ("dockyard",) * (k == 0)]
                 rows.append(f"{sid};naval_base_spawn;{self.spot(*shore, turn)};{sea}")
                 rows.append(f"{sid};floating_harbor;{self.spot(*water, turn)};{p}")
-        write(self.out / "map/buildings.txt", "\n".join(rows) + "\n", "latin-1")
+        # Ohne Umbruch am Ende wie vanilla, sonst meldet das Spiel eine leere letzte Zeile.
+        write(self.out / "map/buildings.txt", "\n".join(rows), "latin-1")
 
     def harbour_sea(self, x, y, sea):
         """Seeprovinz eines fremden Hafens, nachdem sich die See davor verschoben hat."""

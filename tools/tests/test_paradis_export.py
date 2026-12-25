@@ -128,6 +128,10 @@ class ParadisExportTest(unittest.TestCase):
             self.assertEqual(spots[sid]["floating_harbor"], len(coast))
         self.assertGreater(spots[1110]["naval_base_spawn"], 0)
 
+    def test_buildings_has_no_empty_last_line(self):
+        """Das Spiel liest eine leere letzte Zeile als Fehler (error.log)."""
+        self.assertFalse((self.mod / "map/buildings.txt").read_text("latin-1").endswith("\n"))
+
     def test_harbours_face_their_sea(self):
         """Falsche Seeprovinzen in buildings.txt lassen das Spiel beim Laden abstürzen."""
         checked = 0
