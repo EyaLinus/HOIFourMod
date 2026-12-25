@@ -42,6 +42,8 @@ Startwerte der Mauern und des Wissens sind Platzhalter. Die Einfluss-Werte komme
 | `aot_maria_fallen` | Global | Wall Maria ist an die Titanen gefallen. Nur über `aot_breach_wall_maria` setzen | #22, #23 | angelegt |
 | `aot_rose_fallen` | Global | wie oben für Wall Rose, nur über `aot_breach_wall_rose` | #22 | angelegt |
 | `aot_sina_fallen` | Global | wie oben für Wall Sina, nur über `aot_breach_wall_sina` | #22 | angelegt |
+| `aot_fall_people_first`, `aot_fall_gate_held`, `aot_fall_rose_sealed` | Country (PDS) | Was der Spieler nach dem Angriff auf Shiganshina zuerst tat: Menschen retten, Tor halten oder Wall Rose schließen. Genau eines ist gesetzt | #23 | angelegt |
+| `aot_fall_truth_told`, `aot_fall_garrison_blamed`, `aot_fall_silenced` | Country (PDS) | Was Mitras über den Fall erzählt: Wahrheit, Schuld der Garrison oder nichts. Genau eines ist gesetzt | #23 | angelegt |
 | `aot_basement_reached` | Global | „The Basement“ ist abgeschlossen; erst danach können Rose und Sina durch Integrität 0 fallen. Nur über den Effekt `aot_reach_basement` setzen, er deckt auch Name und Flagge von Marley auf | #8, #22, MVP-41 | angelegt |
 | `aot_titan_wave_utopia`, `_karanes`, `_trost`, `_krolva` | Country (TTN) | Eine Welle greift dieses Tor an. Solange ein Flag gesetzt ist, greift die KI dort an, und es kommen keine neuen stehenden Divisionen. Löschen nur über `aot_end_titan_wave`, Abfrage über den Trigger `aot_titan_wave_active` | #21, #24 | angelegt |
 

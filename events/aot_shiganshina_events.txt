@@ -1,0 +1,143 @@
+add_namespace = aot_shiganshina
+
+# Design and numbers: docs/events/aot_shiganshina.md
+
+# The outer gate is destroyed. The choice decides how long the inner gate holds
+country_event = {
+	id = aot_shiganshina.1
+	title = aot_shiganshina.1.t
+	desc = aot_shiganshina.1.d
+	picture = GFX_report_event_generic_riot
+	is_triggered_only = yes
+
+	trigger = {
+		NOT = { has_country_flag = aot_shiganshina_attacked }
+		NOT = { has_global_flag = aot_maria_fallen }
+	}
+
+	immediate = {
+		hidden_effect = {
+			set_country_flag = aot_shiganshina_attacked
+			1095 = {
+				set_building_level = {
+					type = bunker
+					level = 0
+					province = { id = 13757 }
+				}
+			}
+		}
+	}
+
+	# Get the people out, 7 days
+	option = {
+		name = aot_shiganshina.1.a
+		add_stability = -0.05
+		custom_effect_tooltip = aot_shiganshina_people_first_tt
+		set_country_flag = aot_fall_people_first
+		hidden_effect = {
+			country_event = {
+				id = aot_shiganshina.2
+				days = 7
+			}
+		}
+		ai_chance = { base = 60 }
+	}
+	# Hold the inner gate, 10 days
+	option = {
+		name = aot_shiganshina.1.b
+		add_manpower = -2000
+		add_stability = -0.03
+		add_war_support = 0.05
+		custom_effect_tooltip = aot_shiganshina_gate_held_tt
+		set_country_flag = aot_fall_gate_held
+		hidden_effect = {
+			country_event = {
+				id = aot_shiganshina.2
+				days = 10
+			}
+		}
+		ai_chance = { base = 30 }
+	}
+	# Close Wall Rose at once, 4 days
+	option = {
+		name = aot_shiganshina.1.c
+		add_stability = -0.08
+		add_political_power = 50
+		custom_effect_tooltip = aot_shiganshina_rose_sealed_tt
+		set_country_flag = aot_fall_rose_sealed
+		hidden_effect = {
+			country_event = {
+				id = aot_shiganshina.2
+				days = 4
+			}
+		}
+		ai_chance = { base = 10 }
+	}
+}
+
+# The inner gate falls and Wall Maria with it
+country_event = {
+	id = aot_shiganshina.2
+	title = aot_shiganshina.2.t
+	desc = aot_shiganshina.2.d
+	picture = GFX_report_event_generic_army
+	is_triggered_only = yes
+
+	trigger = {
+		NOT = { has_global_flag = aot_maria_fallen }
+	}
+
+	immediate = {
+		hidden_effect = { aot_fall_of_maria = yes }
+	}
+
+	# The lost ring costs more recruits than Paradis has left, so both options bring some
+	option = {
+		name = aot_shiganshina.2.a
+		custom_effect_tooltip = aot_shiganshina_maria_lost_tt
+		add_manpower = 18000
+		add_stability = -0.08
+		ai_chance = { base = 50 }
+	}
+	option = {
+		name = aot_shiganshina.2.b
+		custom_effect_tooltip = aot_shiganshina_maria_lost_tt
+		add_manpower = 12000
+		add_stability = -0.05
+		ai_chance = { base = 50 }
+	}
+}
+
+# What Mitras tells the people
+country_event = {
+	id = aot_shiganshina.3
+	title = aot_shiganshina.3.t
+	desc = aot_shiganshina.3.d
+	picture = GFX_report_event_generic_conference
+	is_triggered_only = yes
+
+	option = {
+		name = aot_shiganshina.3.a
+		add_stability = -0.03
+		add_war_support = 0.1
+		custom_effect_tooltip = aot_shiganshina_truth_tt
+		set_country_flag = aot_fall_truth_told
+		hidden_effect = { aot_fall_nobility_loses_to_scouts = yes }
+		ai_chance = { base = 40 }
+	}
+	option = {
+		name = aot_shiganshina.3.b
+		add_stability = 0.02
+		custom_effect_tooltip = aot_shiganshina_blame_tt
+		set_country_flag = aot_fall_garrison_blamed
+		hidden_effect = { aot_fall_garrison_loses_to_mp = yes }
+		ai_chance = { base = 30 }
+	}
+	option = {
+		name = aot_shiganshina.3.c
+		add_stability = 0.05
+		add_war_support = -0.05
+		set_country_flag = aot_fall_silenced
+		ai_chance = { base = 30 }
+	}
+}

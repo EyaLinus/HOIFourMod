@@ -38,7 +38,7 @@ Ein Durchbruch wirkt sofort und nur einmal je Mauer:
 
 - Das Südtor der Mauer verliert seine Festung: Shiganshina, Trost oder Ehrmich.
 - Alle Divisionen von Paradis im Ring stehen danach im nächsten inneren Ring, Divisionen der Titanen bleiben. Wer den Truppen Zeit geben will, löst den Durchbruch später aus.
-- Die Hälfte der Einwohner zieht mit, `aot_refugees` steigt um dieselbe Zahl in Tausend.
+- Die Hälfte der Einwohner zieht mit, `aot_refugees` steigt um dieselbe Zahl in Tausend. Bei Maria ändert die Story die Zahl danach um +60 oder -100, siehe `aot_shiganshina.md`.
 - Der Ring samt seinen vier Districts geht an TTN. Paradis behält die Cores. Der Mauer-State folgt von selbst über `force_link_ownership_to`.
 - Bei Sina bleibt Mitras übrig.
 

@@ -301,6 +301,45 @@ country_event = {
 
 ##### 60-69 Story: Shiganshina, reclaim, Trost (#23, #26, #28) #####
 
+# Fall of Shiganshina. The first two need Wall Maria still standing
+country_event = {
+	id = aot_debug.60
+	title = aot_debug.60.t
+	desc = aot_debug.60.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+
+	# Close
+	option = {
+		name = aot_debug.60.a
+	}
+	option = {
+		name = aot_debug.60.b
+		trigger = {
+			NOT = { has_global_flag = aot_maria_fallen }
+		}
+		clr_country_flag = aot_shiganshina_attacked
+		clr_country_flag = aot_fall_people_first
+		clr_country_flag = aot_fall_gate_held
+		clr_country_flag = aot_fall_rose_sealed
+		country_event = aot_shiganshina.1
+	}
+	option = {
+		name = aot_debug.60.c
+		trigger = {
+			NOT = { has_global_flag = aot_maria_fallen }
+		}
+		country_event = aot_shiganshina.2
+	}
+	option = {
+		name = aot_debug.60.e
+		clr_country_flag = aot_fall_truth_told
+		clr_country_flag = aot_fall_garrison_blamed
+		clr_country_flag = aot_fall_silenced
+		country_event = aot_shiganshina.3
+	}
+}
+
 ##### 70-79 Refugees and random events (#27) #####
 
 ##### 80-99 Expeditions, knowledge (MVP-28, MVP-32) #####

@@ -22,4 +22,4 @@
  aot_walls.1.d_rose:0 "Wall Rose is lost. The roads to Wall Sina are full of people, many of them fleeing for the second time.\n\nThe inner districts were never built for so many. The gates stay open, but nobody can say for how long there will be bread."
  aot_walls.1.d_sina:0 "The last Wall is lost. Whoever is still alive crowds into Mitras, noble and farmer side by side.\n\nThere is no other gate behind this one."
  aot_walls.1.a:0 "Let them in."
- aot_walls_refugees_tt:0 "Half of the people of the lost ring have reached the next one. Refugees so far: §Y[?aot_refugees|0]§! thousand."
+ aot_walls_refugees_tt:0 "The survivors of the lost ring have reached the next one. Refugees so far: §Y[?aot_refugees|0]§! thousand."
