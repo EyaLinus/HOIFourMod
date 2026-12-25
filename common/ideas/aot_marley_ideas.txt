@@ -22,11 +22,12 @@ ideas = {
 			}
 
 			modifier = {
-				# No political power means no paid decisions, laws, advisors or diplomacy
-				political_power_factor = -1
+				# No political power means no paid decisions, laws, advisors or diplomacy.
+				# Below -1 because stability above 50% gives small bonuses to it and to production.
+				political_power_factor = -1.1
 				research_speed_factor = -1
-				industrial_capacity_factory = -1
-				industrial_capacity_dockyard = -1
+				industrial_capacity_factory = -2
+				industrial_capacity_dockyard = -2
 				production_speed_buildings_factor = -1
 				conscription_factor = -1
 
