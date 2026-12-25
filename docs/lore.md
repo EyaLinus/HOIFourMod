@@ -30,6 +30,8 @@ Der Manga selbst lag beim Schreiben **nicht** vor. „Belegt“ heißt hier: Ein
 | WM | [Notizen zu einer inoffiziellen Weltkarte](https://www.tumblr.com/godkingreiss/129394424255/attack-on-titan-unofficial-world-map-notes) | Fan-Blog |
 | MO | [Moegirlpedia: Wall Maria](https://zh.moegirl.org.cn/es/%E7%8E%9B%E5%88%A9%E4%BA%9A%E4%B9%8B%E5%A2%99) | Fan-Wiki, maschinell übersetzt |
 | ER | [Fandom: Erwin Smith (Anime)](https://attackontitan.fandom.com/wiki/Erwin_Smith_(Anime)) | Fan-Wiki |
+| NW | [NamuWiki: Wall Maria](https://en.namu.wiki/w/%EC%9B%94%20%EB%A7%88%EB%A6%AC%EC%95%84) | Fan-Wiki, maschinell übersetzt |
+| WX | [Fandom: Walls (Anime)](https://attackontitan.fandom.com/wiki/Walls_(Anime)) | Fan-Wiki |
 | MP | [Fandom: Military Police Regiment](https://attackontitan.fandom.com/wiki/Military_Police_Regiment) | Fan-Wiki |
 | MA | [MyAnimeList: 3 Military Divisions](https://myanimelist.net/featured/23/All_About_the_3_Military_Divisions_in_Attack_on_Titan) | Artikel |
 | EN | [Wikipedia (EN): Figurenliste](https://en.wikipedia.org/wiki/List_of_Attack_on_Titan_characters) | Enzyklopädie, nennt Manga- und Dub-Schreibweise |
@@ -129,8 +131,8 @@ Abgleich mit v3h: Alle zwölf Positionen stimmen mit den übrigen Quellen übere
 
 | Mauer | Richtung | EN und DE | Key | v3h | Beleg und Status |
 |---|---|---|---|---|---|
-| Maria | Nord | **OFFEN** | `maria_north` | „Unknown“, rot | In keiner Quelle benannt |
-| Maria | Ost | Holst | `holst` | rot | Festgelegt (Projekt). Name existiert, die Lage ist nicht kanonisch; WM hält Ost, Nord oder einen alten Namen für möglich |
+| Maria | Nord | **OFFEN** | `maria_north` | „Unknown“, rot | Offiziell unbenannt (NW), auch in WA und WX ohne Namen |
+| Maria | Ost | Holst | `holst` | rot | Festgelegt (Projekt). NW nennt ihn als Ost-District. WM hält die Lage für nicht gesichert |
 | Maria | Süd | Shiganshina | `shiganshina` | schwarz | Festgelegt. WA |
 | Maria | West | Quinta | `quinta` | rot | Festgelegt. Aus einem Roman (QU, FH, RI), Kanonstatus fraglich |
 | Rose | Nord | Utopia | `utopia` | schwarz | WA |
@@ -226,6 +228,8 @@ Bis das Wissen-System die Enthüllung freigibt, kommen diese Begriffe in Texten 
 | Krista Lenz ist Historia Reiss | nur Krista | Alarm in Wall Rose |
 | Marley, Eldia, Hizuru, Warriors, Pure Titan | „beyond the Walls“ | The Basement |
 
+**Marley auf der Weltkarte (entschieden):** Bis „The Basement“ heißt das Land „Unknown Lands“ / „Unbekannte Lande“, Adjektiv „Unknown“ / „Unbekannt“, mit neutraler Flagge (Wortlaut Projekt). Danach erscheint „Marley“. Vorgesehen ist dafür ein Cosmetic Tag (`set_cosmetic_tag`, `drop_cosmetic_tag`), umgeschaltet mit dem Flag `aot_basement_reached`. Im Spiel ungetestet. Auch Staatschef, Ideologie und Divisionsnamen dürfen das Land vorher nicht verraten.
+
 ## Charaktere, erste Etappe (845 bis 847)
 
 „Amt 845“ mit **ungeprüft** heißt: Das Amt ist für später belegt, aber keine Quelle sagt, ob die Figur es 845 schon hatte. Für den Mod gilt es trotzdem ab Spielstart.
@@ -311,8 +315,7 @@ Weitere Regeln:
 
 ## Offen
 
-1. **OFFEN: Name des nördlichen Maria-Districts.** Keine Quelle nennt einen. Bis zur Entscheidung Key `maria_north`, sichtbar „Northern District“ / „Norddistrikt“.
+1. **OFFEN: Name des nördlichen Maria-Districts.** Er ist offiziell unbenannt (NW), im Mod kommt also nur ein eigener Name infrage. Vorschlag: Nedlay, der verworfene erste Name von Krolva aus Kapitel 35 (KR). Bis zur Entscheidung Key `maria_north`, sichtbar „Northern District“ / „Norddistrikt“.
 2. **OFFEN: Klorva oder Krolva.** Krolva steht im Fandom-Wiki mit der japanischen Form クロルバ (KR) und bei FH. Klorva steht in einer Anthologie-Geschichte (IG) und auf v3h. Vorschlag: Krolva, weil Manga-Wiki und japanische Lautfolge dafür sprechen. Bis zur Entscheidung nutzt der Mod Krolva. Laut WM und FH hieß der District in den Romanen Fuerth, laut WM bis 845. Der Mod nutzt Fuerth nicht.
-3. **OFFEN: Marley auf der Weltkarte.** Der Ländername ist ab Tag 1 sichtbar und verrät, was die Spoiler-Sperre schützt. Möglich wäre ein neutraler Anzeigename bis zum Keller. Ob sich das sauber umschalten lässt, ist ungeprüft.
-4. Ämter von Pixis, Zackly und Dok im Jahr 845 sowie alle Kapitelangaben im Manga nachschlagen.
-5. Jahr der Eisenbahn klären, vor MVP-Inhalten nach dem Keller.
+3. Ämter von Pixis, Zackly und Dok im Jahr 845 sowie alle Kapitelangaben im Manga nachschlagen.
+4. Jahr der Eisenbahn klären, vor MVP-Inhalten nach dem Keller.
