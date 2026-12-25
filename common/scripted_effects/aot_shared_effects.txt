@@ -1,0 +1,75 @@
+# Effects used by more than one feature. Names, ranges and scopes: docs/STATE.md
+
+# Scope: country (PDS). Sets start values once, safe to call again.
+aot_init_shared_state = {
+	if = {
+		limit = {
+			NOT = { has_country_flag = aot_shared_state_ready }
+		}
+		set_country_flag = aot_shared_state_ready
+
+		# Wall integrity
+		set_variable = { aot_wall_maria = 100 }
+		set_variable = { aot_wall_rose = 100 }
+		set_variable = { aot_wall_sina = 100 }
+
+		set_variable = { aot_knowledge = 0 }
+
+		# Influence, must always add up to 100
+		set_variable = { aot_inf_scout = 15 }
+		set_variable = { aot_inf_garrison = 30 }
+		set_variable = { aot_inf_mp = 30 }
+		set_variable = { aot_inf_nobility = 25 }
+		set_variable = { aot_cadet_contingents = 0 }
+	}
+}
+
+# Scope: country (PDS). Call after changing wall integrity or knowledge.
+# Influence is clamped too, but its sum is NOT repaired here.
+aot_clamp_shared_state = {
+	clamp_variable = {
+		var = aot_wall_maria
+		min = 0
+		max = 100
+	}
+	clamp_variable = {
+		var = aot_wall_rose
+		min = 0
+		max = 100
+	}
+	clamp_variable = {
+		var = aot_wall_sina
+		min = 0
+		max = 100
+	}
+	clamp_variable = {
+		var = aot_knowledge
+		min = 0
+		max = 100
+	}
+	clamp_variable = {
+		var = aot_inf_scout
+		min = 0
+		max = 100
+	}
+	clamp_variable = {
+		var = aot_inf_garrison
+		min = 0
+		max = 100
+	}
+	clamp_variable = {
+		var = aot_inf_mp
+		min = 0
+		max = 100
+	}
+	clamp_variable = {
+		var = aot_inf_nobility
+		min = 0
+		max = 100
+	}
+	clamp_variable = {
+		var = aot_cadet_contingents
+		min = 0
+		max = 3
+	}
+}

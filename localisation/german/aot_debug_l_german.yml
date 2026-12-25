@@ -1,0 +1,6 @@
+﻿l_german:
+ aot_debug.1.t:0 "Debug: Gemeinsamer Zustand"
+ aot_debug.1.d:0 "Mauer Maria: [?aot_wall_maria|0]\nMauer Rose: [?aot_wall_rose|0]\nMauer Sina: [?aot_wall_sina|0]\nWissen: [?aot_knowledge|0]\nEinfluss Aufklärungstrupp: [?aot_inf_scout|0]\nEinfluss Mauergarnison: [?aot_inf_garrison|0]\nEinfluss Militärpolizei: [?aot_inf_mp|0]\nEinfluss Adel: [?aot_inf_nobility|0]\nOffene Kadetten-Kontingente: [?aot_cadet_contingents|0]"
+ aot_debug.1.a:0 "Schließen"
+ aot_debug.1.b:0 "Auf Startwerte zurücksetzen"
+ aot_debug.1.c:0 "Grenzen testen (Maria 0, Wissen 100)"

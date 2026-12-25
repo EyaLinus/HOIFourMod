@@ -1,0 +1,53 @@
+add_namespace = aot_debug
+
+# Console only: event aot_debug.<nr>. ID ranges per system: docs/TAGS.md
+# Write only inside the section of your system, so parallel PRs do not collide.
+
+##### 1-9 Shared state (#4) #####
+
+# Shows all shared variables of the current country
+country_event = {
+	id = aot_debug.1
+	title = aot_debug.1.t
+	desc = aot_debug.1.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+
+	immediate = {
+		aot_init_shared_state = yes
+	}
+
+	# Close
+	option = {
+		name = aot_debug.1.a
+	}
+	# Reset to start values
+	option = {
+		name = aot_debug.1.b
+		clr_country_flag = aot_shared_state_ready
+		aot_init_shared_state = yes
+	}
+	# Push values out of range, the clamp must bring them back to 0 and 100
+	option = {
+		name = aot_debug.1.c
+		add_to_variable = { aot_wall_maria = -500 }
+		add_to_variable = { aot_knowledge = 500 }
+		aot_clamp_shared_state = yes
+	}
+}
+
+##### 10-19 Units (#18) #####
+
+##### 20-29 Titan country and spawns (#21) #####
+
+##### 30-39 Walls (#22) #####
+
+##### 40-49 Pressure and waves (#24) #####
+
+##### 50-59 Cadet Corps (#32) #####
+
+##### 60-69 Story: Shiganshina, reclaim, Trost (#23, #26, #28) #####
+
+##### 70-79 Refugees and random events (#27) #####
+
+##### 80-99 Expeditions, knowledge (MVP-28, MVP-32) #####
