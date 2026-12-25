@@ -1,0 +1,569 @@
+# Titan pressure and attack waves (#24). Design, numbers and calls: docs/events/aot_waves.md
+# Gates everywhere here: 1 Utopia, 2 Karanes, 3 Trost, 4 Krolva.
+
+##### Pressure #####
+
+# Scope: any, once after Wall Maria has fallen. The players see the values before the first wave.
+aot_init_titan_pressure = {
+	set_global_flag = aot_pressure_ready
+	1089 = {
+		aot_roll_start_pressure = yes
+		add_dynamic_modifier = { modifier = aot_titan_pressure_modifier }
+	}
+	1099 = { add_dynamic_modifier = { modifier = aot_titan_pressure_modifier } }
+	1090 = {
+		aot_roll_start_pressure = yes
+		add_dynamic_modifier = { modifier = aot_titan_pressure_modifier }
+	}
+	1100 = { add_dynamic_modifier = { modifier = aot_titan_pressure_modifier } }
+	1091 = {
+		aot_roll_start_pressure = yes
+		add_dynamic_modifier = { modifier = aot_titan_pressure_modifier }
+	}
+	1101 = { add_dynamic_modifier = { modifier = aot_titan_pressure_modifier } }
+	1092 = {
+		aot_roll_start_pressure = yes
+		add_dynamic_modifier = { modifier = aot_titan_pressure_modifier }
+	}
+	1102 = { add_dynamic_modifier = { modifier = aot_titan_pressure_modifier } }
+	aot_apply_titan_pressure = yes
+}
+
+# Internal, scope: state
+aot_roll_start_pressure = {
+	set_temp_variable_to_random = {
+		var = aot_pressure_roll
+		min = 20
+		max = 41
+		integer = yes
+	}
+	set_variable = { aot_titan_pressure = aot_pressure_roll }
+}
+
+# Scope: one of the four gate states. Set temp variable aot_pressure_change first.
+aot_change_titan_pressure = {
+	add_to_variable = { aot_titan_pressure = aot_pressure_change }
+	clamp_variable = {
+		var = aot_titan_pressure
+		min = 0
+		max = 100
+	}
+	aot_apply_titan_pressure = yes
+}
+
+# Scope: any. The quarter behind a gate carries the pressure of its gate.
+aot_apply_titan_pressure = {
+	1089 = { aot_apply_pressure_here = yes }
+	1099 = {
+		set_variable = { aot_titan_pressure = 1089.aot_titan_pressure }
+		aot_apply_pressure_here = yes
+	}
+	1090 = { aot_apply_pressure_here = yes }
+	1100 = {
+		set_variable = { aot_titan_pressure = 1090.aot_titan_pressure }
+		aot_apply_pressure_here = yes
+	}
+	1091 = { aot_apply_pressure_here = yes }
+	1101 = {
+		set_variable = { aot_titan_pressure = 1091.aot_titan_pressure }
+		aot_apply_pressure_here = yes
+	}
+	1092 = { aot_apply_pressure_here = yes }
+	1102 = {
+		set_variable = { aot_titan_pressure = 1092.aot_titan_pressure }
+		aot_apply_pressure_here = yes
+	}
+}
+
+# Internal, scope: state. Values for aot_titan_pressure_modifier: at 100 a fifth of the
+# industry and a tenth of the recruits. Paradis has few spare recruits, more would empty the pool.
+aot_apply_pressure_here = {
+	set_variable = { aot_pressure_industry = aot_titan_pressure }
+	multiply_variable = { aot_pressure_industry = -0.002 }
+	set_variable = { aot_pressure_manpower = aot_titan_pressure }
+	multiply_variable = { aot_pressure_manpower = -0.001 }
+	force_update_dynamic_modifier = yes
+}
+
+# Scope: country (PDS), monthly. Same thresholds as aot_monthly_wall_upkeep
+aot_monthly_titan_pressure = {
+	if = {
+		limit = {
+			has_global_flag = aot_pressure_ready
+			NOT = { has_global_flag = aot_rose_fallen }
+		}
+		set_temp_variable = { aot_pressure_change = 4 }
+		if = {
+			limit = {
+				check_variable = {
+					var = aot_inf_garrison
+					value = 40
+					compare = greater_than_or_equals
+				}
+			}
+			set_temp_variable = { aot_pressure_change = 2 }
+		}
+		else_if = {
+			limit = {
+				check_variable = {
+					var = aot_inf_garrison
+					value = 15
+					compare = less_than
+				}
+			}
+			set_temp_variable = { aot_pressure_change = 6 }
+		}
+		1089 = { aot_change_titan_pressure = yes }
+		1090 = { aot_change_titan_pressure = yes }
+		1091 = { aot_change_titan_pressure = yes }
+		1092 = { aot_change_titan_pressure = yes }
+	}
+}
+
+##### Schedule #####
+
+# Scope: country (TTN), weekly. Announces waves 1 to 5, wave 6 (Trost) belongs to #28.
+# aot_wave_clock counts the days since the start of the game.
+aot_titans_weekly = {
+	add_to_variable = { aot_wave_clock = 7 }
+	if = {
+		limit = {
+			has_global_flag = aot_maria_fallen
+			NOT = { has_global_flag = aot_pressure_ready }
+		}
+		aot_init_titan_pressure = yes
+	}
+	if = {
+		limit = {
+			aot_titan_wave_possible = yes
+			check_variable = { aot_wave_number < 5 }
+			# Later than 1 September 1937 a wave would crowd the finale at Trost
+			check_variable = { aot_wave_clock < 609 }
+		}
+		aot_pick_wave_gate = yes
+		aot_calculate_wave_due = yes
+		if = {
+			limit = {
+				check_variable = { aot_picked_gate > 0 }
+				NOT = { check_variable = { aot_wave_clock < aot_wave_due } }
+			}
+			set_variable = { aot_wave_gate = aot_picked_gate }
+			aot_announce_titan_wave = yes
+		}
+	}
+}
+
+# Internal, scope: country (TTN). The gate under the highest pressure, never the same one twice
+# in a row. Sets temp variables aot_picked_gate and aot_top_pressure.
+aot_pick_wave_gate = {
+	set_temp_variable = { aot_picked_gate = 0 }
+	set_temp_variable = { aot_top_pressure = -1 }
+	if = {
+		limit = {
+			NOT = { check_variable = { aot_wave_gate = 1 } }
+			check_variable = { 1089.aot_titan_pressure > aot_top_pressure }
+		}
+		set_temp_variable = { aot_top_pressure = 1089.aot_titan_pressure }
+		set_temp_variable = { aot_picked_gate = 1 }
+	}
+	if = {
+		limit = {
+			NOT = { check_variable = { aot_wave_gate = 2 } }
+			check_variable = { 1090.aot_titan_pressure > aot_top_pressure }
+		}
+		set_temp_variable = { aot_top_pressure = 1090.aot_titan_pressure }
+		set_temp_variable = { aot_picked_gate = 2 }
+	}
+	if = {
+		limit = {
+			NOT = { check_variable = { aot_wave_gate = 3 } }
+			# The last wave before the finale spares Trost
+			NOT = { check_variable = { aot_wave_number = 4 } }
+			check_variable = { 1091.aot_titan_pressure > aot_top_pressure }
+		}
+		set_temp_variable = { aot_top_pressure = 1091.aot_titan_pressure }
+		set_temp_variable = { aot_picked_gate = 3 }
+	}
+	if = {
+		limit = {
+			NOT = { check_variable = { aot_wave_gate = 4 } }
+			check_variable = { 1092.aot_titan_pressure > aot_top_pressure }
+		}
+		set_temp_variable = { aot_top_pressure = 1092.aot_titan_pressure }
+		set_temp_variable = { aot_picked_gate = 4 }
+	}
+}
+
+# Internal, scope: country (TTN). Day of the warning, 14 days before the attack. Pressure 50
+# keeps to the plan, 100 brings the wave 45 days forward, 0 delays it. Waves 4 and 5 may slip
+# only 20 days, otherwise wave 5 would run into Trost.
+aot_calculate_wave_due = {
+	if = {
+		limit = { check_variable = { aot_wave_number = 0 } }
+		set_temp_variable = { aot_wave_due = 90 }
+		set_temp_variable = { aot_wave_max_delay = 45 }
+	}
+	else_if = {
+		limit = { check_variable = { aot_wave_number = 1 } }
+		set_temp_variable = { aot_wave_due = 212 }
+		set_temp_variable = { aot_wave_max_delay = 45 }
+	}
+	else_if = {
+		limit = { check_variable = { aot_wave_number = 2 } }
+		set_temp_variable = { aot_wave_due = 365 }
+		set_temp_variable = { aot_wave_max_delay = 45 }
+	}
+	else_if = {
+		limit = { check_variable = { aot_wave_number = 3 } }
+		set_temp_variable = { aot_wave_due = 485 }
+		set_temp_variable = { aot_wave_max_delay = 20 }
+	}
+	else_if = {
+		limit = { check_variable = { aot_wave_number = 4 } }
+		set_temp_variable = { aot_wave_due = 577 }
+		set_temp_variable = { aot_wave_max_delay = 20 }
+	}
+	set_temp_variable = { aot_wave_shift = 50 }
+	subtract_from_temp_variable = { aot_wave_shift = aot_top_pressure }
+	multiply_temp_variable = { aot_wave_shift = 0.9 }
+	if = {
+		limit = { check_variable = { aot_wave_shift > aot_wave_max_delay } }
+		set_temp_variable = { aot_wave_shift = aot_wave_max_delay }
+	}
+	add_to_temp_variable = { aot_wave_due = aot_wave_shift }
+}
+
+##### Course of a wave #####
+
+# Scope: country (TTN). Set variable aot_wave_gate first. Creates the divisions, warns Paradis
+# and starts the attack after 14 days.
+aot_announce_titan_wave = {
+	add_to_variable = { aot_wave_number = 1 }
+	set_variable = { aot_last_warning = aot_wave_clock }
+	if = {
+		limit = { check_variable = { aot_wave_gate = 1 } }
+		set_country_flag = aot_titan_gather_utopia
+		1103 = { aot_spawn_wave_here = yes }
+	}
+	else_if = {
+		limit = { check_variable = { aot_wave_gate = 2 } }
+		set_country_flag = aot_titan_gather_karanes
+		1104 = { aot_spawn_wave_here = yes }
+	}
+	else_if = {
+		limit = { check_variable = { aot_wave_gate = 3 } }
+		set_country_flag = aot_titan_gather_trost
+		1105 = { aot_spawn_wave_here = yes }
+	}
+	else_if = {
+		limit = { check_variable = { aot_wave_gate = 4 } }
+		set_country_flag = aot_titan_gather_krolva
+		1106 = { aot_spawn_wave_here = yes }
+	}
+	log = "aot: wave [?aot_wave_number|0] announced at gate [?aot_wave_gate|0], day [?aot_wave_clock|0]"
+	PDS = { country_event = aot_waves.1 }
+	country_event = {
+		id = aot_waves.90
+		days = 14
+	}
+}
+
+# Scope: country (TTN). Wave 6 for #28: the biggest one, always at Trost. Ends the schedule.
+aot_announce_trost_wave = {
+	set_variable = { aot_wave_number = 5 }
+	set_variable = { aot_wave_gate = 3 }
+	aot_announce_titan_wave = yes
+}
+
+# Internal, scope: state outside the gate. Charging Horde is the Titan Horde built for waves.
+aot_spawn_wave_here = {
+	if = {
+		limit = { check_variable = { TTN.aot_wave_number = 1 } }
+		set_temp_variable = { aot_spawn_count = 2 }
+		aot_spawn_titan_packs = yes
+	}
+	else_if = {
+		limit = { check_variable = { TTN.aot_wave_number = 2 } }
+		set_temp_variable = { aot_spawn_count = 2 }
+		aot_spawn_titan_packs = yes
+		set_temp_variable = { aot_spawn_count = 1 }
+		aot_spawn_charging_hordes = yes
+	}
+	else_if = {
+		limit = { check_variable = { TTN.aot_wave_number = 3 } }
+		set_temp_variable = { aot_spawn_count = 2 }
+		aot_spawn_charging_hordes = yes
+		set_temp_variable = { aot_spawn_count = 1 }
+		aot_spawn_abnormal_packs = yes
+	}
+	else_if = {
+		limit = { check_variable = { TTN.aot_wave_number = 4 } }
+		set_temp_variable = { aot_spawn_count = 2 }
+		aot_spawn_heavy_packs = yes
+		set_temp_variable = { aot_spawn_count = 1 }
+		aot_spawn_charging_hordes = yes
+	}
+	else_if = {
+		limit = { check_variable = { TTN.aot_wave_number = 5 } }
+		set_temp_variable = { aot_spawn_count = 3 }
+		aot_spawn_charging_hordes = yes
+		set_temp_variable = { aot_spawn_count = 1 }
+		aot_spawn_heavy_packs = yes
+	}
+	else_if = {
+		limit = { check_variable = { TTN.aot_wave_number = 6 } }
+		set_temp_variable = { aot_spawn_count = 2 }
+		aot_spawn_heavy_packs = yes
+		set_temp_variable = { aot_spawn_count = 2 }
+		aot_spawn_charging_hordes = yes
+		set_temp_variable = { aot_spawn_count = 1 }
+		aot_spawn_abnormal_packs = yes
+	}
+}
+
+# Internal, scope: country (TTN), 14 days after the warning. From here on the AI attacks.
+aot_begin_titan_wave = {
+	aot_clear_gather_flags = yes
+	set_variable = { aot_wave_days = 0 }
+	if = {
+		limit = { check_variable = { aot_wave_gate = 1 } }
+		set_country_flag = aot_titan_wave_utopia
+	}
+	else_if = {
+		limit = { check_variable = { aot_wave_gate = 2 } }
+		set_country_flag = aot_titan_wave_karanes
+	}
+	else_if = {
+		limit = { check_variable = { aot_wave_gate = 3 } }
+		set_country_flag = aot_titan_wave_trost
+	}
+	else_if = {
+		limit = { check_variable = { aot_wave_gate = 4 } }
+		set_country_flag = aot_titan_wave_krolva
+	}
+	log = "aot: wave [?aot_wave_number|0] begins"
+	country_event = {
+		id = aot_waves.91
+		days = 1
+	}
+}
+
+# Internal, scope: country (TTN), every day of a wave. The city stands behind the gate: when it
+# is lost, the gate has fallen as well.
+aot_watch_titan_wave = {
+	add_to_variable = { aot_wave_days = 1 }
+	if = {
+		limit = { has_global_flag = aot_rose_fallen }
+		aot_end_titan_wave = yes
+	}
+	else_if = {
+		limit = { aot_titans_took_wave_gate = yes }
+		aot_finish_wave_breach = yes
+	}
+	else_if = {
+		limit = {
+			OR = {
+				check_variable = { aot_wave_days > 29 }
+				aot_paradis_near_collapse = yes
+			}
+		}
+		aot_finish_wave_repelled = yes
+	}
+	else = {
+		country_event = {
+			id = aot_waves.91
+			days = 1
+		}
+	}
+}
+
+# Internal, scope: country (TTN)
+aot_finish_wave_repelled = {
+	aot_end_titan_wave = yes
+	set_temp_variable = { aot_gate_to_clear = aot_wave_gate }
+	aot_clear_gate = yes
+	set_temp_variable = { aot_pressure_change = -35 }
+	if = {
+		limit = { check_variable = { aot_wave_gate = 1 } }
+		1089 = { aot_change_titan_pressure = yes }
+	}
+	else_if = {
+		limit = { check_variable = { aot_wave_gate = 2 } }
+		1090 = { aot_change_titan_pressure = yes }
+	}
+	else_if = {
+		limit = { check_variable = { aot_wave_gate = 3 } }
+		1091 = { aot_change_titan_pressure = yes }
+	}
+	else_if = {
+		limit = { check_variable = { aot_wave_gate = 4 } }
+		1092 = { aot_change_titan_pressure = yes }
+	}
+	log = "aot: wave [?aot_wave_number|0] over after [?aot_wave_days|0] days"
+	PDS = { country_event = aot_waves.2 }
+}
+
+# Internal, scope: country (TTN). The Titans stay in the district, Wall Rose itself holds.
+aot_finish_wave_breach = {
+	aot_end_titan_wave = yes
+	set_variable = { aot_breached_gate = aot_wave_gate }
+	# 90 days until the next attack: 14 of them are its warning, up to 7 the clock lags behind
+	set_variable = { aot_wave_pause_until = aot_wave_clock }
+	add_to_variable = { aot_wave_pause_until = 83 }
+	log = "aot: wave [?aot_wave_number|0] broke through after [?aot_wave_days|0] days"
+	PDS = {
+		set_temp_variable = { aot_wall_damage = 15 }
+		aot_damage_wall_rose = yes
+		country_event = aot_waves.3
+	}
+	country_event = {
+		id = aot_waves.92
+		days = 60
+	}
+}
+
+# Scope: country (TTN). Set temp variable aot_gate_to_clear first. Moves the Titans out of the
+# district and gives both provinces back to Paradis. Titans outside stay where they are: with
+# an empty front the AI of Paradis marches out.
+aot_clear_gate = {
+	if = {
+		limit = { check_variable = { aot_gate_to_clear = 1 } }
+		1089 = {
+			teleport_armies = {
+				limit = { tag = TTN }
+				to_state = 1103
+			}
+		}
+		PDS = {
+			set_province_controller = 13737
+			set_province_controller = 13736
+		}
+	}
+	else_if = {
+		limit = { check_variable = { aot_gate_to_clear = 2 } }
+		1090 = {
+			teleport_armies = {
+				limit = { tag = TTN }
+				to_state = 1104
+			}
+		}
+		PDS = {
+			set_province_controller = 13739
+			set_province_controller = 13738
+		}
+	}
+	else_if = {
+		limit = { check_variable = { aot_gate_to_clear = 3 } }
+		1091 = {
+			teleport_armies = {
+				limit = { tag = TTN }
+				to_state = 1105
+			}
+		}
+		PDS = {
+			set_province_controller = 13741
+			set_province_controller = 13740
+		}
+	}
+	else_if = {
+		limit = { check_variable = { aot_gate_to_clear = 4 } }
+		1092 = {
+			teleport_armies = {
+				limit = { tag = TTN }
+				to_state = 1106
+			}
+		}
+		PDS = {
+			set_province_controller = 13743
+			set_province_controller = 13742
+		}
+	}
+}
+
+# Scope: country (TTN), part of aot_end_titan_wave. Stopping the AI is not enough, fights went on
+# for up to 90 days in #5. Without organisation the Titans break off within two days.
+aot_exhaust_titans_at_gate = {
+	if = {
+		limit = { check_variable = { aot_wave_gate = 1 } }
+		damage_units = {
+			state = 1089
+			limit = { tag = TTN }
+			org_damage = 0.95
+			str_damage = 0
+			ratio = yes
+			army = yes
+		}
+		damage_units = {
+			state = 1103
+			limit = { tag = TTN }
+			org_damage = 0.95
+			str_damage = 0
+			ratio = yes
+			army = yes
+		}
+	}
+	else_if = {
+		limit = { check_variable = { aot_wave_gate = 2 } }
+		damage_units = {
+			state = 1090
+			limit = { tag = TTN }
+			org_damage = 0.95
+			str_damage = 0
+			ratio = yes
+			army = yes
+		}
+		damage_units = {
+			state = 1104
+			limit = { tag = TTN }
+			org_damage = 0.95
+			str_damage = 0
+			ratio = yes
+			army = yes
+		}
+	}
+	else_if = {
+		limit = { check_variable = { aot_wave_gate = 3 } }
+		damage_units = {
+			state = 1091
+			limit = { tag = TTN }
+			org_damage = 0.95
+			str_damage = 0
+			ratio = yes
+			army = yes
+		}
+		damage_units = {
+			state = 1105
+			limit = { tag = TTN }
+			org_damage = 0.95
+			str_damage = 0
+			ratio = yes
+			army = yes
+		}
+	}
+	else_if = {
+		limit = { check_variable = { aot_wave_gate = 4 } }
+		damage_units = {
+			state = 1092
+			limit = { tag = TTN }
+			org_damage = 0.95
+			str_damage = 0
+			ratio = yes
+			army = yes
+		}
+		damage_units = {
+			state = 1106
+			limit = { tag = TTN }
+			org_damage = 0.95
+			str_damage = 0
+			ratio = yes
+			army = yes
+		}
+	}
+}
+
+aot_clear_gather_flags = {
+	clr_country_flag = aot_titan_gather_utopia
+	clr_country_flag = aot_titan_gather_karanes
+	clr_country_flag = aot_titan_gather_trost
+	clr_country_flag = aot_titan_gather_krolva
+}

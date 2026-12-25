@@ -1,0 +1,81 @@
+# Titan waves (#24). All of them work in any scope.
+
+# The Titans gather in front of a gate, the attack starts 14 days after the warning
+aot_titan_wave_gathering = {
+	TTN = {
+		OR = {
+			has_country_flag = aot_titan_gather_utopia
+			has_country_flag = aot_titan_gather_karanes
+			has_country_flag = aot_titan_gather_trost
+			has_country_flag = aot_titan_gather_krolva
+		}
+	}
+}
+
+# A new wave may be announced. Covers the distance to the last one, the rest after a breach and
+# the safety net, but not the schedule.
+aot_titan_wave_possible = {
+	has_global_flag = aot_maria_fallen
+	NOT = { has_global_flag = aot_rose_fallen }
+	aot_titan_wave_gathering = no
+	TTN = {
+		aot_titan_wave_active = no
+		NOT = { check_variable = { aot_wave_clock < aot_wave_pause_until } }
+		aot_wave_distance_kept = yes
+	}
+	aot_titans_hold_a_gate = no
+	aot_paradis_near_collapse = no
+}
+
+# Scope: country (TTN). 90 days between two attacks, rounded up to whole weeks. The first wave
+# gets the same distance to the start of the game.
+aot_wave_distance_kept = {
+	set_temp_variable = { aot_next_warning = aot_last_warning }
+	add_to_temp_variable = { aot_next_warning = 91 }
+	NOT = { check_variable = { aot_wave_clock < aot_next_warning } }
+}
+
+# The city behind the attacked gate is lost
+aot_titans_took_wave_gate = {
+	OR = {
+		AND = {
+			check_variable = { TTN.aot_wave_gate = 1 }
+			TTN = { controls_province = 13736 }
+		}
+		AND = {
+			check_variable = { TTN.aot_wave_gate = 2 }
+			TTN = { controls_province = 13738 }
+		}
+		AND = {
+			check_variable = { TTN.aot_wave_gate = 3 }
+			TTN = { controls_province = 13740 }
+		}
+		AND = {
+			check_variable = { TTN.aot_wave_gate = 4 }
+			TTN = { controls_province = 13742 }
+		}
+	}
+}
+
+aot_titans_hold_a_gate = {
+	OR = {
+		TTN = { controls_province = 13736 }
+		TTN = { controls_province = 13737 }
+		TTN = { controls_province = 13738 }
+		TTN = { controls_province = 13739 }
+		TTN = { controls_province = 13740 }
+		TTN = { controls_province = 13741 }
+		TTN = { controls_province = 13742 }
+		TTN = { controls_province = 13743 }
+	}
+}
+
+# Safety net: half of the starting army is gone (88,000 men) or Wall Rose is crumbling
+aot_paradis_near_collapse = {
+	PDS = {
+		OR = {
+			NOT = { has_army_manpower = { size > 44999 } }
+			check_variable = { aot_wall_rose < 20 }
+		}
+	}
+}

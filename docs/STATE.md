@@ -13,7 +13,9 @@ Hier steht jede Variable und jedes Flag, das mehr als ein Feature liest oder sch
 | `aot_wall_sina` | PDS | 0–100 | 100 | Integrität Wall Sina | #22 | angelegt |
 | `aot_refugees` | PDS | ab 0 | 0 | Flüchtlinge in Tausend, die bisher einen Ring nach innen gezogen sind. #27 darf den Wert senken | #22, #27 | angelegt |
 | `aot_knowledge` | PDS | 0–100 | 0 | Wissen über Titanen und Außenwelt | MVP-28 | angelegt |
-| `aot_titan_pressure` | State | 0–100 | 0 (nicht gesetzt) | Druck der Titanen auf diesen Grenz-State | #24 | reserviert |
+| `aot_titan_pressure` | State | 0–100 | 20–40, zufällig beim Fall von Maria | Druck der Titanen auf ein Tor von Wall Rose (1089–1092). 1099–1102 tragen eine Kopie. Nur über `aot_change_titan_pressure` ändern | #24 | angelegt |
+| `aot_wave_number` | TTN | 0–6, ganzzahlig | 0 (nicht gesetzt) | Zuletzt angekündigte Welle | #24, #28 | angelegt |
+| `aot_wave_gate` | TTN | 1–4, ganzzahlig | 0 (nicht gesetzt) | Tor der letzten Welle: 1 Utopia, 2 Karanes, 3 Trost, 4 Krolva | #24, #28 | angelegt |
 | `aot_titan_target` | TTN | 12–14 | 12 | Stehende Titanen-Divisionen, ohne Wellen. Setzt `aot_set_titan_target` nach Jahr | #21 | angelegt |
 | `aot_inf_scout` | PDS | 0–100 | 15 | Einfluss Survey Corps | #32 | angelegt |
 | `aot_inf_garrison` | PDS | 0–100 | 30 | Einfluss Garrison | #32 | angelegt |
@@ -31,8 +33,8 @@ Startwerte der Mauern und des Wissens sind Platzhalter. Die Einfluss-Werte komme
 - Nach jeder Änderung an `aot_inf_*` `aot_update_branch_status` aufrufen. Der Effekt setzt die Modifier der Zweige und warnt den Spieler. Der Adel ändert sich nur durch Events und Fokusse.
 - `aot_clamp_shared_state` hält nur den Bereich 0–100 ein. Es repariert die Summe **nicht**.
 - Mauern nur über die Effekte aus `docs/events/aot_walls.md` ändern, nicht direkt.
-- Nach jeder Änderung an Mauern oder Wissen `aot_clamp_shared_state` aufrufen. Für den Druck je State legt #24 einen eigenen Begrenzungs-Effekt an.
-- Nicht gesetzte Variablen zählen in HoI4 als 0. Deshalb muss `aot_titan_pressure` nicht in jedem State angelegt werden.
+- Nach jeder Änderung an Mauern oder Wissen `aot_clamp_shared_state` aufrufen. Der Druck je State hat einen eigenen Effekt, siehe `docs/events/aot_waves.md`.
+- Nicht gesetzte Variablen zählen in HoI4 als 0.
 
 ## Flags
 
@@ -46,6 +48,8 @@ Startwerte der Mauern und des Wissens sind Platzhalter. Die Einfluss-Werte komme
 | `aot_fall_truth_told`, `aot_fall_garrison_blamed`, `aot_fall_silenced` | Country (PDS) | Was Mitras über den Fall erzählt: Wahrheit, Schuld der Garrison oder nichts. Genau eines ist gesetzt | #23 | angelegt |
 | `aot_basement_reached` | Global | „The Basement“ ist abgeschlossen; erst danach können Rose und Sina durch Integrität 0 fallen. Nur über den Effekt `aot_reach_basement` setzen, er deckt auch Name und Flagge von Marley auf | #8, #22, MVP-41 | angelegt |
 | `aot_titan_wave_utopia`, `_karanes`, `_trost`, `_krolva` | Country (TTN) | Eine Welle greift dieses Tor an. Solange ein Flag gesetzt ist, greift die KI dort an, und es kommen keine neuen stehenden Divisionen. Löschen nur über `aot_end_titan_wave`, Abfrage über den Trigger `aot_titan_wave_active` | #21, #24 | angelegt |
+| `aot_titan_gather_utopia`, `_karanes`, `_trost`, `_krolva` | Country (TTN) | Die 14 Tage Vorwarnung laufen, die Titanen sammeln sich vor diesem Tor. Abfrage über den Trigger `aot_titan_wave_gathering` | #24 | angelegt |
+| `aot_pressure_ready` | Global | Druck und Modifier sind angelegt, höchstens eine Woche nach dem Fall von Maria | #24 | angelegt |
 
 ## Titanen erzeugen
 

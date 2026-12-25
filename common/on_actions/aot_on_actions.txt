@@ -18,6 +18,12 @@ on_actions = {
 		}
 	}
 
+	on_weekly_TTN = {
+		effect = {
+			aot_titans_weekly = yes
+		}
+	}
+
 	on_monthly_TTN = {
 		effect = {
 			aot_titans_monthly = yes
@@ -27,6 +33,7 @@ on_actions = {
 	on_monthly_PDS = {
 		effect = {
 			aot_monthly_wall_upkeep = yes
+			aot_monthly_titan_pressure = yes
 			aot_ai_hand_out_cannons = yes
 		}
 	}

@@ -1,0 +1,13 @@
+# Readings only, the window follows with MVP-29
+aot_titan_threat_category = {
+	icon = GFX_decision_category_generic_fortification
+
+	allowed = { original_tag = PDS }
+	visible = {
+		has_global_flag = aot_pressure_ready
+		NOT = { has_global_flag = aot_rose_fallen }
+	}
+
+	priority = 105
+	visible_when_empty = yes
+}

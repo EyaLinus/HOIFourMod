@@ -1,0 +1,111 @@
+add_namespace = aot_waves
+
+# Design and texts: docs/events/aot_waves.md
+
+# Warning, 14 days before the attack
+country_event = {
+	id = aot_waves.1
+	title = aot_waves.1.t
+	desc = aot_waves.1.d
+	picture = GFX_report_event_generic_army
+	is_triggered_only = yes
+
+	option = {
+		name = aot_waves.1.a
+		custom_effect_tooltip = aot_waves_warning_tt
+	}
+}
+
+# The attack is over and the gate stands
+country_event = {
+	id = aot_waves.2
+	title = aot_waves.2.t
+	desc = aot_waves.2.d
+	picture = GFX_report_event_generic_army
+	is_triggered_only = yes
+
+	option = {
+		name = aot_waves.2.a
+		custom_effect_tooltip = aot_waves_repelled_tt
+	}
+}
+
+# The gate has fallen
+country_event = {
+	id = aot_waves.3
+	title = aot_waves.3.t
+	desc = aot_waves.3.d
+	picture = GFX_report_event_generic_riot
+	is_triggered_only = yes
+
+	# The damage is done by aot_finish_wave_breach
+	option = {
+		name = aot_waves.3.a
+		custom_effect_tooltip = aot_waves_breach_tt
+	}
+}
+
+# The Titans leave the district again
+country_event = {
+	id = aot_waves.4
+	title = aot_waves.4.t
+	desc = aot_waves.4.d
+	picture = GFX_report_event_generic_army
+	is_triggered_only = yes
+
+	option = {
+		name = aot_waves.4.a
+	}
+}
+
+##### Timers of the Titans, never shown #####
+
+# 14 days after the warning
+country_event = {
+	id = aot_waves.90
+	hidden = yes
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = {
+				aot_titan_wave_gathering = yes
+				NOT = { has_global_flag = aot_rose_fallen }
+			}
+			aot_begin_titan_wave = yes
+		}
+	}
+}
+
+# Every day of a wave
+country_event = {
+	id = aot_waves.91
+	hidden = yes
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = { aot_titan_wave_active = yes }
+			aot_watch_titan_wave = yes
+		}
+	}
+}
+
+# 60 days after a breach. Nothing to do when Paradis has already retaken the district
+country_event = {
+	id = aot_waves.92
+	hidden = yes
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = {
+				aot_titans_hold_a_gate = yes
+				NOT = { has_global_flag = aot_rose_fallen }
+			}
+			set_temp_variable = { aot_gate_to_clear = aot_breached_gate }
+			aot_clear_gate = yes
+			PDS = { country_event = aot_waves.4 }
+		}
+	}
+}
