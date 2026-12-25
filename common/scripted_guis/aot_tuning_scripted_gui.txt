@@ -1,0 +1,119 @@
+# Tuning panel (#19), attached to the infantry tab of the research window. No vanilla file is changed.
+scripted_gui = {
+
+	aot_tuning_button_gui = {
+		context_type = player_context
+		window_name = "aot_tuning_button_window"
+		parent_window_token = tech_infantry_folder
+
+		visible = {
+			original_tag = PDS
+		}
+
+		effects = {
+			aot_tuning_open_click = {
+				if = {
+					limit = { has_country_flag = aot_tuning_open }
+					clr_country_flag = aot_tuning_open
+				}
+				else = {
+					set_country_flag = aot_tuning_open
+				}
+			}
+		}
+
+		ai_enabled = { always = no }
+	}
+
+	aot_tuning_panel_gui = {
+		context_type = player_context
+		window_name = "aot_tuning_panel_window"
+		parent_window_token = tech_infantry_folder
+
+		visible = {
+			original_tag = PDS
+			has_country_flag = aot_tuning_open
+		}
+
+		effects = {
+			aot_tuning_close_click = {
+				clr_country_flag = aot_tuning_open
+			}
+			aot_tuning_reset_click = {
+				aot_reset_tuning = yes
+			}
+			aot_tune_blades_up_click = {
+				aot_raise_tune_blades = yes
+			}
+			aot_tune_blades_down_click = {
+				aot_lower_tune_blades = yes
+			}
+			aot_tune_nape_up_click = {
+				aot_raise_tune_nape = yes
+			}
+			aot_tune_nape_down_click = {
+				aot_lower_tune_nape = yes
+			}
+			aot_tune_gas_up_click = {
+				aot_raise_tune_gas = yes
+			}
+			aot_tune_gas_down_click = {
+				aot_lower_tune_gas = yes
+			}
+			aot_tune_formation_up_click = {
+				aot_raise_tune_formation = yes
+			}
+			aot_tune_formation_down_click = {
+				aot_lower_tune_formation = yes
+			}
+		}
+
+		triggers = {
+			aot_tune_blades_up_click_enabled = {
+				check_variable = { aot_tuning_free > 0 }
+				check_variable = { aot_tune_blades < 5 }
+			}
+			aot_tune_blades_down_click_enabled = {
+				check_variable = { aot_tune_blades > 1 }
+			}
+			aot_tune_nape_up_click_enabled = {
+				check_variable = { aot_tuning_free > 0 }
+				check_variable = { aot_tune_nape < 5 }
+			}
+			aot_tune_nape_down_click_enabled = {
+				check_variable = { aot_tune_nape > 1 }
+			}
+			aot_tune_gas_up_click_enabled = {
+				check_variable = { aot_tuning_free > 0 }
+				check_variable = { aot_tune_gas < 5 }
+			}
+			aot_tune_gas_down_click_enabled = {
+				check_variable = { aot_tune_gas > 1 }
+			}
+			aot_tune_formation_up_click_enabled = {
+				check_variable = { aot_tuning_free > 0 }
+				check_variable = { aot_tune_formation < 5 }
+			}
+			aot_tune_formation_down_click_enabled = {
+				check_variable = { aot_tune_formation > 1 }
+			}
+		}
+
+		properties = {
+			aot_tune_blades_bar = {
+				frame = aot_tune_blades
+			}
+			aot_tune_nape_bar = {
+				frame = aot_tune_nape
+			}
+			aot_tune_gas_bar = {
+				frame = aot_tune_gas
+			}
+			aot_tune_formation_bar = {
+				frame = aot_tune_formation
+			}
+		}
+
+		ai_enabled = { always = no }
+	}
+}
