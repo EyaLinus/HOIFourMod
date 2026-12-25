@@ -1,0 +1,189 @@
+# Random events (#27). Design and numbers: docs/events/aot_random.md
+
+# Scope: country (PDS), monthly, before aot_monthly_refugees. Starts one month after hunger does.
+# Each event blocks itself for a year. The days spread the events over the month.
+aot_monthly_random_event = {
+	if = {
+		limit = { has_country_flag = aot_hunger_ready }
+		random = {
+			chance = 60
+			aot_fire_random_event = yes
+		}
+	}
+}
+
+# Internal, scope: country (PDS). Nothing happens when all events are blocked.
+aot_fire_random_event = {
+	random_list = {
+		10 = {
+			modifier = {
+				factor = 0
+				aot_random_1_possible = no
+			}
+			set_country_flag = {
+				flag = aot_random_1_recent
+				days = 365
+				value = 1
+			}
+			log = "aot: random event 1"
+			country_event = {
+				id = aot_random.1
+				days = 1
+				random_days = 24
+			}
+		}
+		10 = {
+			modifier = {
+				factor = 0
+				aot_random_2_possible = no
+			}
+			set_country_flag = {
+				flag = aot_random_2_recent
+				days = 365
+				value = 1
+			}
+			log = "aot: random event 2"
+			country_event = {
+				id = aot_random.2
+				days = 1
+				random_days = 24
+			}
+		}
+		10 = {
+			modifier = {
+				factor = 0
+				aot_random_3_possible = no
+			}
+			set_country_flag = {
+				flag = aot_random_3_recent
+				days = 365
+				value = 1
+			}
+			log = "aot: random event 3"
+			country_event = {
+				id = aot_random.3
+				days = 1
+				random_days = 24
+			}
+		}
+		10 = {
+			modifier = {
+				factor = 0
+				aot_random_4_possible = no
+			}
+			set_country_flag = {
+				flag = aot_random_4_recent
+				days = 365
+				value = 1
+			}
+			log = "aot: random event 4"
+			country_event = {
+				id = aot_random.4
+				days = 1
+				random_days = 24
+			}
+		}
+		10 = {
+			modifier = {
+				factor = 0
+				aot_random_5_possible = no
+			}
+			set_country_flag = {
+				flag = aot_random_5_recent
+				days = 365
+				value = 1
+			}
+			log = "aot: random event 5"
+			country_event = {
+				id = aot_random.5
+				days = 1
+				random_days = 24
+			}
+		}
+		10 = {
+			modifier = {
+				factor = 0
+				aot_random_6_possible = no
+			}
+			set_country_flag = {
+				flag = aot_random_6_recent
+				days = 365
+				value = 1
+			}
+			log = "aot: random event 6"
+			country_event = {
+				id = aot_random.6
+				days = 1
+				random_days = 24
+			}
+		}
+		10 = {
+			modifier = {
+				factor = 0
+				aot_random_7_possible = no
+			}
+			set_country_flag = {
+				flag = aot_random_7_recent
+				days = 365
+				value = 1
+			}
+			log = "aot: random event 7"
+			country_event = {
+				id = aot_random.7
+				days = 1
+				random_days = 24
+			}
+		}
+		10 = {
+			modifier = {
+				factor = 0
+				aot_random_8_possible = no
+			}
+			set_country_flag = {
+				flag = aot_random_8_recent
+				days = 365
+				value = 1
+			}
+			log = "aot: random event 8"
+			country_event = {
+				id = aot_random.8
+				days = 1
+				random_days = 24
+			}
+		}
+		10 = {
+			modifier = {
+				factor = 0
+				aot_random_9_possible = no
+			}
+			set_country_flag = {
+				flag = aot_random_9_recent
+				days = 365
+				value = 1
+			}
+			log = "aot: random event 9"
+			country_event = {
+				id = aot_random.9
+				days = 1
+				random_days = 24
+			}
+		}
+		10 = {
+			modifier = {
+				factor = 0
+				aot_random_10_possible = no
+			}
+			set_country_flag = {
+				flag = aot_random_10_recent
+				days = 365
+				value = 1
+			}
+			log = "aot: random event 10"
+			country_event = {
+				id = aot_random.10
+				days = 1
+				random_days = 24
+			}
+		}
+	}
+}

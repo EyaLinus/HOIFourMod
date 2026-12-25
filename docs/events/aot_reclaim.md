@@ -77,20 +77,7 @@ Die Texte stehen in `localisation/*/aot_reclaim_l_*.yml`.
 
 ## Hungersnot
 
-Ein Nationalgeist mit drei Stufen (`common/ideas/aot_famine_ideas.txt`), Stufe 1 ist die schlimmste. Keine Kampfwerte, weil die Wellen auf die Grundwerte gerechnet sind.
-
-| Stufe | Stabilität | Fabrikleistung | Bevölkerungswachstum |
-|---|---|---|---|
-| 1 | -6 % | -9 % | -60 % |
-| 2 | -4 % | -6 % | -40 % |
-| 3 | -2 % | -3 % | -20 % |
-
-Für andere Features, im Scope PDS:
-
-- `aot_lower_famine`: eine Stufe besser, nach Stufe 3 ist der Geist weg.
-- `aot_raise_famine`: eine Stufe schlimmer, ohne Geist beginnt sie bei Stufe 3.
-
-Diese Kette beendet die Hungersnot nie ganz. **Das Ende muss #27 liefern**, zum Beispiel über „Aid the Refugees“.
+Die Kette hat keinen eigenen Hunger, sie ändert `aot_hunger` aus #27. Event 1 setzt ihn auf mindestens 75 (`aot_empty_granaries`), jede Stufe Entlastung in Event 3 sind -25 (`aot_lower_famine`). Weil auch die Flüchtlinge weniger werden, steigt der Hunger danach langsamer. Stufen, Werte und das Ende der Hungersnot: `docs/events/aot_refugees.md`.
 
 ## Rechnung
 

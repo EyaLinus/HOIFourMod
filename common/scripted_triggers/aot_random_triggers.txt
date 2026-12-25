@@ -1,0 +1,55 @@
+# Random events (#27), scope: country (PDS). An event is blocked for a year after it was picked.
+
+# A Sermon on the Scaffolding
+aot_random_1_possible = {
+	NOT = { has_country_flag = aot_random_1_recent }
+}
+
+# Cannons on Holy Stone
+aot_random_2_possible = {
+	NOT = { has_country_flag = aot_random_2_recent }
+}
+
+# Soup and Scripture
+aot_random_3_possible = {
+	NOT = { has_country_flag = aot_random_3_recent }
+}
+
+# The Bakery in Karanes
+aot_random_4_possible = {
+	NOT = { has_country_flag = aot_random_4_recent }
+	NOT = { check_variable = { aot_hunger < 25 } }
+}
+
+# Forty Carts of Grain
+aot_random_5_possible = {
+	NOT = { has_country_flag = aot_random_5_recent }
+}
+
+# Fever in the Camps
+aot_random_6_possible = {
+	NOT = { has_country_flag = aot_random_6_recent }
+	check_variable = { aot_refugees > 49 }
+	NOT = { has_global_flag = aot_rose_fallen }
+}
+
+# The Strip along the Wall
+aot_random_7_possible = {
+	NOT = { has_country_flag = aot_random_7_recent }
+	NOT = { check_variable = { aot_hunger < 25 } }
+}
+
+# The Deer of Northern Sina
+aot_random_8_possible = {
+	NOT = { has_country_flag = aot_random_8_recent }
+}
+
+# A Generous Offer
+aot_random_9_possible = {
+	NOT = { has_country_flag = aot_random_9_recent }
+}
+
+# A Letter without a Sender
+aot_random_10_possible = {
+	NOT = { has_country_flag = aot_random_10_recent }
+}

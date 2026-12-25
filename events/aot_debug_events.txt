@@ -468,6 +468,34 @@ country_event = {
 
 ##### 70-79 Refugees and random events (#27) #####
 
+# Hunger and random events
+country_event = {
+	id = aot_debug.70
+	title = aot_debug.70.t
+	desc = aot_debug.70.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+
+	# Close
+	option = {
+		name = aot_debug.70.a
+	}
+	option = {
+		name = aot_debug.70.b
+		set_temp_variable = { aot_hunger_change = 25 }
+		aot_change_hunger = yes
+	}
+	option = {
+		name = aot_debug.70.c
+		set_temp_variable = { aot_hunger_change = -25 }
+		aot_change_hunger = yes
+	}
+	option = {
+		name = aot_debug.70.e
+		aot_fire_random_event = yes
+	}
+}
+
 ##### 80-99 Expeditions, knowledge (MVP-28, MVP-32) #####
 
 ##### 100-109 Tuning (#19) #####
