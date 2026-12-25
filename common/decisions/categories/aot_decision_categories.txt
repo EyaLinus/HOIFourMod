@@ -1,0 +1,124 @@
+# Replaces the whole vanilla folder (replace_path in descriptor.mod). The names are vanilla
+# because the vanilla decision files that stay use them. Categories without an "allowed" line
+# are open to every country. See docs/OVERRIDES.md.
+
+# ---- Generic, stays --------------------------------------------------------
+propaganda_efforts = {
+	icon = generic_propaganda
+}
+
+war_measures = {
+	icon = generic_propaganda
+
+	visible = {
+		has_war = yes
+	}
+}
+
+political_actions = {
+	icon = generic_political_actions
+}
+
+economy_decisions = {
+	icon = generic_economy
+}
+
+foreign_politics = {
+	icon = generic_political_actions
+}
+
+foreign_influence = {
+	icon = generic_political_actions
+}
+
+fascism_on_the_rise = {
+	icon = generic_fascism
+}
+
+democratic_on_the_rise = {
+	icon = generic_democracy
+}
+
+communism_on_the_rise = {
+	icon = generic_communism
+}
+
+crisis = {
+	icon = generic_crisis
+	priority = 100
+
+	visible = {
+		OR = {
+			has_country_flag = crisis_in_progress
+			has_civil_war = yes
+		}
+	}
+}
+
+demobilization = {
+	icon = generic_crisis
+	priority = 100
+
+	visible = {
+		has_war = no
+	}
+}
+
+governments_in_exile = {
+	icon = generic_formable_nations
+	picture = GFX_decision_cat_picture_government_in_exile
+	priority = 7
+
+	allowed = {
+		OR = {
+			has_dlc = "Man the Guns"
+			has_dlc = "By Blood Alone"
+		}
+	}
+}
+
+category_exile_forces = {
+	icon = infiltration
+	picture = GFX_decision_cat_picture_government_in_exile
+	priority = 6
+
+	allowed = {
+		OR = {
+			has_dlc = "Man the Guns"
+			has_dlc = "By Blood Alone"
+		}
+	}
+}
+
+# ---- Switched off ----------------------------------------------------------
+# These hold real-world content inside _generic_decisions.txt: Suez and Panama canal,
+# Burma road, ship purchases from vanilla countries.
+operations = {
+	allowed = {
+		always = no
+	}
+}
+
+special_projects = {
+	allowed = {
+		always = no
+	}
+}
+
+foreign_support = {
+	allowed = {
+		always = no
+	}
+}
+
+generic_purchase_old_ships_category = {
+	allowed = {
+		always = no
+	}
+}
+
+generic_refit_civilian_ships_category = {
+	allowed = {
+		always = no
+	}
+}
