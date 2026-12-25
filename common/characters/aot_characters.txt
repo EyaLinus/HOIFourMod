@@ -1,0 +1,123 @@
+# Names and roles: docs/lore.md. All values are untested start values.
+characters = {
+	##### Paradis #####
+	aot_king_fritz = {
+		name = aot_king_fritz
+		portraits = {
+			civilian = {
+				large = GFX_portrait_aot_king_fritz
+				small = GFX_portrait_aot_king_fritz_small
+			}
+		}
+		country_leader = {
+			ideology = despotism
+			traits = {
+				aot_distant_king
+			}
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+	aot_dot_pixis = {
+		name = aot_dot_pixis
+		portraits = {
+			army = {
+				large = GFX_portrait_aot_dot_pixis
+				small = GFX_portrait_aot_dot_pixis_small
+			}
+		}
+		field_marshal = {
+			traits = { aot_keeper_of_the_walls }
+			skill = 3
+			attack_skill = 2
+			defense_skill = 4
+			planning_skill = 3
+			logistics_skill = 2
+		}
+	}
+	aot_erwin_smith = {
+		name = aot_erwin_smith
+		portraits = {
+			army = {
+				large = GFX_portrait_aot_erwin_smith
+				small = GFX_portrait_aot_erwin_smith_small
+			}
+		}
+		corps_commander = {
+			traits = { aot_bold_planner }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 2
+			planning_skill = 4
+			logistics_skill = 2
+		}
+	}
+	aot_levi = {
+		name = aot_levi
+		portraits = {
+			army = {
+				large = GFX_portrait_aot_levi
+				small = GFX_portrait_aot_levi_small
+			}
+		}
+		corps_commander = {
+			traits = { aot_titan_killer }
+			skill = 3
+			attack_skill = 5
+			defense_skill = 2
+			planning_skill = 1
+			logistics_skill = 1
+		}
+	}
+	aot_nile_dok = {
+		name = aot_nile_dok
+		portraits = {
+			civilian = {
+				large = GFX_portrait_aot_nile_dok
+				small = GFX_portrait_aot_nile_dok_small
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = aot_nile_dok
+			allowed = { original_tag = PDS }
+			traits = { aot_military_police_chief }
+			cost = 100
+			ai_will_do = { factor = 1 }
+		}
+	}
+
+	##### Marley, nameless until the basement #####
+	aot_unknown_leader = {
+		name = aot_unknown_leader
+		portraits = {
+			civilian = {
+				large = GFX_portrait_aot_unknown_leader
+				small = GFX_portrait_aot_unknown_leader_small
+			}
+		}
+		country_leader = {
+			ideology = despotism
+			traits = { }
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+
+	##### Titans #####
+	aot_titan_leader = {
+		name = aot_titan_leader
+		portraits = {
+			civilian = {
+				large = GFX_portrait_aot_titan_leader
+				small = GFX_portrait_aot_titan_leader_small
+			}
+		}
+		country_leader = {
+			ideology = despotism
+			traits = { }
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+}

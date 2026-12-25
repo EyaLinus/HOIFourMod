@@ -1,0 +1,25 @@
+# Scope: any. The ONLY way to set aot_basement_reached, so that name, adjective and flag of
+# Marley change at the same time. Texts: MRL_MARLEY*, flags: gfx/flags/MRL_MARLEY.tga
+aot_reach_basement = {
+	set_global_flag = aot_basement_reached
+	MRL = { set_cosmetic_tag = MRL_MARLEY }
+}
+
+# Scope: any. The bookmark offers only Paradis, but the map still allows picking other
+# countries. Whoever starts as Marley or the Titans is moved to Paradis.
+aot_redirect_player_to_paradis = {
+	if = {
+		limit = {
+			MRL = { is_ai = no }
+			PDS = { is_ai = yes }
+		}
+		PDS = { change_tag_from = MRL }
+	}
+	if = {
+		limit = {
+			TTN = { is_ai = no }
+			PDS = { is_ai = yes }
+		}
+		PDS = { change_tag_from = TTN }
+	}
+}

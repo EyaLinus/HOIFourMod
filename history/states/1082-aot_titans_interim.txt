@@ -1,0 +1,23 @@
+# INTERIM: gives the Titans land so that the country exists. The Paradis generator (#14)
+# assigns ID 1082 anew and must delete this file.
+state = {
+	id = 1082
+	name = "aot_state_titans_interim"
+	manpower = 394611
+	state_category = wasteland
+
+	history = {
+		owner = TTN
+		add_core_of = TTN
+		add_core_of = PDS
+		buildings = {
+			infrastructure = 0
+		}
+	}
+
+	provinces = {
+		5222
+	}
+
+	local_supplies = 0.0
+}

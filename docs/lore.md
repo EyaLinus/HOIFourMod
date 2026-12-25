@@ -228,7 +228,9 @@ Bis das Wissen-System die Enthüllung freigibt, kommen diese Begriffe in Texten 
 | Krista Lenz ist Historia Reiss | nur Krista | Alarm in Wall Rose |
 | Marley, Eldia, Hizuru, Warriors, Pure Titan | „beyond the Walls“ | The Basement |
 
-**Marley auf der Weltkarte (entschieden):** Bis „The Basement“ heißt das Land „Unknown Lands“ / „Unbekannte Lande“, Adjektiv „Unknown“ / „Unbekannt“, mit neutraler Flagge (Wortlaut Projekt). Danach erscheint „Marley“. Vorgesehen ist dafür ein Cosmetic Tag (`set_cosmetic_tag`, `drop_cosmetic_tag`), umgeschaltet mit dem Flag `aot_basement_reached`. Im Spiel ungetestet. Auch Staatschef, Ideologie und Divisionsnamen dürfen das Land vorher nicht verraten.
+**Marley auf der Weltkarte (entschieden):** Bis „The Basement“ heißt das Land „Unknown Lands“ / „Unbekannte Lande“, Adjektiv „Unknown“ / „Unbekannt“, mit neutraler Flagge (Wortlaut Projekt). Danach erscheint „Marley“. Vorgesehen ist dafür ein Cosmetic Tag (`set_cosmetic_tag`, `drop_cosmetic_tag`), umgeschaltet mit dem Flag `aot_basement_reached`. Im Spiel ungetestet. Auch Staatschef, Ideologie und Divisionsnamen dürfen das Land vorher nicht verraten. Der Staatschef heißt deshalb „Unknown“ / „Unbekannt“ (Projekt).
+
+**Adjektive (Projekt):** Paradis: „Paradisian“ / „Paradisisch“. Marley: „Marleyan“ / „Marleyanisch“. Titanen: „Titan“ / „Titanisch“. Der Titanen-Tag hat keinen Anführer und zeigt „No Leader“ / „Kein Anführer“.
 
 ## Charaktere, erste Etappe (845 bis 847)
 

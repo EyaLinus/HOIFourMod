@@ -1,0 +1,30 @@
+# Backdrop until MVP-46, the restrictions follow with #10. Nothing here may give away the
+# name "Marley" before the basement (docs/lore.md).
+capital = 275
+
+set_research_slots = 0
+set_stability = 0.5
+set_war_support = 0
+
+add_ideas = {
+	disarmed_nation
+	undisturbed_isolation
+	closed_economy
+}
+
+set_politics = {
+	ruling_party = neutrality
+	last_election = "1935.1.1"
+	election_frequency = 48
+	elections_allowed = no
+}
+set_popularities = {
+	democratic = 0
+	fascism = 0
+	communism = 0
+	neutrality = 100
+}
+
+recruit_character = aot_unknown_leader
+
+set_convoys = 0

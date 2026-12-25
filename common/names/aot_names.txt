@@ -1,0 +1,59 @@
+# Random officers. Invented, no canon characters.
+PDS = {
+	male = {
+		names = {
+			Albrecht Anton Bernd Dieter Emil Ernst Felix Georg Gustav Heinz Jakob Klaus Konrad Lorenz Ludwig Moritz Oskar Ruprecht Theo Wilhelm
+		}
+	}
+	female = {
+		names = {
+			Adele Clara Elsa Frida Greta Helene Ida Johanna Klara Lotte Martha Rosa
+		}
+	}
+	surnames = {
+		Adler Berg Brandt Eckert Falk Graf Hartmann Keller Kraus Lang Lindner Maurer Neumann Richter Schreiber Stein Vogel Wagner Weiss Ziegler
+	}
+	callsigns = {
+		Adler Berg Brandt Eckert Falk Graf Hartmann Keller Kraus Lang Lindner Maurer Neumann Richter Schreiber Stein Vogel Wagner Weiss Ziegler
+	}
+}
+
+# Must not hint at Marley, see docs/lore.md
+MRL = {
+	male = {
+		names = {
+			Unknown
+		}
+	}
+	female = {
+		names = {
+			Unknown
+		}
+	}
+	surnames = {
+		Officer
+	}
+	callsigns = {
+		Officer
+	}
+}
+
+TTN = {
+	male = {
+		names = {
+			Nameless
+		}
+	}
+	female = {
+		names = {
+			Nameless
+		}
+	}
+	surnames = {
+		Titan
+	}
+	callsigns = {
+		Titan
+	}
+}
+
