@@ -76,6 +76,7 @@ def oob(name,tmpl,units):
     w(f'history/units/{name}.txt',f'division_template = {{\n\tname = "{tmpl}"\n\tregiments = {{\n{regs(8)}\n\t}}\n\tsupport = {{ }}\n}}\nunits = {{\n'+''.join(f'\tdivision = {{\n\t\tname = "{tmpl} {i+1}"\n\t\tlocation = {p}\n\t\tdivision_template = "{tmpl}"\n\t\tstart_experience_factor = 0.3\n\t\tstart_equipment_factor = 1.0\n\t}}\n' for i,p in enumerate(units))+'}\n')
 oob('HUM_spike','Wall Garrison',[p for p,_ in GATES.values() for _ in (0,1)])
 oob('TTN_spike','Titan Horde',[13429]*4+[13435]*4+[13433]*2+[5222]*2)
+q=M/'history/units/TTN_spike.txt'; t=q.read_text('utf-8'); q.write_bytes((t[:t.index('units = {')].replace('Titan Horde','Titan Wave')+t).encode())
 oob('TTN_march','Titan Horde',[5222])
 # --- loc
 names={'HUM':'Spike Humans','TTN':'Spike Titans'}
@@ -132,6 +133,10 @@ w('common/ideas/spike.txt','''ideas = {
 			picture = generic_attack_soviet_union
 			targeted_modifier = { tag = HUM attack_bonus_against = 3 }
 		}
+		spike_vs_ttn_army = {
+			picture = generic_attack_soviet_union
+			targeted_modifier = { tag = TTN army_attack_factor = 3 army_defence_factor = 3 }
+		}
 		spike_wave_boost = {
 			picture = generic_attack_soviet_union
 			modifier = {
@@ -157,8 +162,8 @@ w('common/ai_strategy/spike.txt',
  strat('spike_ttn_rush','TTN','spike_rush = yes',[rush('country_trigger = { always = yes }'),['type = garrison','value = -1000'],['type = front_unit_request','tag = HUM','value = 500']]))
 # --- scenarios
 T=lambda v:'yes' if v else 'no'
-SC={'S1_no_strategy':dict(),'S2_waves':dict(passive=1,timeline=1),'S3_march':dict(rush=1,march=1),'S4a_mod_vs_ttn':dict(rush=1,vs_ttn=1),'S4b_mod_vs_other':dict(rush=1,vs_other=1),'S5_waves2':dict(passive=1,timeline2=1),'M0_none':dict(rush=1,short=1),'M1_hum_plain':dict(rush=1,short=1,hum_plain=1),'M2_hum_vs_ttn_3':dict(rush=1,short=1,vs_ttn=1),'M3_hum_vs_ttn_04':dict(rush=1,short=1,vs_ttn_small=1),'M4_ttn_weak':dict(rush=1,short=1,ttn_weak=1),'M5_ttn_plain':dict(rush=1,short=1,ttn_plain=1),'M6_ttn_vs_hum_3':dict(rush=1,short=1,ttn_vs_hum=1)}
-def sc(n): return ''.join(f'spike_{k} = {{ always = {T(SC[n].get(k))} }}\n' for k in ('passive','timeline','timeline2','rush','march','short','vs_ttn','vs_other','vs_ttn_small','hum_plain','ttn_weak','ttn_plain','ttn_vs_hum'))
+SC={'S1_no_strategy':dict(),'S2_waves':dict(passive=1,timeline=1),'S3_march':dict(rush=1,march=1),'S4a_mod_vs_ttn':dict(rush=1,vs_ttn=1),'S4b_mod_vs_other':dict(rush=1,vs_other=1),'S5_waves2':dict(passive=1,timeline2=1),'M0_none':dict(rush=1,short=1),'M1_hum_plain':dict(rush=1,short=1,hum_plain=1),'M2_hum_vs_ttn_3':dict(rush=1,short=1,vs_ttn=1),'M3_hum_vs_ttn_04':dict(rush=1,short=1,vs_ttn_small=1),'M4_ttn_weak':dict(rush=1,short=1,ttn_weak=1),'M5_ttn_plain':dict(rush=1,short=1,ttn_plain=1),'M6_ttn_vs_hum_3':dict(rush=1,short=1,ttn_vs_hum=1),'M7_hum_vs_ttn_army':dict(rush=1,short=1,vs_ttn_army=1),'M8_hum_vs_ttn_early':dict(rush=1,short=1,vs_ttn_early=1),'M9_hum_vs_ttn_army_early':dict(rush=1,short=1,vs_ttn_army_early=1),'S6_waves3':dict(passive=1,timeline3=1)}
+def sc(n): return ''.join(f'spike_{k} = {{ always = {T(SC[n].get(k))} }}\n' for k in ('passive','timeline','timeline2','timeline3','rush','march','short','vs_ttn','vs_other','vs_ttn_small','hum_plain','ttn_weak','ttn_plain','ttn_vs_hum','vs_ttn_army','vs_ttn_early','vs_ttn_army_early'))
 for n in SC:
     q=O/'scenarios'/n/'spike_scenario.txt'; q.parent.mkdir(parents=True); q.write_text(sc(n))
 w('common/scripted_triggers/spike_scenario.txt',sc('S2_waves'))
@@ -177,7 +182,8 @@ for s in GATES:
     for v in (95,80,60,40,20): e+=f'\t\tif = {{ limit = {{ any_state_division = {{ unit_organization < 0.{v:02d} }} }} set_variable = {{ global.o{s} = {100-v} }} }}\n'
     e+='\t}\n'
 e+='\tset_variable = { global.strout = 0 }\n\t1083 = {\n'+''.join(f'\t\tif = {{ limit = {{ any_state_division = {{ unit_strength < 0.{v} }} }} set_variable = {{ global.strout = {100-v} }} }}\n' for v in (95,80,60,40,20))+'\t}\n'
-e+='\tlog = "'+line+'|cas H[?global.c_HUM] T[?global.c_TTN]|'+'|'.join(f'{n} h[?global.h{s}] t[?global.t{s}] orgloss[?global.o{s}]' for s,(p,n) in GATES.items())+'|in h[?global.h543] t[?global.t543]|out h[?global.h1083] t[?global.t1083] strloss[?global.strout]|wall h[?global.h1082] t[?global.t1082]"\n'
+e+='\tset_variable = { global.titorg = 0 }\n\t1083 = {\n'+''.join(f'\t\tif = {{ limit = {{ any_state_division = {{ unit_organization < 0.{v} }} }} set_variable = {{ global.titorg = {100-v} }} }}\n' for v in (95,80,60,40,20))+'\t}\n'
+e+='\tlog = "'+line+'|cas H[?global.c_HUM] T[?global.c_TTN]|'+'|'.join(f'{n} h[?global.h{s}] t[?global.t{s}] orgloss[?global.o{s}]' for s,(p,n) in GATES.items())+'|in h[?global.h543] t[?global.t543]|out h[?global.h1083] t[?global.t1083] strloss[?global.strout] orgloss[?global.titorg]|wall h[?global.h1082] t[?global.t1082]"\n'
 for t,o,ps in (('TTN','HUM',INSIDE+[p for p,_ in GATES.values()]),('HUM','TTN',OUT)):
   for p in ps:
     e+=f'\tif = {{ limit = {{ {t} = {{ controls_province = {p} }} NOT = {{ has_global_flag = spk_{p} }} }} set_global_flag = spk_{p} log = "spike|take|[?global.spk_day]|{t}|{p}" }}\n'
@@ -190,7 +196,11 @@ fort='spike_log_forts = {\n'+''.join(f'\t{s} = {{\n\t\tif = {{ limit = {{ any_pr
 at=lambda d,x:f'\tif = {{ limit = {{ check_variable = {{ global.spk_day = {d} }} }} {x} }}\n'
 tl='spike_timeline = {\n'+at(45,'set_global_flag = spike_wave_w TTN = { add_ideas = spike_wave_boost } log = "spike|phase|wave_w_on"')+at(75,'clr_global_flag = spike_wave_w TTN = { remove_ideas = spike_wave_boost } log = "spike|phase|wave_w_off"')+at(120,'set_global_flag = spike_wave_e TTN = { add_ideas = spike_wave_boost } log = "spike|phase|wave_e_on"')+at(150,'clr_global_flag = spike_wave_e TTN = { remove_ideas = spike_wave_boost } log = "spike|phase|wave_e_off"')+at(180,'TTN = { country_event = { id = spike.1 } }')+at(181,'TTN = { spike_log_forts = yes }')+'}\n'
 tl2='spike_run_timeline2 = {\n'+at(31,'set_global_flag = spike_pre_w log = "spike|phase|pre_w"')+at(45,'set_global_flag = spike_wave_w TTN = { add_ideas = spike_wave_boost } log = "spike|phase|wave_w_on"')+at(75,'clr_global_flag = spike_pre_w clr_global_flag = spike_wave_w TTN = { remove_ideas = spike_wave_boost } 1083 = { teleport_armies = { to_province = 5222 limit = { tag = TTN } } } log = "spike|phase|wave_w_off_teleport"')+at(106,'set_global_flag = spike_pre_e log = "spike|phase|pre_e"')+at(120,'set_global_flag = spike_wave_e TTN = { add_ideas = spike_wave_boost } log = "spike|phase|wave_e_on"')+at(150,'clr_global_flag = spike_pre_e clr_global_flag = spike_wave_e TTN = { remove_ideas = spike_wave_boost } damage_units = { state = 1083 limit = { tag = TTN } org_damage = 0.95 str_damage = 0 ratio = yes army = yes } log = "spike|phase|wave_e_off_orgdamage"')+at(180,'1084 = { set_building_level = { type = bunker level = 0 province = { id = 13443 } } } log = "spike|phase|fort_s_removed_only"')+at(181,'TTN = { spike_log_forts = yes }')+'}\n'
-w('common/scripted_effects/spike.txt',e+fort+tl+tl2)
+spawn=lambda p:'1083 = { create_unit = { division = "name = \\"Wave\\" division_template = \\"Titan Wave\\" start_experience_factor = 0.3 start_equipment_factor = 1.0" prioritize_location = '+str(p)+' count = 4 owner = TTN } }'
+gone='TTN = { remove_ideas = spike_wave_boost delete_units = { division_template = "Titan Wave" disband = no } }'
+orgd=' damage_units = { state = 1083 limit = { tag = TTN } org_damage = 0.95 str_damage = 0 ratio = yes army = yes }'
+tl3='spike_run_timeline3 = {\n'+at(31,'set_global_flag = spike_pre_w '+spawn(13429)+' log = "spike|phase|pre_w_spawn"')+at(45,'set_global_flag = spike_wave_w TTN = { add_ideas = spike_wave_boost } log = "spike|phase|wave_w_on"')+at(75,'clr_global_flag = spike_pre_w clr_global_flag = spike_wave_w '+gone+' log = "spike|phase|wave_w_off_delete"')+at(136,'set_global_flag = spike_pre_e '+spawn(13435)+' log = "spike|phase|pre_e_spawn"')+at(150,'set_global_flag = spike_wave_e TTN = { add_ideas = spike_wave_boost } log = "spike|phase|wave_e_on"')+at(180,'clr_global_flag = spike_pre_e clr_global_flag = spike_wave_e '+gone+orgd+' log = "spike|phase|wave_e_off_delete_org"')+'}\n'
+w('common/scripted_effects/spike.txt',e+fort+tl+tl2+tl3)
 w('events/spike.txt','''add_namespace = spike
 
 country_event = {
@@ -224,6 +234,10 @@ w('common/on_actions/spike.txt','''on_actions = {
 		effect = {
 			log = "spike|startup"
 			set_variable = { global.spk_day = 0 }
+			HUM = {
+				if = { limit = { spike_vs_ttn_early = yes } add_ideas = spike_vs_ttn }
+				if = { limit = { spike_vs_ttn_army_early = yes } add_ideas = spike_vs_ttn_army }
+			}
 			TTN = {
 				add_manpower = 300000
 				add_equipment_to_stockpile = { type = infantry_equipment_0 amount = 5000 producer = TTN }
@@ -247,6 +261,7 @@ w('common/on_actions/spike.txt','''on_actions = {
 				if = { limit = { spike_vs_ttn = yes } add_ideas = spike_vs_ttn }
 				if = { limit = { spike_vs_other = yes } add_ideas = spike_vs_other }
 				if = { limit = { spike_vs_ttn_small = yes } add_ideas = spike_vs_ttn_small }
+				if = { limit = { spike_vs_ttn_army = yes } add_ideas = spike_vs_ttn_army }
 				if = { limit = { spike_hum_plain = yes } add_ideas = spike_plain }
 			}
 			TTN = { spike_log_forts = yes }
@@ -257,6 +272,7 @@ w('common/on_actions/spike.txt','''on_actions = {
 			add_to_variable = { global.spk_day = 1 }
 			if = { limit = { spike_timeline = yes } spike_run_timeline = yes }
 			if = { limit = { spike_timeline2 = yes } spike_run_timeline2 = yes }
+			if = { limit = { spike_timeline3 = yes } spike_run_timeline3 = yes }
 			spike_probe = yes
 			if = { limit = { spike_short = yes check_variable = { global.spk_day > 59 } } log = "spike|end" }
 			if = { limit = { check_variable = { global.spk_day > 239 } } log = "spike|end" }
