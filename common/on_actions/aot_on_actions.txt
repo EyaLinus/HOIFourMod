@@ -12,6 +12,7 @@ on_actions = {
 				aot_init_paradis_spirits = yes
 				aot_schedule_graduations = yes
 				aot_schedule_shiganshina = yes
+				aot_schedule_reclaim = yes
 				aot_redirect_player_to_paradis = yes
 			}
 			TTN = { aot_init_titans = yes }

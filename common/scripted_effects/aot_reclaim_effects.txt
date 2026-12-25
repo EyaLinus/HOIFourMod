@@ -1,0 +1,136 @@
+# Failed reclamation of Wall Maria (#26). Design and numbers: docs/events/aot_reclaim.md
+
+# Scope: country (PDS), once from on_startup. 415 days after 1 January 1936, no leap years
+aot_schedule_reclaim = {
+	country_event = {
+		id = aot_reclaim.1
+		days = 415	# 20 February 1937
+	}
+}
+
+##### Famine #####
+# Scope: country (PDS), for every feature. Stage 1 is the worst, after stage 3 the spirit is gone.
+
+aot_lower_famine = {
+	if = {
+		limit = { has_idea = aot_famine_idea_1 }
+		swap_ideas = {
+			remove_idea = aot_famine_idea_1
+			add_idea = aot_famine_idea_2
+		}
+	}
+	else_if = {
+		limit = { has_idea = aot_famine_idea_2 }
+		swap_ideas = {
+			remove_idea = aot_famine_idea_2
+			add_idea = aot_famine_idea_3
+		}
+	}
+	else_if = {
+		limit = { has_idea = aot_famine_idea_3 }
+		remove_ideas = aot_famine_idea_3
+	}
+}
+
+aot_raise_famine = {
+	if = {
+		limit = { has_idea = aot_famine_idea_3 }
+		swap_ideas = {
+			remove_idea = aot_famine_idea_3
+			add_idea = aot_famine_idea_2
+		}
+	}
+	else_if = {
+		limit = { has_idea = aot_famine_idea_2 }
+		swap_ideas = {
+			remove_idea = aot_famine_idea_2
+			add_idea = aot_famine_idea_1
+		}
+	}
+	else_if = {
+		limit = {
+			NOT = { has_idea = aot_famine_idea_1 }
+		}
+		add_ideas = aot_famine_idea_3
+	}
+}
+
+##### Losses #####
+
+# Scope: country (PDS). The states behind Wall Rose, aot_reclaim_dead and aot_refugees must all
+# change by the same number, tools/tests/test_reclaim.py checks that.
+aot_fail_reclaim = {
+	if = {
+		limit = { has_country_flag = aot_reclaim_everyone }
+		set_variable = { aot_reclaim_dead = 240 }
+		1099 = { add_manpower = -60000 }
+		1100 = { add_manpower = -60000 }
+		1101 = { add_manpower = -60000 }
+		1102 = { add_manpower = -60000 }
+		if = {
+			limit = { has_country_flag = aot_reclaim_armed }
+			subtract_from_variable = { aot_reclaim_dead = 40 }
+			1099 = { add_manpower = 10000 }
+			1100 = { add_manpower = 10000 }
+			1101 = { add_manpower = 10000 }
+			1102 = { add_manpower = 10000 }
+		}
+		aot_lower_famine = yes
+		aot_lower_famine = yes
+	}
+	else_if = {
+		limit = { has_country_flag = aot_reclaim_volunteers }
+		set_variable = { aot_reclaim_dead = 120 }
+		1099 = { add_manpower = -30000 }
+		1100 = { add_manpower = -30000 }
+		1101 = { add_manpower = -30000 }
+		1102 = { add_manpower = -30000 }
+		if = {
+			limit = { has_country_flag = aot_reclaim_armed }
+			subtract_from_variable = { aot_reclaim_dead = 20 }
+			1099 = { add_manpower = 5000 }
+			1100 = { add_manpower = 5000 }
+			1101 = { add_manpower = 5000 }
+			1102 = { add_manpower = 5000 }
+		}
+		aot_lower_famine = yes
+	}
+	else_if = {
+		limit = { has_country_flag = aot_reclaim_few }
+		set_variable = { aot_reclaim_dead = 40 }
+		1099 = { add_manpower = -10000 }
+		1100 = { add_manpower = -10000 }
+		1101 = { add_manpower = -10000 }
+		1102 = { add_manpower = -10000 }
+		if = {
+			limit = { has_country_flag = aot_reclaim_armed }
+			subtract_from_variable = { aot_reclaim_dead = 8 }
+			1099 = { add_manpower = 2000 }
+			1100 = { add_manpower = 2000 }
+			1101 = { add_manpower = 2000 }
+			1102 = { add_manpower = 2000 }
+		}
+	}
+	subtract_from_variable = { aot_refugees = aot_reclaim_dead }
+	clamp_variable = {
+		var = aot_refugees
+		min = 0
+		max = 10000
+	}
+}
+
+# Scope: country (PDS). The four influences must still add up to 100 afterwards.
+aot_reclaim_scouts_lose_to_nobility = {
+	if = {
+		limit = {
+			check_variable = {
+				var = aot_inf_scout
+				value = 5
+				compare = greater_than_or_equals
+			}
+		}
+		subtract_from_variable = { aot_inf_scout = 5 }
+		add_to_variable = { aot_inf_nobility = 5 }
+		aot_update_branch_status = yes
+	}
+}

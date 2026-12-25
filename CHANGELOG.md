@@ -22,3 +22,4 @@
 - Start-Mali für Paradis in Stufen, die Fokusse abbauen. Panzer, Marine, Luftwaffe, vanilla-Special-Forces und Bahnbau sind gesperrt
 - Titanen-Druck je Tor von Wall Rose senkt Industrie und Rekruten. Fünf Angriffswellen bis August 1937, jede mit 14 Tagen Vorwarnung, einem Ziel-Tor und höchstens 30 Tagen Dauer
 - Fokusbaum für Paradis mit dem ersten Ast „Defense“: neun Fokusse zu Mauern, Garnison und Flüchtlingen bauen alle Start-Mali ab, einer bringt die dritte ODM-Division
+- Gescheiterte Rückeroberung von Wall Maria im Frühjahr 1937: Der Spieler entscheidet, wie viele Flüchtlinge gehen, und tauscht damit Menschen gegen eine mildere Hungersnot
