@@ -4,3 +4,8 @@
  aot_debug.1.a:0 "Close"
  aot_debug.1.b:0 "Reset to start values"
  aot_debug.1.c:0 "Test the limits (Maria 0, Knowledge 100)"
+ aot_debug.2.t:0 "Debug: The Basement"
+ aot_debug.2.d:0 "Switches the Unknown Lands to Marley and back."
+ aot_debug.2.a:0 "Close"
+ aot_debug.2.b:0 "Reveal Marley"
+ aot_debug.2.c:0 "Hide Marley again"

@@ -1,0 +1,23 @@
+# INTERIM: one state so that TTN exists. The Titans move to Paradis with #14, afterwards
+# the world generator (#9) owns this file.
+state = {
+	id = 897
+	name = "STATE_897"
+	manpower = 1812000
+	state_category = pastoral
+
+	history = {
+		owner = TTN
+		add_core_of = TTN
+		buildings = {
+			infrastructure = 2
+			2123 = { naval_base = 1 }
+		}
+	}
+
+	provinces = {
+		2123 2159 2180 2202 2217 5164 10972 12971
+	}
+
+	local_supplies = 0.0
+}

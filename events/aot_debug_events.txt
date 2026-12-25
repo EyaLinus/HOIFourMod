@@ -36,6 +36,30 @@ country_event = {
 	}
 }
 
+# Marley reveal: name, adjective and flag of MRL
+country_event = {
+	id = aot_debug.2
+	title = aot_debug.2.t
+	desc = aot_debug.2.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+
+	# Close
+	option = {
+		name = aot_debug.2.a
+	}
+	option = {
+		name = aot_debug.2.b
+		aot_reach_basement = yes
+	}
+	# Back to "Unknown Lands"
+	option = {
+		name = aot_debug.2.c
+		clr_global_flag = aot_basement_reached
+		MRL = { drop_cosmetic_tag = yes }
+	}
+}
+
 ##### 10-19 Units (#18) #####
 
 ##### 20-29 Titan country and spawns (#21) #####

@@ -1,0 +1,23 @@
+leader_traits = {
+	# Dot Pixis
+	aot_keeper_of_the_walls = {
+		type = land
+		trait_type = personality_trait
+		modifier = { army_defence_factor = 0.05 }
+		new_commander_weight = { factor = 0 }
+	}
+	# Erwin Smith
+	aot_bold_planner = {
+		type = land
+		trait_type = personality_trait
+		modifier = { planning_speed = 0.1 }
+		new_commander_weight = { factor = 0 }
+	}
+	# Levi
+	aot_titan_killer = {
+		type = land
+		trait_type = personality_trait
+		modifier = { army_attack_factor = 0.05 }
+		new_commander_weight = { factor = 0 }
+	}
+}

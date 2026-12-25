@@ -4,3 +4,8 @@
  aot_debug.1.a:0 "Schließen"
  aot_debug.1.b:0 "Auf Startwerte zurücksetzen"
  aot_debug.1.c:0 "Grenzen testen (Maria 0, Wissen 100)"
+ aot_debug.2.t:0 "Debug: Der Keller"
+ aot_debug.2.d:0 "Schaltet die Unbekannten Lande auf Marley um und zurück."
+ aot_debug.2.a:0 "Schließen"
+ aot_debug.2.b:0 "Marley enthüllen"
+ aot_debug.2.c:0 "Marley wieder verbergen"

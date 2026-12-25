@@ -2,3 +2,12 @@
 
 | Datei | Grund | vanilla-Version |
 |---|---|---|
+| `history/countries/` (ganzer Ordner, `replace_path`) | Vanilla-Länder sollen keine Armeen, Regierungen und Figuren mitbringen (#8) | 1.20.2.1 |
+| `common/bookmarks/` (ganzer Ordner, `replace_path`) | Nur Paradis soll zur Wahl stehen (#8) | 1.20.2.1 |
+| `history/states/543-Madagascar.txt` | Übergang: gehört Paradis. Wird von #14 ersetzt | 1.20.2.1 |
+| `history/states/275-South Africa.txt` | Übergang: ein State, damit Marley existiert. Wird von #9 ersetzt | 1.20.2.1 |
+| `history/states/897-Zambezia-Mocambique.txt` | Übergang: ein State, damit die Titanen existieren. #14 gibt ihnen Land auf Paradis, danach gehört die Datei zu #9 | 1.20.2.1 |
+
+Die Dateien `history/countries/* - vanilla stub.txt` enthalten nur die Hauptstadt. Ohne sie stürzt das Spiel beim Laden ab, weil `replace_path` alle vanilla-Länder leert (getestet in #8). Nach einem HoI4-Patch neu erzeugen: `python tools/build_country_stubs.py "<HoI4-Installationsordner>"`.
+
+Achtung: Küstenprovinzen nie in einen anderen State verschieben, ohne `map/buildings.txt` anzupassen. Das Spiel stürzt sonst beim Laden ab (getestet in #8).

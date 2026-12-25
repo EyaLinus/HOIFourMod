@@ -1,0 +1,35 @@
+# Army, technologies and start penalties follow with #20.
+capital = 543
+
+set_research_slots = 2
+set_stability = 0.5
+set_war_support = 0.3
+
+# Cut off from the world: no trade, a small standing army
+add_ideas = {
+	limited_conscription
+	civilian_economy
+	closed_economy
+}
+
+set_politics = {
+	ruling_party = neutrality
+	last_election = "1935.1.1"
+	election_frequency = 48
+	elections_allowed = no
+}
+set_popularities = {
+	democratic = 0
+	fascism = 0
+	communism = 0
+	neutrality = 100
+}
+
+recruit_character = aot_king_fritz
+recruit_character = aot_dot_pixis
+recruit_character = aot_erwin_smith
+recruit_character = aot_levi
+recruit_character = aot_nile_dok
+
+# Nile Dok is in office from the start, without paying for him
+add_ideas = aot_nile_dok

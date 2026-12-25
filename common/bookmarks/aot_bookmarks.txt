@@ -1,0 +1,20 @@
+# Replaces the vanilla bookmarks. No "---" entry on purpose: only Paradis is offered.
+bookmarks = {
+	bookmark = {
+		name = "aot_bookmark_845_name"
+		desc = "aot_bookmark_845_desc"
+		date = 1936.1.1.12
+		picture = "GFX_select_date_1936"
+		default_country = "PDS"
+		default = yes
+
+		"PDS" = {
+			history = "aot_bookmark_845_pds"
+			ideology = neutrality
+		}
+
+		effect = {
+			randomize_weather = 22345
+		}
+	}
+}
