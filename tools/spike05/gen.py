@@ -76,7 +76,7 @@ def oob(name,tmpl,units):
     w(f'history/units/{name}.txt',f'division_template = {{\n\tname = "{tmpl}"\n\tregiments = {{\n{regs(8)}\n\t}}\n\tsupport = {{ }}\n}}\nunits = {{\n'+''.join(f'\tdivision = {{\n\t\tname = "{tmpl} {i+1}"\n\t\tlocation = {p}\n\t\tdivision_template = "{tmpl}"\n\t\tstart_experience_factor = 0.3\n\t\tstart_equipment_factor = 1.0\n\t}}\n' for i,p in enumerate(units))+'}\n')
 oob('HUM_spike','Wall Garrison',[p for p,_ in GATES.values() for _ in (0,1)])
 oob('TTN_spike','Titan Horde',[13429]*4+[13435]*4+[13433]*2+[5222]*2)
-q=M/'history/units/TTN_spike.txt'; t=q.read_text('utf-8'); q.write_bytes((t[:t.index('units = {')].replace('Titan Horde','Titan Wave')+t).encode())
+q=M/'history/units/TTN_spike.txt'; t=q.read_text('utf-8'); q.write_bytes((t[:t.index('units = {')].replace('Titan Horde','Titan Wave').replace('\t\tinfantry = { x = 1 y = 3 }\n','')+t).encode())
 oob('TTN_march','Titan Horde',[5222])
 # --- loc
 names={'HUM':'Spike Humans','TTN':'Spike Titans'}
@@ -162,14 +162,14 @@ w('common/ai_strategy/spike.txt',
  strat('spike_ttn_rush','TTN','spike_rush = yes',[rush('country_trigger = { always = yes }'),['type = garrison','value = -1000'],['type = front_unit_request','tag = HUM','value = 500']]))
 # --- scenarios
 T=lambda v:'yes' if v else 'no'
-SC={'S1_no_strategy':dict(),'S2_waves':dict(passive=1,timeline=1),'S3_march':dict(rush=1,march=1),'S4a_mod_vs_ttn':dict(rush=1,vs_ttn=1),'S4b_mod_vs_other':dict(rush=1,vs_other=1),'S5_waves2':dict(passive=1,timeline2=1),'M0_none':dict(rush=1,short=1),'M1_hum_plain':dict(rush=1,short=1,hum_plain=1),'M2_hum_vs_ttn_3':dict(rush=1,short=1,vs_ttn=1),'M3_hum_vs_ttn_04':dict(rush=1,short=1,vs_ttn_small=1),'M4_ttn_weak':dict(rush=1,short=1,ttn_weak=1),'M5_ttn_plain':dict(rush=1,short=1,ttn_plain=1),'M6_ttn_vs_hum_3':dict(rush=1,short=1,ttn_vs_hum=1),'M7_hum_vs_ttn_army':dict(rush=1,short=1,vs_ttn_army=1),'M8_hum_vs_ttn_early':dict(rush=1,short=1,vs_ttn_early=1),'M9_hum_vs_ttn_army_early':dict(rush=1,short=1,vs_ttn_army_early=1),'S6_waves3':dict(passive=1,timeline3=1)}
-def sc(n): return ''.join(f'spike_{k} = {{ always = {T(SC[n].get(k))} }}\n' for k in ('passive','timeline','timeline2','timeline3','rush','march','short','vs_ttn','vs_other','vs_ttn_small','hum_plain','ttn_weak','ttn_plain','ttn_vs_hum','vs_ttn_army','vs_ttn_early','vs_ttn_army_early'))
+SC={'S1_no_strategy':dict(),'S2_waves':dict(passive=1,timeline=1),'S3_march':dict(rush=1,march=1),'S4a_mod_vs_ttn':dict(rush=1,vs_ttn=1),'S4b_mod_vs_other':dict(rush=1,vs_other=1),'S5_waves2':dict(passive=1,timeline2=1),'M0_none':dict(rush=1,short=1),'M1_hum_plain':dict(rush=1,short=1,hum_plain=1),'M2_hum_vs_ttn_3':dict(rush=1,short=1,vs_ttn=1),'M3_hum_vs_ttn_04':dict(rush=1,short=1,vs_ttn_small=1),'M4_ttn_weak':dict(rush=1,short=1,ttn_weak=1),'M5_ttn_plain':dict(rush=1,short=1,ttn_plain=1),'M6_ttn_vs_hum_3':dict(rush=1,short=1,ttn_vs_hum=1),'M7_hum_vs_ttn_army':dict(rush=1,short=1,vs_ttn_army=1),'M8_hum_vs_ttn_early':dict(rush=1,short=1,vs_ttn_early=1),'M9_hum_vs_ttn_army_early':dict(rush=1,short=1,vs_ttn_army_early=1),'S6_waves3':dict(passive=1,timeline3=1),'S7_delete':dict(passive=1,timeline3=1,end110=1)}
+def sc(n): return ''.join(f'spike_{k} = {{ always = {T(SC[n].get(k))} }}\n' for k in ('passive','timeline','timeline2','timeline3','end110','rush','march','short','vs_ttn','vs_other','vs_ttn_small','hum_plain','ttn_weak','ttn_plain','ttn_vs_hum','vs_ttn_army','vs_ttn_early','vs_ttn_army_early'))
 for n in SC:
     q=O/'scenarios'/n/'spike_scenario.txt'; q.parent.mkdir(parents=True); q.write_text(sc(n))
 w('common/scripted_triggers/spike_scenario.txt',sc('S2_waves'))
 # --- probes
 def cnt(tag,st,var): # tag scope
-    return f'\t{tag} = {{\n\t\tset_variable = {{ global.{var} = 0 }}\n'+''.join(f'\t\tif = {{ limit = {{ divisions_in_state = {{ state = {st} size > {i} }} }} add_to_variable = {{ global.{var} = 1 }} }}\n' for i in range(16))+'\t}\n'
+    return f'\t{tag} = {{\n\t\tset_variable = {{ global.{var} = 0 }}\n'+''.join(f'\t\tif = {{ limit = {{ divisions_in_state = {{ state = {st} size > {i} }} }} add_to_variable = {{ global.{var} = 1 }} }}\n' for i in range(30))+'\t}\n'
 def cas(tag):
     return f'\t{tag} = {{\n\t\tset_variable = {{ global.c_{tag} = 0 }}\n'+''.join(f'\t\tif = {{ limit = {{ casualties > {v} }} set_variable = {{ global.c_{tag} = {v} }} }}\n' for v in list(range(0,20000,250))+list(range(20000,80001,2000)))+'\t}\n'
 e='spike_probe = {\n'
@@ -275,6 +275,7 @@ w('common/on_actions/spike.txt','''on_actions = {
 			if = { limit = { spike_timeline3 = yes } spike_run_timeline3 = yes }
 			spike_probe = yes
 			if = { limit = { spike_short = yes check_variable = { global.spk_day > 59 } } log = "spike|end" }
+			if = { limit = { spike_end110 = yes check_variable = { global.spk_day > 109 } } log = "spike|end" }
 			if = { limit = { check_variable = { global.spk_day > 239 } } log = "spike|end" }
 		}
 	}
