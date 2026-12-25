@@ -1,0 +1,151 @@
+# How Paradis starts (#20). The staged spirits get weaker with aot_ease_* in
+# common/scripted_effects/aot_paradis_effects.txt, one stage per call.
+# None of them touches combat values: the waves (#24) are balanced for the plain divisions.
+ideas = {
+	country = {
+		# Stays until the outside world opens. Tanks, ships and planes are locked in the tech
+		# tree as well, see tools/lock_techs.py
+		aot_behind_the_walls_idea = {
+			picture = generic_wall_line
+
+			allowed = { always = no }
+			allowed_civil_war = { always = no }
+			removal_cost = -1
+
+			modifier = {
+				research_speed_factor = -0.25
+				# Below -1, so that no bonus to construction speed makes them buildable again
+				production_speed_rail_way_factor = -2
+				production_speed_air_base_factor = -2
+				production_speed_naval_base_factor = -2
+				production_speed_dockyard_factor = -2
+			}
+		}
+
+		aot_idle_workshops_idea_1 = {
+			picture = generic_economic_crisis
+			name = aot_idle_workshops_idea
+
+			allowed = { always = no }
+			allowed_civil_war = { always = no }
+			removal_cost = -1
+
+			modifier = {
+				industrial_capacity_factory = -0.15
+				production_speed_buildings_factor = -0.15
+			}
+		}
+
+		aot_idle_workshops_idea_2 = {
+			picture = generic_economic_crisis
+			name = aot_idle_workshops_idea
+
+			allowed = { always = no }
+			allowed_civil_war = { always = no }
+			removal_cost = -1
+
+			modifier = {
+				industrial_capacity_factory = -0.1
+				production_speed_buildings_factor = -0.1
+			}
+		}
+
+		aot_idle_workshops_idea_3 = {
+			picture = generic_economic_crisis
+			name = aot_idle_workshops_idea
+
+			allowed = { always = no }
+			allowed_civil_war = { always = no }
+			removal_cost = -1
+
+			modifier = {
+				industrial_capacity_factory = -0.05
+				production_speed_buildings_factor = -0.05
+			}
+		}
+
+		aot_neglected_regiments_idea_1 = {
+			picture = generic_army_problems
+			name = aot_neglected_regiments_idea
+
+			allowed = { always = no }
+			allowed_civil_war = { always = no }
+			removal_cost = -1
+
+			modifier = {
+				training_time_army_factor = 0.3
+				experience_gain_army_factor = -0.3
+			}
+		}
+
+		aot_neglected_regiments_idea_2 = {
+			picture = generic_army_problems
+			name = aot_neglected_regiments_idea
+
+			allowed = { always = no }
+			allowed_civil_war = { always = no }
+			removal_cost = -1
+
+			modifier = {
+				training_time_army_factor = 0.2
+				experience_gain_army_factor = -0.2
+			}
+		}
+
+		aot_neglected_regiments_idea_3 = {
+			picture = generic_army_problems
+			name = aot_neglected_regiments_idea
+
+			allowed = { always = no }
+			allowed_civil_war = { always = no }
+			removal_cost = -1
+
+			modifier = {
+				training_time_army_factor = 0.1
+				experience_gain_army_factor = -0.1
+			}
+		}
+
+		aot_hundred_years_idea_1 = {
+			picture = generic_disjointed_gov
+			name = aot_hundred_years_idea
+
+			allowed = { always = no }
+			allowed_civil_war = { always = no }
+			removal_cost = -1
+
+			modifier = {
+				war_support_factor = -0.15
+				mobilization_speed = -0.3
+			}
+		}
+
+		aot_hundred_years_idea_2 = {
+			picture = generic_disjointed_gov
+			name = aot_hundred_years_idea
+
+			allowed = { always = no }
+			allowed_civil_war = { always = no }
+			removal_cost = -1
+
+			modifier = {
+				war_support_factor = -0.1
+				mobilization_speed = -0.2
+			}
+		}
+
+		aot_hundred_years_idea_3 = {
+			picture = generic_disjointed_gov
+			name = aot_hundred_years_idea
+
+			allowed = { always = no }
+			allowed_civil_war = { always = no }
+			removal_cost = -1
+
+			modifier = {
+				war_support_factor = -0.05
+				mobilization_speed = -0.1
+			}
+		}
+	}
+}

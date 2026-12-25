@@ -17,6 +17,8 @@
 | `map/supply_nodes.txt`, `map/railways.txt` | 5 Versorgungsknoten und 4 Strecken auf Paradis angehängt, der Rest ist vanilla (#14) | 1.20.2.1 |
 | `map/heightmap.bmp`, `map/terrain.bmp`, `map/rivers.bmp`, `map/trees.bmp`, `map/world_normal.bmp`, `map/terrain/colormap_rgb_cityemissivemask_a.dds` | Höhen, Texturen, Flüsse, Bäume und Farben der vergrößerten Insel; außerhalb der Insel gleicht jedes Pixel vanilla, das prüft der Export (#15). `map/cities.bmp` bleibt vanilla | 1.20.2.1 |
 | `map/strategicregions/181-Madgascar.txt` | Neue Provinzen der Insel (#14) | 1.20.2.1 |
+| `common/technology_tags/00_technology.txt` | Neun Reiter (Panzer, Marine, Luftwaffe, dazu zwei Doktrinen) sind gesperrt, bis `aot_basement_reached` gesetzt ist. Es gibt keinen Weg, einen Reiter ohne diese Datei zu sperren (#20) | 1.20.2.1 |
+| `common/technologies/infantry.txt` | Fallschirmjäger, Marines, Gebirgsjäger und Rangers sind gesperrt, Paradis hat dafür ODM-Infanterie. Vier Zeilen geändert, Rest vanilla (#20) | 1.20.2.1 |
 | `common/script_enums.txt` | Acht eigene Ausrüstungstypen ergänzt, sonst vanilla. Ohne den Eintrag meldet das Spiel `equipment_bonus` auf `aot_odm_equipment` als Fehler (getestet), das Tuning (#19) braucht ihn. Nach einem Patch die vanilla-Datei neu nehmen und den AoT-Block wieder einfügen (#18) | 1.20.2.1 |
 | Loc-Schlüssel in `localisation/*/replace/aot_units_vanilla_l_*.yml` | `infantry`, `cavalry`, `anti_tank_brigade` und `anti_tank_equipment*` heißen Garrison, Scout Cavalry und Cannons; nur Texte, keine Werte (#18) | 1.20.2.1 |
 | Loc-Schlüssel in `localisation/*/replace/aot_paradis_map_l_*.yml` | Orte mit alter Provinz-ID und die Strategic Region sollen nicht nach Madagaskar heißen (#14) | 1.20.2.1 |
@@ -28,6 +30,8 @@ Die übrigen State-Dateien erzeugt `python tools/world_gen/build_world.py "<HoI4
 Paradis (alle Dateien unter `map/`, die States 543 und ab 1082, die Ortsnamen und `docs/PARADIS_MAP.md`) erzeugt `python tools/paradis_map/export.py "<HoI4-Installationsordner>"` aus `tools/paradis_map/layout.toml`. Nach einem HoI4-Patch neu erzeugen, danach `python tools/paradis_map/validate.py --game "<HoI4-Installationsordner>"`. `map/adjacencies.csv` bleibt vanilla, weil sie nichts vor der Insel nennt. Der Export bricht ab, falls ein Patch das ändert.
 
 Achtung: Küstenprovinzen nie in einen anderen State verschieben, ohne `map/buildings.txt` anzupassen. Das Spiel stürzt sonst beim Laden ab (getestet in #8).
+
+Die beiden Tech-Dateien schreibt `python tools/lock_techs.py "<HoI4-Installationsordner>"` aus den vanilla-Dateien. Nach einem HoI4-Patch neu ausführen.
 
 ## Abgeschaltete vanilla-Inhalte
 

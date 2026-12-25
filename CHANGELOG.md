@@ -17,3 +17,5 @@
 - Kadettenkorps: Vier Jahrgänge schließen bis Oktober 1937 ab, der Spieler verteilt sie auf Aufklärungstrupp, Mauergarnison und Militärpolizei
 - Mauern: Integrität von 0 bis 100 je Mauer, Reparatur per Entscheidung, monatliche Pflege durch die Mauergarnison, Durchbruch mit Verlust des Rings und Flüchtlingen
 - Tuning: Im Infanterie-Reiter der Forschung verteilt der Spieler Punkte der ODM-Ausrüstung auf Blades, Nape Strike, Gas und Formation
+- Startarmee für Paradis: acht Garrison-Divisionen an den Toren von Wall Rose, zwei ODM-Divisionen als Reserve, Produktion ab Tag 1
+- Start-Mali für Paradis in Stufen, die Fokusse abbauen. Panzer, Marine, Luftwaffe, vanilla-Special-Forces und Bahnbau sind gesperrt
