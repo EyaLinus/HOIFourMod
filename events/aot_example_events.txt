@@ -20,3 +20,4 @@ country_event = {
 			add_political_power = 25
 		}
 	}
+}
