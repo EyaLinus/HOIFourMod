@@ -4,9 +4,9 @@
 
 | Wer | Macht was |
 |---|---|
-| **Maintainer** | Entscheidet Design, priorisiert Issues, macht Spieltests, **mergt** |
+| **Maintainer** | Entscheidet Design, priorisiert Issues, macht Spieltests |
 | **Koordinator** (Claude, Projekt-Chat) | Zerlegt GDD in Issues, startet Threads, behält Überblick und Abhängigkeiten |
-| **Thread** (Claude, ein Thread pro Issue) | Setzt ein Issue um: Branch, Code, Checks, Draft-PR, CI-Fixes |
+| **Thread** (Claude, ein Thread pro Issue) | Setzt ein Issue um: Branch, Code, Checks, Draft-PR, CI-Fixes, **Merge** |
 
 ## Ablauf eines Features
 
@@ -26,10 +26,14 @@ Thread: Branch feat/<nr>-<kurz> → Umsetzung → check_mod.py lokal
    Thread setzt PR auf „Ready“ + Label needs-playtest (falls Gameplay)
                     │
                     ▼
-     Maintainer: Spieltest (docs/TESTING.md, ~5 min) → Kommentar
-                    │  Fehler: Thread fixt, zurück zur CI
+   Thread mergt (Squash), wenn die blockierende CI auf dem Stand von
+   main grün ist und die Commit-Metadaten neutral sind
+                    │
+                    ▼
+     Maintainer: Spieltest gesammelt (docs/TESTING.md)
+                    │  Fehler: neues Issue, neuer PR
                     ▼  OK
-             Maintainer mergt (Squash) → Thread wird geschlossen
+             Release-Tag durch den Maintainer
 ```
 
 ## Regeln für parallele Threads
@@ -71,5 +75,5 @@ Labels: `feature`, `bug`, `content`, `art`, `needs-playtest`, `blocked`, `good-f
 ## Was Claude nicht kann (bewusst)
 
 - HoI4 starten oder Screenshots aus dem Spiel machen.
-- Mergen oder Releases taggen. Das bleibt beim Maintainer.
+- Releases taggen. Das bleibt beim Maintainer.
 - Echte Balance beurteilen: Claude kann Zahlen plausibilisieren, aber Balance entsteht erst im Spieltest.
