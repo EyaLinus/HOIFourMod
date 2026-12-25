@@ -73,12 +73,3 @@ aot_clamp_shared_state = {
 		max = 3
 	}
 }
-
-# Scope: state. Call after changing aot_titan_pressure.
-aot_clamp_titan_pressure = {
-	clamp_variable = {
-		var = aot_titan_pressure
-		min = 0
-		max = 100
-	}
-}

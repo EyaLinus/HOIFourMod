@@ -25,7 +25,7 @@ Startwerte der Mauern und des Wissens sind Platzhalter. Die Einfluss-Werte komme
 
 - Die vier `aot_inf_*` ergeben zusammen immer 100. Wer einen Wert erhöht, senkt im selben Effekt einen anderen. Während ein Abschluss läuft (`aot_cadet_contingents` über 0) dürfen sie kurz darunter liegen.
 - `aot_clamp_shared_state` hält nur den Bereich 0–100 ein. Es repariert die Summe **nicht**.
-- Nach jeder Änderung an Mauern oder Wissen `aot_clamp_shared_state` aufrufen, nach einer Änderung am Druck `aot_clamp_titan_pressure` im State-Scope.
+- Nach jeder Änderung an Mauern oder Wissen `aot_clamp_shared_state` aufrufen. Für den Druck je State legt #24 einen eigenen Begrenzungs-Effekt an.
 - Nicht gesetzte Variablen zählen in HoI4 als 0. Deshalb muss `aot_titan_pressure` nicht in jedem State angelegt werden.
 
 ## Flags
