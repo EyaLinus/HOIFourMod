@@ -5,6 +5,8 @@ on_actions = {
 		effect = {
 			log = "aot: on_startup"
 
+			aot_set_vanilla_event_targets = yes
+
 			# on_startup has no country scope of its own
 			PDS = {
 				aot_init_shared_state = yes
