@@ -1,0 +1,142 @@
+# The nameless enemy Titans. One piece of equipment is one Titan.
+# Hardness must stay above 0 for all types, otherwise Nape Strike (hard attack, #19) has no target.
+equipments = {
+
+	# Small Titans
+	aot_small_titan_equipment = {
+		year = 1936
+
+		is_archetype = yes
+		is_buildable = no
+		picture = archetype_aot_titan_equipment
+		type = infantry
+		group_by = archetype
+
+		interface_category = interface_category_land
+
+		reliability = 1
+		maximum_speed = 4
+		defense = 20
+		breakthrough = 12
+		hardness = 0.1
+		armor_value = 0
+		soft_attack = 11
+		hard_attack = 2
+		ap_attack = 5
+		air_attack = 0
+
+		# Titans cannot be built, bought, lent or licensed
+		can_license = no
+		can_be_produced = {
+			always = no
+		}
+		can_be_lend_leased = {
+			always = no
+		}
+
+		lend_lease_cost = 1
+
+		build_cost_ic = 1
+	}
+
+	aot_small_titan_equipment_1 = {
+		year = 1936
+
+		archetype = aot_small_titan_equipment
+		is_buildable = no
+		priority = 10
+		visual_level = 0
+	}
+
+	# Large Titans. Armor just above the piercing of the ODM gear (20)
+	aot_large_titan_equipment = {
+		year = 1936
+
+		is_archetype = yes
+		is_buildable = no
+		picture = archetype_aot_titan_equipment
+		type = infantry
+		group_by = archetype
+
+		interface_category = interface_category_land
+
+		reliability = 1
+		maximum_speed = 3
+		defense = 30
+		breakthrough = 14
+		hardness = 0.7
+		armor_value = 21
+		soft_attack = 17
+		hard_attack = 8
+		ap_attack = 20
+		air_attack = 0
+
+		# Titans cannot be built, bought, lent or licensed
+		can_license = no
+		can_be_produced = {
+			always = no
+		}
+		can_be_lend_leased = {
+			always = no
+		}
+
+		lend_lease_cost = 1
+
+		build_cost_ic = 1
+	}
+
+	aot_large_titan_equipment_1 = {
+		year = 1936
+
+		archetype = aot_large_titan_equipment
+		is_buildable = no
+		priority = 10
+		visual_level = 0
+	}
+
+	# Abnormals: fast, strong in attack, weak in defense
+	aot_abnormal_equipment = {
+		year = 1936
+
+		is_archetype = yes
+		is_buildable = no
+		picture = archetype_aot_titan_equipment
+		type = infantry
+		group_by = archetype
+
+		interface_category = interface_category_land
+
+		reliability = 1
+		maximum_speed = 8
+		defense = 12
+		breakthrough = 20
+		hardness = 0.3
+		armor_value = 10
+		soft_attack = 20
+		hard_attack = 4
+		ap_attack = 10
+		air_attack = 0
+
+		# Titans cannot be built, bought, lent or licensed
+		can_license = no
+		can_be_produced = {
+			always = no
+		}
+		can_be_lend_leased = {
+			always = no
+		}
+
+		lend_lease_cost = 1
+
+		build_cost_ic = 1
+	}
+
+	aot_abnormal_equipment_1 = {
+		year = 1936
+
+		archetype = aot_abnormal_equipment
+		is_buildable = no
+		priority = 10
+		visual_level = 0
+	}
+}

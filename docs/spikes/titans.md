@@ -60,6 +60,7 @@ Die Ostwelle in Lauf 2 ist nicht auswertbar, weil dort Menschen außerhalb der M
 - Andere Tore wurden während einer Welle nicht erkennbar angegriffen. In Lauf 3 überschnitten sich allerdings die Nachkämpfe im Westen mit der Ostwelle.
 - **Eine Welle endet nicht von selbst.** Das Flag zu löschen genügt nicht.
 - Teleportieren beendet sie, leert aber die Front. Die KI der Menschen verließ daraufhin die Mauer und besetzte eine Provinz, obwohl sie dieselbe passive Strategie hatte.
+- **Nachtrag aus #18:** `delete_units` löscht die Divisionen einer Vorlage zuverlässig, wenn sie anders aufgebaut ist. Dafür reicht eine andere Anordnung derselben Bataillone. Getestet mit fünf Titanen-Vorlagen außerhalb von Kämpfen (ein Lauf).
 - `damage_units` mit `org_damage = 0.95` hat in einem Lauf eine Welle beendet, danach blieb es 60 Tage ruhig.
 - `delete_units` mit der Vorlage der Welle löschte nichts. Im Spielstand fehlte die Vorlage. Vermutlich legt das Spiel gleich aufgebaute Vorlagen zusammen. Die Wellen-Vorlage braucht also einen anderen Aufbau als die stehenden Divisionen, oder `create_unit` bekommt eine `id` für `delete_unit`. **Beides ist nicht getestet.**
 

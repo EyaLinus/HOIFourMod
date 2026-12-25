@@ -1,0 +1,67 @@
+# Placeholders: the textures are vanilla files and are only referenced here
+spriteTypes = {
+	spriteType = {
+		name = "GFX_unit_aot_odm_infantry_icon_medium"
+		texturefile = "gfx/interface/counters/divisions_large/unit_paratroop_icon.dds"
+		noOfFrames = 2
+	}
+	spriteType = {
+		name = "GFX_unit_aot_odm_infantry_icon_medium_white"
+		texturefile = "gfx/interface/counters/divisions_small/onmap_unit_paratroop_icon.dds"
+		noOfFrames = 2
+	}
+	spriteType = {
+		name = "GFX_unit_aot_small_titans_icon_medium"
+		texturefile = "gfx/interface/counters/divisions_large/unit_irregular_infantry_icon.dds"
+		noOfFrames = 2
+	}
+	spriteType = {
+		name = "GFX_unit_aot_small_titans_icon_medium_white"
+		texturefile = "gfx/interface/counters/divisions_small/onmap_unit_irregular_infantry_icon.dds"
+		noOfFrames = 2
+	}
+	spriteType = {
+		name = "GFX_unit_aot_large_titans_icon_medium"
+		texturefile = "gfx/interface/counters/divisions_large/unit_super_heavy_armor_icon.dds"
+		noOfFrames = 2
+	}
+	spriteType = {
+		name = "GFX_unit_aot_large_titans_icon_medium_white"
+		texturefile = "gfx/interface/counters/divisions_small/onmap_unit_super_heavy_armor_icon.dds"
+		noOfFrames = 2
+	}
+	spriteType = {
+		name = "GFX_unit_aot_abnormals_icon_medium"
+		texturefile = "gfx/interface/counters/divisions_large/unit_camelry_icon.dds"
+		noOfFrames = 2
+	}
+	spriteType = {
+		name = "GFX_unit_aot_abnormals_icon_medium_white"
+		texturefile = "gfx/interface/counters/divisions_small/onmap_unit_camelry_icon.dds"
+		noOfFrames = 2
+	}
+	spriteType = {
+		name = "GFX_archetype_aot_odm_equipment_medium"
+		texturefile = "gfx/interface/archetypes/archetype_infantry_equipment.dds"
+	}
+	spriteType = {
+		name = "GFX_archetype_aot_titan_equipment_medium"
+		texturefile = "gfx/interface/archetypes/archetype_support_equipment.dds"
+	}
+	spriteType = {
+		name = "GFX_aot_odm_equipment_1_medium"
+		texturefile = "gfx/interface/technologies/tech_special_forces.dds"
+	}
+	spriteType = {
+		name = "GFX_aot_small_titan_equipment_1_medium"
+		texturefile = "gfx/interface/technologies/special_forces_placeholder.dds"
+	}
+	spriteType = {
+		name = "GFX_aot_large_titan_equipment_1_medium"
+		texturefile = "gfx/interface/technologies/special_forces_placeholder.dds"
+	}
+	spriteType = {
+		name = "GFX_aot_abnormal_equipment_1_medium"
+		texturefile = "gfx/interface/technologies/special_forces_placeholder.dds"
+	}
+}

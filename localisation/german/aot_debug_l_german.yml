@@ -15,3 +15,8 @@
  aot_debug.50.b:0 "Abschluss starten"
  aot_debug.50.c:0 "Abschluss des 104. Jahrgangs starten"
  aot_debug.50.e:0 "Adel nimmt der Militärpolizei 5 ab"
+ aot_debug.10.t:0 "Debug: Einheiten"
+ aot_debug.10.d:0 "Erzeugt Divisionen aus den Vorlagen von Paradis und den Titanen."
+ aot_debug.10.a:0 "Schließen"
+ aot_debug.10.b:0 "Je eine Division jeder Vorlage (Mitras, Südliche Wildnis)"
+ aot_debug.10.c:0 "Kampf in Trost (beginnt den Krieg)"

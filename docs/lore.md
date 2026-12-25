@@ -228,7 +228,7 @@ Einheitliche Kurzform für die drei Zweige zusammen: „the three branches“, �
 | Founding Titan | Urtitan | Später | TL, DE |
 | Jaw, Cart, War Hammer Titan | Kiefertitan, Karrentitan, Kriegshammertitan | Später | TL, DE |
 
-Einheiten aus #18, Namen bleiben (alle Projekt): Small Titans / Kleine Titanen, Large Titans / Große Titanen, Abnormals / Abnorme. Divisionen: Titan Pack / Titanenrudel, Titan Horde / Titanenhorde, Heavy Pack / Schweres Rudel, Abnormal Pack / Abnormen-Rudel.
+Einheiten aus #18, Namen bleiben (alle Projekt): Small Titans / Kleine Titanen, Large Titans / Große Titanen, Abnormals / Abnorme. Divisionen: Titan Pack / Titanenrudel, Titan Horde / Titanenhorde, Charging Horde / Stürmende Horde, Heavy Pack / Schweres Rudel, Abnormal Pack / Abnormen-Rudel. Paradis (alle Projekt): ODM Infantry / 3D-Infanterie, Garrison / Mauergarnison, Scout Cavalry / Späher-Kavallerie, Cannons / Geschütze. Namen von Divisionen und Vorlagen kann das Spiel nicht übersetzen, sie bleiben auch im Deutschen englisch.
 
 ### Spoiler-Sperre
 

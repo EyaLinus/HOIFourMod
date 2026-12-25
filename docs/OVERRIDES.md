@@ -17,6 +17,8 @@
 | `map/supply_nodes.txt`, `map/railways.txt` | 5 Versorgungsknoten und 4 Strecken auf Paradis angehängt, der Rest ist vanilla (#14) | 1.20.2.1 |
 | `map/heightmap.bmp`, `map/terrain.bmp`, `map/rivers.bmp`, `map/trees.bmp`, `map/world_normal.bmp`, `map/terrain/colormap_rgb_cityemissivemask_a.dds` | Höhen, Texturen, Flüsse, Bäume und Farben der vergrößerten Insel; außerhalb der Insel gleicht jedes Pixel vanilla, das prüft der Export (#15). `map/cities.bmp` bleibt vanilla | 1.20.2.1 |
 | `map/strategicregions/181-Madgascar.txt` | Neue Provinzen der Insel (#14) | 1.20.2.1 |
+| `common/script_enums.txt` | Acht eigene Ausrüstungstypen ergänzt, sonst vanilla. Ohne den Eintrag meldet das Spiel `equipment_bonus` auf `aot_odm_equipment` als Fehler (getestet), das Tuning (#19) braucht ihn. Nach einem Patch die vanilla-Datei neu nehmen und den AoT-Block wieder einfügen (#18) | 1.20.2.1 |
+| Loc-Schlüssel in `localisation/*/replace/aot_units_vanilla_l_*.yml` | `infantry`, `cavalry`, `anti_tank_brigade` und `anti_tank_equipment*` heißen Garrison, Scout Cavalry und Cannons; nur Texte, keine Werte (#18) | 1.20.2.1 |
 | Loc-Schlüssel in `localisation/*/replace/aot_paradis_map_l_*.yml` | Orte mit alter Provinz-ID und die Strategic Region sollen nicht nach Madagaskar heißen (#14) | 1.20.2.1 |
 
 Die Dateien `history/countries/* - vanilla stub.txt` enthalten nur die Hauptstadt. Ohne sie stürzt das Spiel beim Laden ab, weil `replace_path` alle vanilla-Länder leert (getestet in #8). Nach einem HoI4-Patch neu erzeugen: `python tools/build_country_stubs.py "<HoI4-Installationsordner>"`.

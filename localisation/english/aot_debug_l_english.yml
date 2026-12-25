@@ -15,3 +15,8 @@
  aot_debug.50.b:0 "Start a graduation"
  aot_debug.50.c:0 "Start the graduation of the 104th"
  aot_debug.50.e:0 "Nobility takes 5 from the Military Police"
+ aot_debug.10.t:0 "Debug: Units"
+ aot_debug.10.d:0 "Creates divisions from the templates of Paradis and the Titans."
+ aot_debug.10.a:0 "Close"
+ aot_debug.10.b:0 "One division of every template (Mitras, Southern Wilds)"
+ aot_debug.10.c:0 "Fight in Trost (starts the war)"

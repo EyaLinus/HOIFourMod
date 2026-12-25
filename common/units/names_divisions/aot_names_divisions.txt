@@ -1,0 +1,83 @@
+PDS_GAR_01 = {
+	name = "Garrison"
+
+	for_countries = { PDS }
+
+	can_use = { always = yes }
+
+	division_types = { "infantry" "anti_tank_brigade" "cavalry" }
+
+	fallback_name = "%d. Garrison Division"
+}
+
+PDS_ODM_01 = {
+	name = "ODM"
+
+	for_countries = { PDS }
+
+	can_use = { always = yes }
+
+	division_types = { "aot_odm_infantry" }
+
+	fallback_name = "%d. ODM Division"
+}
+
+TTN_HORDE_01 = {
+	name = "Titan Horde"
+
+	for_countries = { TTN }
+
+	can_use = { always = yes }
+
+	division_types = { "aot_small_titans" "aot_large_titans" }
+
+	fallback_name = "%d. Titan Horde"
+}
+
+TTN_PACK_01 = {
+	name = "Titan Pack"
+
+	for_countries = { TTN }
+
+	can_use = { always = yes }
+
+	division_types = { "aot_small_titans" }
+
+	fallback_name = "%d. Titan Pack"
+}
+
+TTN_CHARGE_01 = {
+	name = "Charging Horde"
+
+	for_countries = { TTN }
+
+	can_use = { always = yes }
+
+	division_types = { "aot_small_titans" "aot_large_titans" }
+
+	fallback_name = "%d. Charging Horde"
+}
+
+TTN_HEAVY_01 = {
+	name = "Heavy Pack"
+
+	for_countries = { TTN }
+
+	can_use = { always = yes }
+
+	division_types = { "aot_large_titans" }
+
+	fallback_name = "%d. Heavy Pack"
+}
+
+TTN_ABNORMAL_01 = {
+	name = "Abnormal Pack"
+
+	for_countries = { TTN }
+
+	can_use = { always = yes }
+
+	division_types = { "aot_abnormals" }
+
+	fallback_name = "%d. Abnormal Pack"
+}
