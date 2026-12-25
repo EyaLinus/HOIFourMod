@@ -1,6 +1,8 @@
 ﻿l_english:
  aot_walls_category:0 "The Walls"
- aot_walls_category_desc:0 "Three Walls stand between the people and the Titans. Their integrity runs from 0 to 100.\n\nWall Maria: [?aot_wall_maria|Y0] - [GetAotWallMariaStatus]\nWall Rose: [?aot_wall_rose|Y0] - [GetAotWallRoseStatus]\nWall Sina: [?aot_wall_sina|Y0] - [GetAotWallSinaStatus]\n\n[GetAotWallUpkeep]"
+ aot_walls_category_desc:0 "Three Walls stand between the people and the Titans. Their integrity runs from 0 to 100.\n\nWall Maria: [?aot_wall_maria|Y0] - [GetAotWallMariaStatus]\nWall Rose: [?aot_wall_rose|Y0] - [GetAotWallRoseStatus]\nWall Sina: [?aot_wall_sina|Y0] - [GetAotWallSinaStatus]\n\n[GetAotWallUpkeep][GetAotWallMasons]"
+ aot_wall_masons_active:0 " The masons at the gates add §G1§! more."
+ aot_wall_masons_none:0 ""
  aot_wall_status_sound:0 "§GStanding§!"
  aot_wall_status_damaged:0 "§YBadly damaged§!"
  aot_wall_status_fallen:0 "§RFallen§!"

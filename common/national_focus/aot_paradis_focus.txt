@@ -1,0 +1,262 @@
+# Focus tree of Paradis (#25). Layout, free space for the other branches and docking points:
+# docs/FOCUS_TREE.md
+#
+# "Defense": nine focuses, each takes one stage of a start penalty away, so together they remove
+# all three spirits. No focus has an "available" block and rewards fall back to Mitras, so a lost
+# gate or ring never blocks the branch.
+focus_tree = {
+	id = aot_pds_focus_tree
+	country = {
+		factor = 0
+		modifier = {
+			add = 100
+			original_tag = PDS
+		}
+	}
+	default = no
+	initial_show_position = { focus = aot_pds_hold_wall_rose }
+	# Below the space for "Survey Corps"
+	continuous_focus_position = {
+		x = 50
+		y = 1100
+	}
+
+	##### Defense #####
+
+	focus = {
+		id = aot_pds_hold_wall_rose
+		icon = GFX_goal_generic_defence
+		x = 14
+		y = 0
+		cost = 5
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT FOCUS_FILTER_MANPOWER }
+
+		completion_reward = {
+			aot_ease_hundred_years = yes
+			# The starting army uses up nearly all recruits
+			add_ideas = aot_call_to_the_walls_idea_1
+		}
+		ai_will_do = { factor = 100 }
+	}
+
+	focus = {
+		id = aot_pds_wall_masons
+		icon = GFX_goal_generic_construct_infrastructure
+		prerequisite = { focus = aot_pds_hold_wall_rose }
+		relative_position_id = aot_pds_hold_wall_rose
+		x = -4
+		y = 1
+		cost = 12
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			aot_ease_idle_workshops = yes
+			# aot_monthly_wall_upkeep checks for this focus
+			custom_effect_tooltip = aot_pds_wall_masons_tt
+			hidden_effect = {
+				set_temp_variable = { aot_wall_repair = 10 }
+				aot_repair_wall_maria = yes
+				aot_repair_wall_rose = yes
+				aot_repair_wall_sina = yes
+			}
+		}
+		ai_will_do = { factor = 100 }
+	}
+
+	focus = {
+		id = aot_pds_garrison_drill
+		icon = GFX_goal_generic_allies_build_infantry
+		prerequisite = { focus = aot_pds_hold_wall_rose }
+		relative_position_id = aot_pds_hold_wall_rose
+		x = 0
+		y = 1
+		cost = 12
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+
+		completion_reward = {
+			aot_ease_neglected_regiments = yes
+			army_experience = 15
+		}
+		ai_will_do = { factor = 50 }
+	}
+
+	focus = {
+		id = aot_pds_open_storehouses
+		icon = GFX_goal_generic_national_unity
+		prerequisite = { focus = aot_pds_hold_wall_rose }
+		relative_position_id = aot_pds_hold_wall_rose
+		x = 4
+		y = 1
+		cost = 12
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_WAR_SUPPORT }
+
+		completion_reward = {
+			aot_ease_hundred_years = yes
+			add_stability = 0.05
+		}
+		ai_will_do = { factor = 20 }
+	}
+
+	focus = {
+		id = aot_pds_cannon_foundries
+		icon = GFX_goal_generic_construct_mil_factory
+		prerequisite = { focus = aot_pds_wall_masons }
+		relative_position_id = aot_pds_hold_wall_rose
+		x = -4
+		y = 2
+		cost = 12
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
+		completion_reward = {
+			aot_ease_idle_workshops = yes
+			if = {
+				limit = { controls_state = 1101 }
+				1101 = {
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = {
+						type = arms_factory
+						level = 1
+						instant_build = yes
+					}
+				}
+			}
+			else = {
+				543 = {
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = {
+						type = arms_factory
+						level = 1
+						instant_build = yes
+					}
+				}
+			}
+		}
+		ai_will_do = { factor = 100 }
+	}
+
+	# Wave 5 (August 1937) and Trost are balanced for this division. Two later focuses depend on
+	# it, so whatever order the player picks, it is at most the seventh: tools/tests/test_focus.py
+	focus = {
+		id = aot_pds_third_odm_division
+		icon = GFX_goal_generic_special_forces
+		prerequisite = { focus = aot_pds_garrison_drill }
+		relative_position_id = aot_pds_hold_wall_rose
+		x = 0
+		y = 2
+		cost = 12
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+
+		completion_reward = {
+			aot_ease_neglected_regiments = yes
+			custom_effect_tooltip = aot_pds_third_odm_division_tt
+			hidden_effect = {
+				if = {
+					limit = { controls_state = 1101 }
+					1101 = {
+						create_unit = {
+							division = "division_template = \"ODM Division\" start_experience_factor = 0.3 start_equipment_factor = 1.0"
+							prioritize_location = 13444
+							owner = PDS
+						}
+					}
+				}
+				else = {
+					543 = {
+						create_unit = {
+							division = "division_template = \"ODM Division\" start_experience_factor = 0.3 start_equipment_factor = 1.0"
+							prioritize_location = 5128
+							owner = PDS
+						}
+					}
+				}
+			}
+		}
+		ai_will_do = { factor = 100 }
+	}
+
+	focus = {
+		id = aot_pds_work_for_the_displaced
+		icon = GFX_goal_generic_construct_civ_factory
+		prerequisite = { focus = aot_pds_open_storehouses }
+		relative_position_id = aot_pds_hold_wall_rose
+		x = 4
+		y = 2
+		cost = 12
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_MANPOWER }
+
+		completion_reward = {
+			aot_ease_idle_workshops = yes
+			swap_ideas = {
+				remove_idea = aot_call_to_the_walls_idea_1
+				add_idea = aot_call_to_the_walls_idea_2
+			}
+			if = {
+				limit = { controls_state = 1100 }
+				1100 = {
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = {
+						type = industrial_complex
+						level = 1
+						instant_build = yes
+					}
+				}
+			}
+			else = {
+				543 = {
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = {
+						type = industrial_complex
+						level = 1
+						instant_build = yes
+					}
+				}
+			}
+		}
+		ai_will_do = { factor = 20 }
+	}
+
+	focus = {
+		id = aot_pds_gate_arsenals
+		icon = GFX_goal_generic_small_arms
+		prerequisite = { focus = aot_pds_cannon_foundries }
+		prerequisite = { focus = aot_pds_third_odm_division }
+		relative_position_id = aot_pds_hold_wall_rose
+		x = -2
+		y = 3
+		cost = 12
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+
+		completion_reward = {
+			aot_ease_neglected_regiments = yes
+			army_experience = 15
+			# Enough for one "Garrison with Cannons"
+			add_equipment_to_stockpile = {
+				type = anti_tank_equipment_1
+				amount = 72
+				producer = PDS
+			}
+		}
+		ai_will_do = { factor = 50 }
+	}
+
+	# Last focus of the branch. "The Basement" docks here.
+	focus = {
+		id = aot_pds_walls_still_stand
+		icon = GFX_goal_generic_fortify_city
+		prerequisite = { focus = aot_pds_gate_arsenals }
+		prerequisite = { focus = aot_pds_work_for_the_displaced }
+		relative_position_id = aot_pds_hold_wall_rose
+		x = 0
+		y = 4
+		cost = 12
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT FOCUS_FILTER_STABILITY FOCUS_FILTER_POLITICAL }
+
+		completion_reward = {
+			aot_ease_hundred_years = yes
+			add_stability = 0.05
+			add_war_support = 0.05
+			add_political_power = 100
+		}
+		ai_will_do = { factor = 100 }
+	}
+}
