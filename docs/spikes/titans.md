@@ -17,7 +17,7 @@ Die meisten Aussagen stützen sich auf einen oder zwei Läufe. Kämpfe hat niema
 
 ## Titanen-Tag und KI
 
-- Der Krieg begann per `declare_war_on` in `on_startup`. Ohne eigene KI-Strategie gab es ab Tag 14 bis 16 Verluste durch Angriffe.
+- Der Krieg begann per `declare_war_on` in `on_startup`. Ohne eigene KI-Strategie gab es ab Tag 16 Verluste durch Angriffe (ein Lauf).
 - Mit der Strategie unten gab es vor der ersten Welle in keinem Lauf Verluste, im längsten Fall 70 Tage lang.
 - Nur `execute_order = no` reicht vermutlich nicht: Laut Vanilla-Dokumentation erlaubt `manual_attack` (Vorgabe `yes`) kleine Angriffe außerhalb der Pläne. Getestet sind nur beide zusammen.
 - Versorgung: Außerhalb der Mauer gab es keinen Versorgungsknoten. Mit dem Nationalgeist `out_of_supply_factor = -1`, `attrition = -1`, `no_supply_grace = 720`, `supply_consumption_factor = -0.99` blieben die Titanen 240 Tage lang bei mindestens 80 % Stärke. Ohne den Geist ist es nicht getestet.
