@@ -11,8 +11,6 @@ bookmarks = {
 		"PDS" = {
 			history = "aot_bookmark_845_pds"
 			ideology = neutrality
-			ideas = { }
-			focuses = { }
 		}
 
 		effect = {
