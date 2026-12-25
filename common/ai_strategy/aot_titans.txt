@@ -1,0 +1,139 @@
+# The Titans only hold their land. They attack during a wave, and then only at the chosen gate.
+# Tested in docs/spikes/titans.md. front_control knows states, not provinces.
+aot_titans_hold = {
+	allowed = { original_tag = TTN }
+	enable = { always = yes }
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		country_trigger = { always = yes }
+		priority = 10
+		ordertype = front
+		execute_order = no
+		manual_attack = no
+	}
+	ai_strategy = {
+		type = front_control
+		country_trigger = { always = yes }
+		priority = 10
+		ordertype = invasion
+		execute_order = no
+		manual_attack = no
+	}
+	ai_strategy = {
+		type = invade
+		id = PDS
+		value = -1000
+	}
+	ai_strategy = {
+		type = ai_wanted_divisions_factor
+		value = -100
+	}
+}
+
+# After the fall of Wall Maria: a third of the Hordes stays behind the front in the south
+aot_titans_southern_reserve = {
+	allowed = { original_tag = TTN }
+	enable = {
+		1105 = { is_controlled_by = TTN }
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = put_unit_buffers
+		ratio = 0.33
+		order_id = 1
+		states = {
+			1105
+		}
+		area = africa
+		subtract_invasions_from_need = no
+		subtract_fronts_from_need = no
+	}
+}
+
+# Waves, one per gate of Wall Rose. The flags belong to TTN, aot_end_titan_wave clears them.
+aot_titans_wave_utopia = {
+	allowed = { original_tag = TTN }
+	enable = { has_country_flag = aot_titan_wave_utopia }
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		state = 1089
+		priority = 100
+		ordertype = front
+		execution_type = rush
+		execute_order = yes
+		manual_attack = yes
+	}
+	ai_strategy = {
+		type = front_unit_request
+		state = 1089
+		value = 1000
+	}
+}
+
+aot_titans_wave_karanes = {
+	allowed = { original_tag = TTN }
+	enable = { has_country_flag = aot_titan_wave_karanes }
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		state = 1090
+		priority = 100
+		ordertype = front
+		execution_type = rush
+		execute_order = yes
+		manual_attack = yes
+	}
+	ai_strategy = {
+		type = front_unit_request
+		state = 1090
+		value = 1000
+	}
+}
+
+aot_titans_wave_trost = {
+	allowed = { original_tag = TTN }
+	enable = { has_country_flag = aot_titan_wave_trost }
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		state = 1091
+		priority = 100
+		ordertype = front
+		execution_type = rush
+		execute_order = yes
+		manual_attack = yes
+	}
+	ai_strategy = {
+		type = front_unit_request
+		state = 1091
+		value = 1000
+	}
+}
+
+aot_titans_wave_krolva = {
+	allowed = { original_tag = TTN }
+	enable = { has_country_flag = aot_titan_wave_krolva }
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		state = 1092
+		priority = 100
+		ordertype = front
+		execution_type = rush
+		execute_order = yes
+		manual_attack = yes
+	}
+	ai_strategy = {
+		type = front_unit_request
+		state = 1092
+		value = 1000
+	}
+}

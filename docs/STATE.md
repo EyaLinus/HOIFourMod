@@ -14,6 +14,7 @@ Hier steht jede Variable und jedes Flag, das mehr als ein Feature liest oder sch
 | `aot_refugees` | PDS | ab 0 | 0 | Flüchtlinge in Tausend, die bisher einen Ring nach innen gezogen sind. #27 darf den Wert senken | #22, #27 | angelegt |
 | `aot_knowledge` | PDS | 0–100 | 0 | Wissen über Titanen und Außenwelt | MVP-28 | angelegt |
 | `aot_titan_pressure` | State | 0–100 | 0 (nicht gesetzt) | Druck der Titanen auf diesen Grenz-State | #24 | reserviert |
+| `aot_titan_target` | TTN | 12–14 | 12 | Stehende Titanen-Divisionen, ohne Wellen. Setzt `aot_set_titan_target` nach Jahr | #21 | angelegt |
 | `aot_inf_scout` | PDS | 0–100 | 15 | Einfluss Survey Corps | #32 | angelegt |
 | `aot_inf_garrison` | PDS | 0–100 | 30 | Einfluss Garrison | #32 | angelegt |
 | `aot_inf_mp` | PDS | 0–100 | 30 | Einfluss Military Police | #32 | angelegt |
@@ -41,6 +42,20 @@ Startwerte der Mauern und des Wissens sind Platzhalter. Die Einfluss-Werte komme
 | `aot_rose_fallen` | Global | wie oben für Wall Rose, nur über `aot_breach_wall_rose` | #22 | angelegt |
 | `aot_sina_fallen` | Global | wie oben für Wall Sina, nur über `aot_breach_wall_sina` | #22 | angelegt |
 | `aot_basement_reached` | Global | „The Basement“ ist abgeschlossen; erst danach können Rose und Sina durch Integrität 0 fallen. Nur über den Effekt `aot_reach_basement` setzen, er deckt auch Name und Flagge von Marley auf | #8, #22, MVP-41 | angelegt |
+| `aot_titan_wave_utopia`, `_karanes`, `_trost`, `_krolva` | Country (TTN) | Eine Welle greift dieses Tor an. Solange ein Flag gesetzt ist, greift die KI dort an, und es kommen keine neuen stehenden Divisionen. Löschen nur über `aot_end_titan_wave`, Abfrage über den Trigger `aot_titan_wave_active` | #21, #24 | angelegt |
+
+## Titanen erzeugen
+
+Titanen-Divisionen entstehen nur über die Effekte `aot_spawn_*` in `common/scripted_effects/aot_titan_effects.txt`. Sie halten die Obergrenze von 24 Divisionen ein, Wellen eingeschlossen. Vorher im State-Scope die Temp-Variable `aot_spawn_count` setzen:
+
+```
+1105 = {
+	set_temp_variable = { aot_spawn_count = 2 }
+	aot_spawn_titan_packs = yes
+}
+```
+
+`aot_breach_wall_maria` verlegt die Titanen danach selbst vor Wall Rose.
 
 ## Start-Mali von Paradis abbauen
 

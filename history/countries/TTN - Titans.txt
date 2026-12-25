@@ -1,4 +1,4 @@
-# Enemy only. Divisions, spawns and AI follow with #21.
+# Enemy only. War, divisions and the national spirit come from aot_init_titans at startup.
 # Southern Wilds, the coast south of Shiganshina
 capital = 1110
 oob = "aot_titans_1936"
