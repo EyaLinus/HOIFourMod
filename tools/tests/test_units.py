@@ -1,4 +1,5 @@
 """Prüft die Werte der Einheiten, auf die sich Tuning (#19) und Wellen (#24) verlassen."""
+import re
 import sys
 import unittest
 from collections import Counter
@@ -68,6 +69,11 @@ class UnitsTest(unittest.TestCase):
         for unit in load(UNITS / "aot_titans.txt")[0].value:
             need = children(unit)["need"].value
             self.assertEqual([number(unit, "manpower")], [float(n.value) for n in need], unit.key)
+
+    def test_spawn_effects_use_existing_templates(self):
+        text = (ROOT / "common/scripted_effects/aot_titan_effects.txt").read_text(encoding="utf-8-sig")
+        used = set(re.findall(r'division_template = \\?"([^"\\]+)', text))
+        self.assertEqual(used, set(self.titan_templates))
 
     def test_wave_templates_differ_from_the_standing_one(self):
         layouts = Counter(tuple(sorted(t)) for t in self.titan_templates.values())

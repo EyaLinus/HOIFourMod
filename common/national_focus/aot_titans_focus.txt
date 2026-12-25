@@ -1,0 +1,11 @@
+# Titans have no plans. Without its own tree TTN would work through vanilla's generic one.
+focus_tree = {
+	id = aot_ttn_empty_tree
+	country = {
+		factor = 0
+		modifier = {
+			add = 100
+			original_tag = TTN
+		}
+	}
+}

@@ -1,0 +1,259 @@
+# The nameless enemy Titans (TTN). Numbers are the start values of #21.
+
+# Scope: country (TTN), once from on_startup. War, supply of Titans and the starting positions.
+aot_init_titans = {
+	if = {
+		limit = {
+			NOT = { has_war_with = PDS }
+		}
+		declare_war_on = {
+			target = PDS
+			type = annex_everything
+		}
+	}
+	# Only after the war has begun: the idea forbids declaring any
+	add_ideas = aot_titan_nature_idea
+
+	# The fixed pool. The Titans get no manpower from anywhere else that matters
+	add_manpower = 20000
+	aot_set_titan_target = yes
+
+	# 12 Titan Hordes, half of them in the south
+	1108 = {
+		set_temp_variable = { aot_spawn_count = 2 }
+		aot_spawn_titan_hordes = yes
+	}
+	1109 = {
+		set_temp_variable = { aot_spawn_count = 2 }
+		aot_spawn_titan_hordes = yes
+	}
+	1111 = {
+		set_temp_variable = { aot_spawn_count = 2 }
+		aot_spawn_titan_hordes = yes
+	}
+	1110 = {
+		set_temp_variable = { aot_spawn_count = 6 }
+		aot_spawn_titan_hordes = yes
+	}
+}
+
+# Scope: country (TTN). How many standing divisions the Titans keep, waves not included.
+aot_set_titan_target = {
+	set_variable = { aot_titan_target = 12 }
+	if = {
+		limit = { date > 1936.12.31 }
+		set_variable = { aot_titan_target = 14 }
+	}
+}
+
+##### Spawning #####
+
+# Create Titans only with these effects, they keep the cap of 24 divisions including waves.
+# Scope: state controlled by TTN. Set the temp variable aot_spawn_count first. Spawns fewer
+# or none when the cap is reached.
+aot_spawn_titan_hordes = {
+	aot_limit_titan_spawn = yes
+	while_loop_effect = {
+		limit = { check_variable = { aot_spawn_count > 0 } }
+		subtract_from_temp_variable = { aot_spawn_count = 1 }
+		create_unit = {
+			division = "division_template = \"Titan Horde\" start_experience_factor = 0.3 start_equipment_factor = 1.0"
+			owner = TTN
+		}
+	}
+}
+
+# The other four are for waves only
+aot_spawn_titan_packs = {
+	aot_limit_titan_spawn = yes
+	while_loop_effect = {
+		limit = { check_variable = { aot_spawn_count > 0 } }
+		subtract_from_temp_variable = { aot_spawn_count = 1 }
+		create_unit = {
+			division = "division_template = \"Titan Pack\" start_experience_factor = 0.3 start_equipment_factor = 1.0"
+			owner = TTN
+		}
+	}
+}
+
+aot_spawn_charging_hordes = {
+	aot_limit_titan_spawn = yes
+	while_loop_effect = {
+		limit = { check_variable = { aot_spawn_count > 0 } }
+		subtract_from_temp_variable = { aot_spawn_count = 1 }
+		create_unit = {
+			division = "division_template = \"Charging Horde\" start_experience_factor = 0.3 start_equipment_factor = 1.0"
+			owner = TTN
+		}
+	}
+}
+
+aot_spawn_heavy_packs = {
+	aot_limit_titan_spawn = yes
+	while_loop_effect = {
+		limit = { check_variable = { aot_spawn_count > 0 } }
+		subtract_from_temp_variable = { aot_spawn_count = 1 }
+		create_unit = {
+			division = "division_template = \"Heavy Pack\" start_experience_factor = 0.3 start_equipment_factor = 1.0"
+			owner = TTN
+		}
+	}
+}
+
+aot_spawn_abnormal_packs = {
+	aot_limit_titan_spawn = yes
+	while_loop_effect = {
+		limit = { check_variable = { aot_spawn_count > 0 } }
+		subtract_from_temp_variable = { aot_spawn_count = 1 }
+		create_unit = {
+			division = "division_template = \"Abnormal Pack\" start_experience_factor = 0.3 start_equipment_factor = 1.0"
+			owner = TTN
+		}
+	}
+}
+
+# Internal, scope: state. Lowers aot_spawn_count to what the cap leaves.
+aot_limit_titan_spawn = {
+	set_temp_variable = { aot_spawn_room = 24 }
+	subtract_from_temp_variable = { aot_spawn_room = TTN.num_divisions }
+	if = {
+		limit = { check_variable = { aot_spawn_count > aot_spawn_room } }
+		set_temp_variable = { aot_spawn_count = aot_spawn_room }
+	}
+	if = {
+		limit = {
+			NOT = { is_controlled_by = TTN }
+		}
+		set_temp_variable = { aot_spawn_count = 0 }
+		log = "aot: no Titans spawned, TTN does not control the state"
+	}
+}
+
+##### Replacements #####
+
+# Scope: country (TTN), monthly
+aot_titans_monthly = {
+	aot_set_titan_target = yes
+
+	# One Titan is one piece of equipment. The stockpile is emptied before the ration comes
+	# in, otherwise the AI could train divisions from years of saved-up Titans.
+	if = {
+		limit = { date < 1937.1.1 }
+		set_temp_variable = { aot_ration_small = 60 }
+		set_temp_variable = { aot_ration_large = 5 }
+		set_temp_variable = { aot_ration_abnormal = 5 }
+	}
+	else = {
+		set_temp_variable = { aot_ration_small = 100 }
+		set_temp_variable = { aot_ration_large = 15 }
+		set_temp_variable = { aot_ration_abnormal = 10 }
+	}
+	add_equipment_to_stockpile = {
+		type = aot_small_titan_equipment_1
+		amount = -100000
+		producer = TTN
+	}
+	add_equipment_to_stockpile = {
+		type = aot_small_titan_equipment_1
+		amount = aot_ration_small
+		producer = TTN
+	}
+	add_equipment_to_stockpile = {
+		type = aot_large_titan_equipment_1
+		amount = -100000
+		producer = TTN
+	}
+	add_equipment_to_stockpile = {
+		type = aot_large_titan_equipment_1
+		amount = aot_ration_large
+		producer = TTN
+	}
+	add_equipment_to_stockpile = {
+		type = aot_abnormal_equipment_1
+		amount = -100000
+		producer = TTN
+	}
+	add_equipment_to_stockpile = {
+		type = aot_abnormal_equipment_1
+		amount = aot_ration_abnormal
+		producer = TTN
+	}
+
+	# One new Horde in the south. Not during a wave, its divisions would count as standing ones
+	if = {
+		limit = {
+			aot_titan_wave_active = no
+			check_variable = { num_divisions < aot_titan_target }
+		}
+		set_temp_variable = { aot_spawn_count = 1 }
+		if = {
+			limit = {
+				1105 = { is_controlled_by = TTN }
+			}
+			1105 = { aot_spawn_titan_hordes = yes }
+		}
+		else = {
+			1110 = { aot_spawn_titan_hordes = yes }
+		}
+	}
+}
+
+##### Movement and waves #####
+
+# Scope: any. Called by aot_breach_wall_maria: the Hordes move up to Wall Rose,
+# two to each side and the rest in the south.
+aot_station_titans_at_rose = {
+	1107 = {
+		teleport_armies = {
+			to_state = 1103
+			limit = { tag = TTN }
+		}
+	}
+	1108 = {
+		teleport_armies = {
+			to_state = 1103
+			limit = { tag = TTN }
+		}
+	}
+	1109 = {
+		teleport_armies = {
+			to_state = 1104
+			limit = { tag = TTN }
+		}
+	}
+	1110 = {
+		teleport_armies = {
+			to_state = 1105
+			limit = { tag = TTN }
+		}
+	}
+	1111 = {
+		teleport_armies = {
+			to_state = 1106
+			limit = { tag = TTN }
+		}
+	}
+}
+
+# Scope: country (TTN). Ends the attack: survivors become standing Hordes until the target is
+# reached, the rest disappears.
+aot_end_titan_wave = {
+	clr_country_flag = aot_titan_wave_utopia
+	clr_country_flag = aot_titan_wave_karanes
+	clr_country_flag = aot_titan_wave_trost
+	clr_country_flag = aot_titan_wave_krolva
+	aot_set_titan_target = yes
+
+	every_country_division = {
+		change_division_template = {
+			division_template = "Titan Horde"
+		}
+	}
+	set_temp_variable = { aot_surplus = num_divisions }
+	subtract_from_temp_variable = { aot_surplus = aot_titan_target }
+	while_loop_effect = {
+		limit = { check_variable = { aot_surplus > 0 } }
+		subtract_from_temp_variable = { aot_surplus = 1 }
+		random_country_division = { destroy_unit = yes }
+	}
+}

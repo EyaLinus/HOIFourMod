@@ -1,0 +1,39 @@
+ideas = {
+	country = {
+		# TTN only, added by aot_init_titans
+		aot_titan_nature_idea = {
+			picture = generic_manpower_bonus
+
+			allowed = { always = no }
+			allowed_civil_war = { always = no }
+			removal_cost = -1
+
+			rule = {
+				can_not_declare_war = yes
+				can_create_factions = no
+				can_join_factions = no
+				can_send_volunteers = no
+				can_guarantee_other_ideologies = no
+				can_boost_other_ideologies = no
+				can_force_government = no
+				can_puppet = no
+				can_access_market = no
+			}
+
+			modifier = {
+				# Titans need no supply. Tested in #5 with these values
+				out_of_supply_factor = -1
+				attrition = -1
+				no_supply_grace = 720
+				supply_consumption_factor = -0.99
+
+				# No laws, decisions or research
+				political_power_factor = -1.1
+				research_speed_factor = -1
+
+				# Occupied land needs no garrison, it would eat up the manpower pool
+				required_garrison_factor = -1
+			}
+		}
+	}
+}
