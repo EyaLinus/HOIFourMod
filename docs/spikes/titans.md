@@ -1,6 +1,6 @@
 # Spike: Titanen-Tag, Mauern und Bonus gegen einen Tag (#5)
 
-Ergebnis von 19 automatischen Testläufen in HoI4 1.20.2.1, dazu ein kurzer Vorlauf. Der Testmod war getrennt vom Mod: Karten-Prototyp mit einem Mauerring und vier Toren, zwei Test-Länder, Vanilla-Infanterie als Titanen. Beide Seiten steuerte die KI. Gemessen wurde über tägliche Einträge in `game.log`.
+Ergebnis von 20 automatischen Testläufen in HoI4 1.20.2.1, dazu ein kurzer Vorlauf. Der Testmod war getrennt vom Mod: Karten-Prototyp mit einem Mauerring und vier Toren, zwei Test-Länder, Vanilla-Infanterie als Titanen. Beide Seiten steuerte die KI. Gemessen wurde über tägliche Einträge in `game.log`.
 
 Die meisten Aussagen stützen sich auf einen oder zwei Läufe. Kämpfe hat niemand mit eigenen Augen gesehen, auch der Kampf-Tooltip ist nicht geprüft.
 
@@ -62,7 +62,9 @@ Die Ostwelle in Lauf 2 ist nicht auswertbar, weil dort Menschen außerhalb der M
 - Teleportieren beendet sie, leert aber die Front. Die KI der Menschen verließ daraufhin die Mauer und besetzte eine Provinz, obwohl sie dieselbe passive Strategie hatte.
 - **Nachtrag aus #18:** `delete_units` löscht die Divisionen einer Vorlage zuverlässig, wenn sie anders aufgebaut ist. Dafür reicht eine andere Anordnung derselben Bataillone. Getestet mit fünf Titanen-Vorlagen außerhalb von Kämpfen (ein Lauf).
 - `damage_units` mit `org_damage = 0.95` hat in einem Lauf eine Welle beendet, danach blieb es 60 Tage ruhig.
-- `delete_units` mit der Vorlage der Welle löschte nichts. Im Spielstand fehlte die Vorlage. Vermutlich legt das Spiel gleich aufgebaute Vorlagen zusammen. Die Wellen-Vorlage braucht also einen anderen Aufbau als die stehenden Divisionen, oder `create_unit` bekommt eine `id` für `delete_unit`. **Beides ist nicht getestet.**
+- `delete_units` mit der Vorlage der Welle löschte in zwei Läufen nichts. Im ersten waren Wellen- und Standard-Vorlage gleich aufgebaut, und im Spielstand fehlte die Wellen-Vorlage. Vermutlich legt das Spiel gleiche Vorlagen zusammen.
+- Im zweiten Lauf hatte die Welle eine eigene Vorlage mit 7 statt 8 Bataillonen. 44 Tage nach dem Erzeugen wurde gelöscht, wieder ohne Wirkung: Im Spielstand standen alle vier Wellen-Divisionen auf der Standard-Vorlage. Vermutlich hat die KI sie umgestellt, denn die Vorlagen waren nicht gesperrt. Die Kämpfe am Tor liefen bis zum Ende des Laufs 36 Tage weiter.
+- Die Vorlagen des Mods sind mit `is_locked = yes` gesperrt. **Ob das die Umstellung verhindert, ist nicht getestet.** Alternative: `create_unit` mit einer `id` und `delete_unit` mit derselben `id`, ebenfalls ungetestet.
 
 ## Bonus gegen einen Tag
 
@@ -87,7 +89,7 @@ Je 60 Tage Großangriff der Titanen auf vier Tore. Verluste an Tag 60:
 ## Mauern
 
 - In drei Angriffsläufen fiel jede innere Provinz erst, nachdem eine angrenzende Provinz schon in der Hand der Titanen war. Nichts übersprang die Mauer.
-- In 14 Läufen mit täglicher Zählung stand nie eine Division in einem Mauer-State.
+- In 14 der Läufe mit täglicher Zählung stand nie eine Division in einem Mauer-State.
 - Die Kontrolle über Mauerprovinzen wechselt mit den Nachbarprovinzen. Scripts dürfen daraus keinen Durchbruch ableiten.
 - `error.log` meldete nichts zu den Mauer- und Tor-States.
 - Für `impassable` fand sich kein Effekt, der es im laufenden Spiel ändert. Ein Durchbruch läuft deshalb immer über das Tor.
@@ -127,7 +129,7 @@ Eine Titanen-Division startete am Südhafen, die Menschen hatten keine Truppen. 
 |---|---|
 | #18 | Keine Kampfwerte auf `targeted_modifier` für verteidigende Einheiten aufbauen. Wellen-Vorlagen anders aufbauen als stehende |
 | #21 | Passive Strategie wie oben, leeres Ausrüstungslager oder Obergrenze, Frieden nach Kapitulation verhindern |
-| #24 | Einheiten mit der Vorwarnung anfordern und erzeugen, Welle aktiv beenden. Erster Test: Löschen mit eigener Vorlage oder `id` |
+| #24 | Einheiten mit der Vorwarnung anfordern und erzeugen, Welle aktiv beenden. Erster Test: Löschen nach mehreren Wochen, mit gesperrter Vorlage oder `id` |
 | MVP-41 | Bonus gegen den Titanen-Tag gilt nur für Angriffe. Für die Verteidigung den Malus auf TTN verwenden |
 
 ## Werkzeuge
