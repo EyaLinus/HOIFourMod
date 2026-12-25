@@ -1,0 +1,9 @@
+aot_walls_category = {
+	icon = GFX_decision_category_generic_fortification
+
+	allowed = { original_tag = PDS }
+
+	priority = 110
+	# Shows the integrity even when nothing can be repaired
+	visible_when_empty = yes
+}

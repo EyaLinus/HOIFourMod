@@ -31,7 +31,7 @@ Muster: ein Namespace je Thema, Datei `events/<namespace>_events.txt`. „geplan
 |---|---|---|---|
 | aot_example | Beispiel, vor Release löschen | #1 | vorhanden |
 | aot_debug | Debug-Events, nur per Konsole | #4 | vorhanden |
-| aot_walls | Mauern: Durchbruch, Reparatur | #22 | geplant |
+| aot_walls | Mauern: Durchbruch, Reparatur | #22 | vorhanden |
 | aot_waves | Titanen-Wellen: Warnung, Beginn, Ende | #24 | geplant |
 | aot_cadets | Kadettenkorps: Abschlüsse, Warnungen | #32 | vorhanden |
 | aot_shiganshina | Fall von Shiganshina | #23 | geplant |

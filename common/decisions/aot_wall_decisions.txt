@@ -1,0 +1,118 @@
+aot_walls_category = {
+	aot_repair_maria = {
+		icon = GFX_decision_generic_construction
+
+		visible = {
+			NOT = { has_global_flag = aot_maria_fallen }
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = aot_wall_damaged_tt
+				check_variable = { aot_wall_maria < 100 }
+			}
+			has_manpower > 4999
+		}
+
+		cost = 50
+		days_remove = 30
+		fire_only_once = no
+		cancel_trigger = { has_global_flag = aot_maria_fallen }
+
+		complete_effect = {
+			add_manpower = -5000
+		}
+		remove_effect = {
+			custom_effect_tooltip = aot_wall_repair_tt
+			hidden_effect = {
+				set_temp_variable = { aot_wall_repair = 15 }
+				aot_repair_wall_maria = yes
+			}
+		}
+
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0
+				check_variable = { aot_wall_maria > 70 }
+			}
+		}
+	}
+
+	aot_repair_rose = {
+		icon = GFX_decision_generic_construction
+
+		visible = {
+			NOT = { has_global_flag = aot_rose_fallen }
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = aot_wall_damaged_tt
+				check_variable = { aot_wall_rose < 100 }
+			}
+			has_manpower > 4999
+		}
+
+		cost = 50
+		days_remove = 30
+		fire_only_once = no
+		cancel_trigger = { has_global_flag = aot_rose_fallen }
+
+		complete_effect = {
+			add_manpower = -5000
+		}
+		remove_effect = {
+			custom_effect_tooltip = aot_wall_repair_tt
+			hidden_effect = {
+				set_temp_variable = { aot_wall_repair = 15 }
+				aot_repair_wall_rose = yes
+			}
+		}
+
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0
+				check_variable = { aot_wall_rose > 70 }
+			}
+		}
+	}
+
+	aot_repair_sina = {
+		icon = GFX_decision_generic_construction
+
+		visible = {
+			NOT = { has_global_flag = aot_sina_fallen }
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = aot_wall_damaged_tt
+				check_variable = { aot_wall_sina < 100 }
+			}
+			has_manpower > 4999
+		}
+
+		cost = 50
+		days_remove = 30
+		fire_only_once = no
+		cancel_trigger = { has_global_flag = aot_sina_fallen }
+
+		complete_effect = {
+			add_manpower = -5000
+		}
+		remove_effect = {
+			custom_effect_tooltip = aot_wall_repair_tt
+			hidden_effect = {
+				set_temp_variable = { aot_wall_repair = 15 }
+				aot_repair_wall_sina = yes
+			}
+		}
+
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0
+				check_variable = { aot_wall_sina > 70 }
+			}
+		}
+	}
+}
