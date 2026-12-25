@@ -1,0 +1,2 @@
+# Overrides the vanilla file of the same name: its three decisions rename Ulanbaatar and
+# reorganize Manchuria for whoever owns the land. See docs/OVERRIDES.md.
