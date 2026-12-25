@@ -21,6 +21,7 @@ Hier steht jede Variable und jedes Flag, das mehr als ein Feature liest oder sch
 | `aot_inf_nobility` | PDS | 0–100 | 25 | Einfluss des Adels | #32 | angelegt |
 | `aot_cadet_contingents` | PDS | 0–3, ganzzahlig | 0 | Noch nicht vergebene Kontingente des laufenden Abschlusses | #32 | angelegt |
 | `aot_cadet_pool` | PDS | 0–18, ganzzahlig | 0 | Einfluss, der auf die offenen Kontingente wartet | #32 | angelegt |
+| `aot_tuning_points` | PDS | 0–5, ganzzahlig | 1 | Punkte für das Tuning der ODM-Ausrüstung insgesamt, auch die vergebenen. Nur über `aot_give_tuning_point` erhöhen | #19, MVP-59 | angelegt |
 
 Startwerte der Mauern und des Wissens sind Platzhalter. Die Einfluss-Werte kommen aus #32 und sind im Spiel ungetestet.
 

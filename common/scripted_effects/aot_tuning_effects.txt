@@ -1,0 +1,245 @@
+# Tuning of the ODM gear (#19). Steps 1-5 per slider: -25 %, 0 %, +10 %, +20 %, +30 %.
+# Every step costs one point, step 2 is neutral. aot_tuning_free is derived, never set it directly.
+
+# Scope: country (PDS). Start values, called by aot_init_shared_state.
+aot_init_tuning = {
+	set_variable = { aot_tuning_points = 1 }
+	aot_reset_tuning = yes
+}
+
+# Scope: country (PDS). Call from technologies, focuses and events. The limit is 5 points,
+# see docs/tuning.md. Calling it at the limit does nothing.
+aot_give_tuning_point = {
+	custom_effect_tooltip = aot_give_tuning_point_tt
+	hidden_effect = {
+		add_to_variable = { aot_tuning_points = 1 }
+		clamp_variable = {
+			var = aot_tuning_points
+			min = 0
+			max = 5
+		}
+		aot_update_tuning_free = yes
+	}
+}
+
+# Scope: country (PDS). All sliders back to neutral.
+aot_reset_tuning = {
+	set_variable = { aot_tune_blades = 2 }
+	set_variable = { aot_tune_nape = 2 }
+	set_variable = { aot_tune_gas = 2 }
+	set_variable = { aot_tune_formation = 2 }
+	aot_apply_tune_blades = yes
+	aot_apply_tune_nape = yes
+	aot_apply_tune_gas = yes
+	aot_apply_tune_formation = yes
+}
+
+# Internal. Points not spent yet: total minus the steps above neutral (4 sliders x 2 = 8).
+aot_update_tuning_free = {
+	set_variable = { aot_tuning_free = aot_tuning_points }
+	add_to_variable = { aot_tuning_free = 8 }
+	subtract_from_variable = { aot_tuning_free = aot_tune_blades }
+	subtract_from_variable = { aot_tuning_free = aot_tune_nape }
+	subtract_from_variable = { aot_tuning_free = aot_tune_gas }
+	subtract_from_variable = { aot_tuning_free = aot_tune_formation }
+}
+
+##### blades #####
+
+# Scope: country (PDS). One step up, only with a free point.
+aot_raise_tune_blades = {
+	if = {
+		limit = {
+			check_variable = { aot_tuning_free > 0 }
+			check_variable = { aot_tune_blades < 5 }
+		}
+		add_to_variable = { aot_tune_blades = 1 }
+		aot_apply_tune_blades = yes
+	}
+}
+
+# Scope: country (PDS). One step down, gives the point back.
+aot_lower_tune_blades = {
+	if = {
+		limit = { check_variable = { aot_tune_blades > 1 } }
+		subtract_from_variable = { aot_tune_blades = 1 }
+		aot_apply_tune_blades = yes
+	}
+}
+
+# Internal. Swaps the idea to the current step.
+aot_apply_tune_blades = {
+	remove_ideas = {
+		aot_tune_blades_1_idea
+		aot_tune_blades_3_idea
+		aot_tune_blades_4_idea
+		aot_tune_blades_5_idea
+	}
+	if = {
+		limit = { check_variable = { aot_tune_blades = 1 } }
+		add_ideas = aot_tune_blades_1_idea
+	}
+	else_if = {
+		limit = { check_variable = { aot_tune_blades = 3 } }
+		add_ideas = aot_tune_blades_3_idea
+	}
+	else_if = {
+		limit = { check_variable = { aot_tune_blades = 4 } }
+		add_ideas = aot_tune_blades_4_idea
+	}
+	else_if = {
+		limit = { check_variable = { aot_tune_blades = 5 } }
+		add_ideas = aot_tune_blades_5_idea
+	}
+	aot_update_tuning_free = yes
+}
+
+##### nape #####
+
+# Scope: country (PDS). One step up, only with a free point.
+aot_raise_tune_nape = {
+	if = {
+		limit = {
+			check_variable = { aot_tuning_free > 0 }
+			check_variable = { aot_tune_nape < 5 }
+		}
+		add_to_variable = { aot_tune_nape = 1 }
+		aot_apply_tune_nape = yes
+	}
+}
+
+# Scope: country (PDS). One step down, gives the point back.
+aot_lower_tune_nape = {
+	if = {
+		limit = { check_variable = { aot_tune_nape > 1 } }
+		subtract_from_variable = { aot_tune_nape = 1 }
+		aot_apply_tune_nape = yes
+	}
+}
+
+# Internal. Swaps the idea to the current step.
+aot_apply_tune_nape = {
+	remove_ideas = {
+		aot_tune_nape_1_idea
+		aot_tune_nape_3_idea
+		aot_tune_nape_4_idea
+		aot_tune_nape_5_idea
+	}
+	if = {
+		limit = { check_variable = { aot_tune_nape = 1 } }
+		add_ideas = aot_tune_nape_1_idea
+	}
+	else_if = {
+		limit = { check_variable = { aot_tune_nape = 3 } }
+		add_ideas = aot_tune_nape_3_idea
+	}
+	else_if = {
+		limit = { check_variable = { aot_tune_nape = 4 } }
+		add_ideas = aot_tune_nape_4_idea
+	}
+	else_if = {
+		limit = { check_variable = { aot_tune_nape = 5 } }
+		add_ideas = aot_tune_nape_5_idea
+	}
+	aot_update_tuning_free = yes
+}
+
+##### gas #####
+
+# Scope: country (PDS). One step up, only with a free point.
+aot_raise_tune_gas = {
+	if = {
+		limit = {
+			check_variable = { aot_tuning_free > 0 }
+			check_variable = { aot_tune_gas < 5 }
+		}
+		add_to_variable = { aot_tune_gas = 1 }
+		aot_apply_tune_gas = yes
+	}
+}
+
+# Scope: country (PDS). One step down, gives the point back.
+aot_lower_tune_gas = {
+	if = {
+		limit = { check_variable = { aot_tune_gas > 1 } }
+		subtract_from_variable = { aot_tune_gas = 1 }
+		aot_apply_tune_gas = yes
+	}
+}
+
+# Internal. Swaps the idea to the current step.
+aot_apply_tune_gas = {
+	remove_ideas = {
+		aot_tune_gas_1_idea
+		aot_tune_gas_3_idea
+		aot_tune_gas_4_idea
+		aot_tune_gas_5_idea
+	}
+	if = {
+		limit = { check_variable = { aot_tune_gas = 1 } }
+		add_ideas = aot_tune_gas_1_idea
+	}
+	else_if = {
+		limit = { check_variable = { aot_tune_gas = 3 } }
+		add_ideas = aot_tune_gas_3_idea
+	}
+	else_if = {
+		limit = { check_variable = { aot_tune_gas = 4 } }
+		add_ideas = aot_tune_gas_4_idea
+	}
+	else_if = {
+		limit = { check_variable = { aot_tune_gas = 5 } }
+		add_ideas = aot_tune_gas_5_idea
+	}
+	aot_update_tuning_free = yes
+}
+
+##### formation #####
+
+# Scope: country (PDS). One step up, only with a free point.
+aot_raise_tune_formation = {
+	if = {
+		limit = {
+			check_variable = { aot_tuning_free > 0 }
+			check_variable = { aot_tune_formation < 5 }
+		}
+		add_to_variable = { aot_tune_formation = 1 }
+		aot_apply_tune_formation = yes
+	}
+}
+
+# Scope: country (PDS). One step down, gives the point back.
+aot_lower_tune_formation = {
+	if = {
+		limit = { check_variable = { aot_tune_formation > 1 } }
+		subtract_from_variable = { aot_tune_formation = 1 }
+		aot_apply_tune_formation = yes
+	}
+}
+
+# Internal. Swaps the idea to the current step.
+aot_apply_tune_formation = {
+	remove_ideas = {
+		aot_tune_formation_1_idea
+		aot_tune_formation_3_idea
+		aot_tune_formation_4_idea
+		aot_tune_formation_5_idea
+	}
+	if = {
+		limit = { check_variable = { aot_tune_formation = 1 } }
+		add_ideas = aot_tune_formation_1_idea
+	}
+	else_if = {
+		limit = { check_variable = { aot_tune_formation = 3 } }
+		add_ideas = aot_tune_formation_3_idea
+	}
+	else_if = {
+		limit = { check_variable = { aot_tune_formation = 4 } }
+		add_ideas = aot_tune_formation_4_idea
+	}
+	else_if = {
+		limit = { check_variable = { aot_tune_formation = 5 } }
+		add_ideas = aot_tune_formation_5_idea
+	}
+	aot_update_tuning_free = yes
+}

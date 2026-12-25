@@ -1,0 +1,294 @@
+guiTypes = {
+
+	# Opens and closes the panel, sits above the years of the infantry tab
+	containerWindowType = {
+		name = "aot_tuning_button_window"
+		position = { x = 30 y = 8 }
+		size = { width = 261 height = 34 }
+
+		buttonType = {
+			name = "aot_tuning_open"
+			position = { x = 0 y = 0 }
+			quadTextureSprite = "GFX_button_261x34"
+			buttonText = "aot_tuning_open_text"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "aot_tuning_open_tt"
+			clicksound = click_default
+		}
+	}
+
+	containerWindowType = {
+		name = "aot_tuning_panel_window"
+		position = { x = 30 y = 48 }
+		size = { width = 480 height = 322 }
+
+		background = {
+			name = "Background"
+			quadTextureSprite = "GFX_tiled_window_1b_border"
+		}
+
+		instantTextBoxType = {
+			name = "aot_tuning_title"
+			position = { x = 24 y = 18 }
+			font = "hoi_24header"
+			text = "aot_tuning_title_text"
+			maxWidth = 280
+			maxHeight = 22
+			format = left
+		}
+		instantTextBoxType = {
+			name = "aot_tuning_points_label"
+			position = { x = 24 y = 48 }
+			font = "hoi_18mbs"
+			text = "aot_tuning_points_text"
+			maxWidth = 420
+			maxHeight = 22
+			format = left
+			pdx_tooltip = "aot_tuning_points_tt"
+		}
+		buttonType = {
+			name = "aot_tuning_close"
+			position = { x = 430 y = 14 }
+			quadTextureSprite = "GFX_closebutton"
+			clicksound = click_close
+		}
+
+		# blades
+		iconType = {
+			name = "aot_tune_blades_icon"
+			spriteType = "GFX_aot_tune_blades"
+			position = { x = 22 y = 84 }
+			pdx_tooltip = "aot_tune_blades_tt"
+		}
+		instantTextBoxType = {
+			name = "aot_tune_blades_name"
+			position = { x = 64 y = 84 }
+			font = "hoi_18mbs"
+			text = "aot_tune_blades"
+			maxWidth = 170
+			maxHeight = 22
+			format = left
+			pdx_tooltip = "aot_tune_blades_tt"
+		}
+		instantTextBoxType = {
+			name = "aot_tune_blades_stat"
+			position = { x = 64 y = 103 }
+			font = "hoi_16mbs"
+			text = "aot_tune_blades_stat_text"
+			maxWidth = 170
+			maxHeight = 22
+			format = left
+			pdx_tooltip = "aot_tune_blades_tt"
+		}
+		buttonType = {
+			name = "aot_tune_blades_down"
+			position = { x = 238 y = 88 }
+			quadTextureSprite = "GFX_aot_tune_minus"
+			pdx_tooltip = "aot_tune_down_tt"
+			clicksound = click_default
+		}
+		iconType = {
+			name = "aot_tune_blades_bar"
+			spriteType = "GFX_aot_tune_bar"
+			position = { x = 272 y = 92 }
+			pdx_tooltip = "aot_tune_blades_tt"
+		}
+		buttonType = {
+			name = "aot_tune_blades_up"
+			position = { x = 380 y = 88 }
+			quadTextureSprite = "GFX_aot_tune_plus"
+			pdx_tooltip = "aot_tune_up_tt"
+			clicksound = click_default
+		}
+		instantTextBoxType = {
+			name = "aot_tune_blades_value"
+			position = { x = 412 y = 92 }
+			font = "hoi_18mbs"
+			text = "aot_tune_blades_value_text"
+			maxWidth = 50
+			maxHeight = 22
+			format = right
+		}
+
+		# nape
+		iconType = {
+			name = "aot_tune_nape_icon"
+			spriteType = "GFX_aot_tune_nape"
+			position = { x = 22 y = 130 }
+			pdx_tooltip = "aot_tune_nape_tt"
+		}
+		instantTextBoxType = {
+			name = "aot_tune_nape_name"
+			position = { x = 64 y = 130 }
+			font = "hoi_18mbs"
+			text = "aot_tune_nape"
+			maxWidth = 170
+			maxHeight = 22
+			format = left
+			pdx_tooltip = "aot_tune_nape_tt"
+		}
+		instantTextBoxType = {
+			name = "aot_tune_nape_stat"
+			position = { x = 64 y = 149 }
+			font = "hoi_16mbs"
+			text = "aot_tune_nape_stat_text"
+			maxWidth = 170
+			maxHeight = 22
+			format = left
+			pdx_tooltip = "aot_tune_nape_tt"
+		}
+		buttonType = {
+			name = "aot_tune_nape_down"
+			position = { x = 238 y = 134 }
+			quadTextureSprite = "GFX_aot_tune_minus"
+			pdx_tooltip = "aot_tune_down_tt"
+			clicksound = click_default
+		}
+		iconType = {
+			name = "aot_tune_nape_bar"
+			spriteType = "GFX_aot_tune_bar"
+			position = { x = 272 y = 138 }
+			pdx_tooltip = "aot_tune_nape_tt"
+		}
+		buttonType = {
+			name = "aot_tune_nape_up"
+			position = { x = 380 y = 134 }
+			quadTextureSprite = "GFX_aot_tune_plus"
+			pdx_tooltip = "aot_tune_up_tt"
+			clicksound = click_default
+		}
+		instantTextBoxType = {
+			name = "aot_tune_nape_value"
+			position = { x = 412 y = 138 }
+			font = "hoi_18mbs"
+			text = "aot_tune_nape_value_text"
+			maxWidth = 50
+			maxHeight = 22
+			format = right
+		}
+
+		# gas
+		iconType = {
+			name = "aot_tune_gas_icon"
+			spriteType = "GFX_aot_tune_gas"
+			position = { x = 22 y = 176 }
+			pdx_tooltip = "aot_tune_gas_tt"
+		}
+		instantTextBoxType = {
+			name = "aot_tune_gas_name"
+			position = { x = 64 y = 176 }
+			font = "hoi_18mbs"
+			text = "aot_tune_gas"
+			maxWidth = 170
+			maxHeight = 22
+			format = left
+			pdx_tooltip = "aot_tune_gas_tt"
+		}
+		instantTextBoxType = {
+			name = "aot_tune_gas_stat"
+			position = { x = 64 y = 195 }
+			font = "hoi_16mbs"
+			text = "aot_tune_gas_stat_text"
+			maxWidth = 170
+			maxHeight = 22
+			format = left
+			pdx_tooltip = "aot_tune_gas_tt"
+		}
+		buttonType = {
+			name = "aot_tune_gas_down"
+			position = { x = 238 y = 180 }
+			quadTextureSprite = "GFX_aot_tune_minus"
+			pdx_tooltip = "aot_tune_down_tt"
+			clicksound = click_default
+		}
+		iconType = {
+			name = "aot_tune_gas_bar"
+			spriteType = "GFX_aot_tune_bar"
+			position = { x = 272 y = 184 }
+			pdx_tooltip = "aot_tune_gas_tt"
+		}
+		buttonType = {
+			name = "aot_tune_gas_up"
+			position = { x = 380 y = 180 }
+			quadTextureSprite = "GFX_aot_tune_plus"
+			pdx_tooltip = "aot_tune_up_tt"
+			clicksound = click_default
+		}
+		instantTextBoxType = {
+			name = "aot_tune_gas_value"
+			position = { x = 412 y = 184 }
+			font = "hoi_18mbs"
+			text = "aot_tune_gas_value_text"
+			maxWidth = 50
+			maxHeight = 22
+			format = right
+		}
+
+		# formation
+		iconType = {
+			name = "aot_tune_formation_icon"
+			spriteType = "GFX_aot_tune_formation"
+			position = { x = 22 y = 222 }
+			pdx_tooltip = "aot_tune_formation_tt"
+		}
+		instantTextBoxType = {
+			name = "aot_tune_formation_name"
+			position = { x = 64 y = 222 }
+			font = "hoi_18mbs"
+			text = "aot_tune_formation"
+			maxWidth = 170
+			maxHeight = 22
+			format = left
+			pdx_tooltip = "aot_tune_formation_tt"
+		}
+		instantTextBoxType = {
+			name = "aot_tune_formation_stat"
+			position = { x = 64 y = 241 }
+			font = "hoi_16mbs"
+			text = "aot_tune_formation_stat_text"
+			maxWidth = 170
+			maxHeight = 22
+			format = left
+			pdx_tooltip = "aot_tune_formation_tt"
+		}
+		buttonType = {
+			name = "aot_tune_formation_down"
+			position = { x = 238 y = 226 }
+			quadTextureSprite = "GFX_aot_tune_minus"
+			pdx_tooltip = "aot_tune_down_tt"
+			clicksound = click_default
+		}
+		iconType = {
+			name = "aot_tune_formation_bar"
+			spriteType = "GFX_aot_tune_bar"
+			position = { x = 272 y = 230 }
+			pdx_tooltip = "aot_tune_formation_tt"
+		}
+		buttonType = {
+			name = "aot_tune_formation_up"
+			position = { x = 380 y = 226 }
+			quadTextureSprite = "GFX_aot_tune_plus"
+			pdx_tooltip = "aot_tune_up_tt"
+			clicksound = click_default
+		}
+		instantTextBoxType = {
+			name = "aot_tune_formation_value"
+			position = { x = 412 y = 230 }
+			font = "hoi_18mbs"
+			text = "aot_tune_formation_value_text"
+			maxWidth = 50
+			maxHeight = 22
+			format = right
+		}
+
+		buttonType = {
+			name = "aot_tuning_reset"
+			position = { x = 178 y = 270 }
+			quadTextureSprite = "GFX_button_123x34"
+			buttonText = "aot_tuning_reset_text"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "aot_tuning_reset_tt"
+			clicksound = click_default
+		}
+	}
+}
