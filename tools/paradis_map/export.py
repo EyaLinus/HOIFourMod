@@ -4,8 +4,8 @@
 Baut die Insel mit generate.py, verteilt die Seeprovinzen vor der neuen Küste neu und schreibt
 alle Dateien, die Provinzen und States kennen: provinces.bmp, definition.csv, unitstacks.txt,
 buildings.txt, supply_nodes.txt, railways.txt, Strategic Region, history/states, Namen in EN und
-DE und die Übersicht docs/PARADIS_MAP.md. Heightmap, Terrain- und Flussbilder folgen mit #15.
-Danach dieses Skript noch einmal ausführen, weil die Positionen ihre Höhe aus der Heightmap lesen.
+DE und die Übersicht docs/PARADIS_MAP.md. Höhen, Texturen, Flüsse, Bäume und Farbkarte zeichnet
+graphics.py, bevor die Positionen ihre Höhe aus der neuen Heightmap lesen.
 
 Aufruf: python tools/paradis_map/export.py HOI4_ORDNER [--out MOD_ORDNER]
 Braucht: pip install -r tools/paradis_map/requirements.txt
@@ -23,6 +23,7 @@ from scipy import ndimage as ndi
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import layout  # noqa: E402
+from graphics import Graphics  # noqa: E402
 from generate import FOUR, SEA, STEPS, Generator, MapError, crossings, read_vanilla, smooth_noise  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -121,7 +122,7 @@ class Exporter:
         self.assign_states()
         self.assign_terrain()
         self.find_railways()
-        self.read_heights()
+        self.heights = Graphics(self).run().images["heightmap"].px
 
         self.write_definition()
         self.write_image()
@@ -367,15 +368,6 @@ class Exporter:
             self.railways.append([stops[0]] + [p for a, b in zip(stops, stops[1:]) for p in route(a, b)[1:]])
 
     # -------- 3. Positionen
-    def read_heights(self):
-        path = next(p for p in (self.out / "map/heightmap.bmp", self.map / "heightmap.bmp") if p.exists())
-        raw = path.read_bytes()
-        start, width, height = (int.from_bytes(raw[o:o + 4], "little", signed=True) for o in (10, 18, 22))
-        if raw[:2] != b"BM" or raw[28] != 8 or (height, width) != self.ids.shape:
-            raise MapError(f"{path.name} hat ein unerwartetes Format")
-        stride = (width + 3) // 4 * 4
-        self.heights = np.frombuffer(raw, np.uint8, stride * height, start).reshape(height, stride)[::-1, :width]
-
     def spot(self, x, y, turn):
         """Position im Format der Kartendateien: x, Höhe, y von unten, Drehung."""
         rows, cols = self.ids.shape
