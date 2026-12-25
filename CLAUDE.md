@@ -20,7 +20,8 @@ Lies vor der Arbeit: `CONTRIBUTING.md` (Konventionen) und `docs/PIPELINE.md` (Ab
 7. Fülle im PR den Abschnitt „Spieltest“ aus: was der Maintainer im Spiel konkret prüfen soll (Konsolenbefehle, Tag, Datum).
 8. Nie mergen. Merge macht der Maintainer nach dem Spieltest.
 9. Das Repo ist öffentlich: keine Namen, E-Mails, PC-Pfade oder privaten Links, auch nicht in PR-Texten und Commit-Metadaten.
-10. Keine Spieldateien von Paradox einchecken, außer den in `docs/OVERRIDES.md` begründeten Überschreibungen.
+10. Namen, Jahre und Schreibweisen nur aus `docs/lore.md` nehmen. Fehlt etwas, dort im selben PR ergänzen.
+11. Keine Spieldateien von Paradox einchecken, außer den in `docs/OVERRIDES.md` begründeten Überschreibungen.
 
 ## Nützliche Konsolenbefehle für Testanweisungen
 
