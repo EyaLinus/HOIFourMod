@@ -185,6 +185,40 @@ country_event = {
 
 ##### 20-29 Titan country and spawns (#21) #####
 
+# A wave at Trost and its end
+country_event = {
+	id = aot_debug.20
+	title = aot_debug.20.t
+	desc = aot_debug.20.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+
+	# Close
+	option = {
+		name = aot_debug.20.a
+	}
+	# Works only after Wall Maria has fallen, see aot_debug.30
+	option = {
+		name = aot_debug.20.c
+		trigger = {
+			1105 = { is_controlled_by = TTN }
+		}
+		TTN = { set_country_flag = aot_titan_wave_trost }
+		1105 = {
+			set_temp_variable = { aot_spawn_count = 2 }
+			aot_spawn_titan_packs = yes
+		}
+	}
+	option = {
+		name = aot_debug.20.e
+		TTN = { aot_end_titan_wave = yes }
+	}
+	option = {
+		name = aot_debug.20.f
+		TTN = { aot_titans_monthly = yes }
+	}
+}
+
 ##### 30-39 Walls (#22) #####
 
 # Integrity, breach. Start values: aot_debug.1, but lost rings do not come back

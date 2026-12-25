@@ -201,6 +201,7 @@ aot_breach_wall_maria = {
 		1100 = { add_manpower = 100000 }
 		1101 = { add_manpower = 100000 }
 		1102 = { add_manpower = 100000 }
+		aot_station_titans_at_rose = yes
 		add_to_variable = { aot_refugees = 400 }
 		country_event = {
 			id = aot_walls.1

@@ -1,4 +1,4 @@
-# Templates only, the starting divisions follow with #21.
+# Templates only, the starting divisions come from aot_init_titans.
 # Locked, so that the AI neither edits nor trains them; create_unit still works.
 
 # Standing divisions
