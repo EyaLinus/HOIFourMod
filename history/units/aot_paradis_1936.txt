@@ -178,7 +178,7 @@ instant_effect = {
 			creator = "PDS"
 		}
 		requested_factories = 6
-		efficiency = 0.1
+		efficiency = 10
 	}
 	add_equipment_production = {
 		equipment = {
@@ -186,7 +186,7 @@ instant_effect = {
 			creator = "PDS"
 		}
 		requested_factories = 3
-		efficiency = 0.1
+		efficiency = 10
 	}
 	add_equipment_production = {
 		equipment = {
@@ -194,6 +194,6 @@ instant_effect = {
 			creator = "PDS"
 		}
 		requested_factories = 7
-		efficiency = 0.1
+		efficiency = 10
 	}
 }
