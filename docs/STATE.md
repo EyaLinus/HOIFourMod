@@ -34,7 +34,7 @@ Startwerte der Mauern und des Wissens sind Platzhalter. Die Einfluss-Werte komme
 |---|---|---|---|---|
 | `aot_shared_state_ready` | Country (PDS) | Startwerte wurden gesetzt; verhindert ein zweites Setzen | #4 | angelegt |
 | `aot_maria_fallen` | Global | Wall Maria ist an die Titanen gefallen | #22, #23 | reserviert |
-| `aot_basement_reached` | Global | „The Basement“ ist abgeschlossen; erst danach können Rose und Sina durch Integrität 0 fallen | #22, MVP-41 | reserviert |
+| `aot_basement_reached` | Global | „The Basement“ ist abgeschlossen; erst danach können Rose und Sina durch Integrität 0 fallen. Nur über den Effekt `aot_reach_basement` setzen, er deckt auch Name und Flagge von Marley auf | #8, #22, MVP-41 | angelegt |
 
 ## Gemeinsame Dateien
 

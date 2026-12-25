@@ -1,0 +1,4 @@
+# Reserved in docs/TAGS.md. Must load before zz_dynamic_countries.txt, hence the 01_.
+PDS = "countries/aot_paradis.txt"
+MRL = "countries/aot_marley.txt"
+TTN = "countries/aot_titans.txt"

@@ -12,6 +12,7 @@ Es gibt drei Stufen. Claude-Threads schaffen nur Stufe 1 und 2, Stufe 3 macht de
 
 ```bash
 python tools/check_mod.py              # Mod prüfen
+python tools/paradis_map/validate.py --game HOI4_ORDNER   # Karte prüfen, nur bei Kartenänderungen
 python -m unittest discover -s tools/tests   # Checker selbst testen
 ```
 
@@ -22,6 +23,7 @@ Empfohlen zusätzlich: VS Code mit der Extension **CWTools** (`tboby.cwtools-vsc
 `.github/workflows/validate.yml` läuft bei jedem PR:
 
 - **Mod-Checks** (blockierend): Klammern, Encoding, Lokalisierung, doppelte IDs, Präfixe, fehlende Loc-Keys, erfundene Effekte/Trigger/Modifier/DLC-Namen, `has_dlc` ohne `else`. Grenzen und Fehlalarme: `tools/vanilla/README.md`.
+- **Karte** (blockierend): IDs, Farben, States, Strategic Regions, Mauerringe, Nachschub. Die CI kennt die Vanilla-Dateien nicht und prüft fehlende Zuordnungen deshalb nur auf der Insel. Vor Kartenänderungen zusätzlich lokal mit `--game` laufen lassen.
 - **CWTools** (vorerst nur Hinweise): Scope- und Effekt-Validierung gegen die HoI4-Regeln. Wird blockierend, sobald sich gezeigt hat, dass die Regeln zum aktuellen Patch passen.
 
 ## Stufe 3: Spieltest (lokal)

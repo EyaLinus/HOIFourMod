@@ -1,0 +1,5 @@
+# Without "rgb" the game reads the numbers as another colour format
+graphical_culture = western_european_gfx
+graphical_culture_2d = western_european_2d
+
+color = rgb { 190 70 50 }

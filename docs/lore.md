@@ -148,6 +148,18 @@ Mitras ist die Hauptstadt im Zentrum und zählt nicht zu den zwölf. District-Na
 
 Die Keys sind der Teil hinter dem Präfix und bleiben auch dann, wenn sich der sichtbare Name ändert. Nur Loc-Texte müssen dann angepasst werden.
 
+### Gebiete
+
+States auf der Karte (alle Projekt). Die Ringe sind nach Himmelsrichtungen geteilt, passend zum District in der Mitte.
+
+| EN | DE | Lage |
+|---|---|---|
+| Northern Sina, Southern Sina | Nord-Sina, Süd-Sina | innerhalb von Wall Sina, rund um Mitras |
+| Northern Rose, Eastern Rose, Southern Rose, Western Rose | Nord-Rose, Ost-Rose, Süd-Rose, West-Rose | zwischen Wall Sina und Wall Rose |
+| Northern Maria, Eastern Maria, Southern Maria, Western Maria | Nord-Maria, Ost-Maria, Süd-Maria, West-Maria | zwischen Wall Rose und Wall Maria |
+| Northern Wilds, Eastern Wilds, Southern Wilds, Western Wilds | Nördliche Wildnis, Östliche Wildnis, Südliche Wildnis, Westliche Wildnis | außerhalb von Wall Maria |
+| Northern Peninsula | Nordhalbinsel | Nordspitze der Insel |
+
 ### Landmarks
 
 „Lage“ ist von v3h abgelesen, relativ zu Mitras. Rot auf der Karte heißt geraten.
@@ -165,9 +177,9 @@ Die Keys sind der Teil hinter dem Präfix und bleiben auch dann, wenn sich der s
 | Training Grounds | Ausbildungslager | Rose | Süd, kurz vor Trost, rot | Nur v3h, geraten |
 | Industrial City | Industriestadt | Rose | Südsüdost, südöstlich von Ehrmich | Ring bestätigt, Ort laut IC geheim |
 | Forest of Giant Trees | Wald der Riesenbäume | Maria | drei Stellen: Südost, Südwest, Süd | Name bestätigt (IG), Lage nur v3h |
-| Southern Harbor | Südhafen | außerhalb | Südküste, etwas westlich der Achse Trost–Shiganshina | Festgelegt. Bau 851 im Süden (PI) |
+| Southern Coast (Projekt), später Southern Harbor | Südküste, später Südhafen | außerhalb | Südküste, etwas westlich der Achse Trost–Shiganshina | Festgelegt. Bau 851 im Süden (PI) |
 
-Nicht verwechseln: Der Hafen entsteht im Kanon erst 851. Bis dahin ist er auf der Karte ein leerer Küstenort und bekommt vor dem Kontakt mit der Außenwelt keinen Text, der einen Hafen erwähnt.
+Nicht verwechseln: Der Hafen entsteht im Kanon erst 851. Bis dahin heißt der Ort auf der Karte „Southern Coast“, ist ein leerer Küstenort und bekommt vor dem Kontakt mit der Außenwelt keinen Text, der einen Hafen erwähnt.
 
 Weiteres von v3h: Ein Fluss läuft von Norden über Utopia und Orvud Richtung Mitras und im Süden über Ehrmich, Trost und Shiganshina hinaus. Ein weiterer folgt der Ost-West-Achse. Westlich von Mitras liegt ein Gebirge innerhalb von Wall Sina. Der Norden der Insel ist gebirgig und kalt, die meisten Titanen stehen südlich von Shiganshina. Die Karte hat Flüsse und Titanen nicht rot markiert, andere Quellen dafür fehlen (Ausnahme: kalter Norden, PI).
 
@@ -228,7 +240,9 @@ Bis das Wissen-System die Enthüllung freigibt, kommen diese Begriffe in Texten 
 | Krista Lenz ist Historia Reiss | nur Krista | Alarm in Wall Rose |
 | Marley, Eldia, Hizuru, Warriors, Pure Titan | „beyond the Walls“ | The Basement |
 
-**Marley auf der Weltkarte (entschieden):** Bis „The Basement“ heißt das Land „Unknown Lands“ / „Unbekannte Lande“, Adjektiv „Unknown“ / „Unbekannt“, mit neutraler Flagge (Wortlaut Projekt). Danach erscheint „Marley“. Vorgesehen ist dafür ein Cosmetic Tag (`set_cosmetic_tag`, `drop_cosmetic_tag`), umgeschaltet mit dem Flag `aot_basement_reached`. Im Spiel ungetestet. Auch Staatschef, Ideologie und Divisionsnamen dürfen das Land vorher nicht verraten.
+**Marley auf der Weltkarte (entschieden):** Bis „The Basement“ heißt das Land „Unknown Lands“ / „Unbekannte Lande“, Adjektiv „Unknown“ / „Unbekannt“, mit neutraler Flagge (Wortlaut Projekt). Danach erscheint „Marley“. Vorgesehen ist dafür ein Cosmetic Tag (`set_cosmetic_tag`, `drop_cosmetic_tag`), umgeschaltet mit dem Flag `aot_basement_reached`. Im Spiel ungetestet. Auch Staatschef, Ideologie und Divisionsnamen dürfen das Land vorher nicht verraten. Der Staatschef heißt deshalb „Unknown“ / „Unbekannt“ (Projekt).
+
+**Adjektive (Projekt):** Paradis: „Paradisian“ / „Paradisisch“. Marley: „Marleyan“ / „Marleyanisch“. Titanen: „Titan“ / „Titanisch“. Der Titanen-Tag hat keinen Anführer und zeigt „No Leader“ / „Kein Anführer“.
 
 ## Charaktere, erste Etappe (845 bis 847)
 

@@ -1,0 +1,7 @@
+# Wem gehört die Welt? Spätere Zeilen überschreiben frühere.
+# states: *, einzelne IDs oder Bereiche (528 530-535). tag: Besitzer, - = Datei kommt nicht von hier.
+# cores: ein oder mehrere Tags. industry und manpower: Faktor auf die vanilla-Werte.
+states,tag,cores,industry,manpower
+*,MRL,MRL,1,1
+# Paradis kommt aus tools/paradis_map
+543,-,,,
