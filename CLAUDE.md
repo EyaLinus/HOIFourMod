@@ -16,7 +16,7 @@ Lies vor der Arbeit: `CONTRIBUTING.md` (Konventionen) und `docs/PIPELINE.md` (Ab
 3. Präfix `aot` für alle neuen IDs. Keine vanilla-Dateien überschreiben, ohne es in `docs/OVERRIDES.md` zu begründen.
 4. Jeder `has_dlc`-Block braucht einen `else`-Fallback.
 5. Neue Loc-Keys immer in `localisation/english/` **und** `localisation/german/`. Dateien mit BOM anlegen.
-6. Vor jedem Push: `python tools/check_mod.py` und `python -m unittest discover -s tools/tests`.
+6. Vor jedem Push: `python tools/check_mod.py` und `python -m unittest discover -s tools/tests` (einmalig vorher: `pip install -r tools/paradis_map/requirements.txt`).
 7. Fülle im PR den Abschnitt „Spieltest“ aus: was der Maintainer im Spiel konkret prüfen soll (Konsolenbefehle, Tag, Datum).
 8. Du darfst PRs selbst mergen (Squash), wenn der blockierende CI-Check auf dem aktuellen Stand von `main` grün ist und die Commit-Metadaten nur neutrale Adressen (`noreply`) enthalten. Ungetestetes Gameplay bekommt das Label `needs-playtest`; der Maintainer testet gesammelt.
 9. Das Repo ist öffentlich: keine Namen, E-Mails, PC-Pfade oder privaten Links, auch nicht in PR-Texten und Commit-Metadaten.
