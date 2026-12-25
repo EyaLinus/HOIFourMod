@@ -1,0 +1,18 @@
+on_actions = {
+ on_capitulation = { effect = { log = "p21|EVENT capitulation [ROOT.GetTag] by [FROM.GetTag]" } }
+ on_peaceconference_started = { effect = { log = "p21|EVENT peace started [ROOT.GetTag] [FROM.GetTag]" } }
+ on_annex = { effect = { log = "p21|EVENT annex [ROOT.GetTag] [FROM.GetTag]" } }
+ on_startup = { effect = {
+ set_variable = { global.p21_day = 0 }
+ PDS = { p21_sum = yes }
+ } }
+ on_daily_TTN = { effect = {
+ add_to_variable = { global.p21_day = 1 }
+ p21_time = yes
+ p21_sum = yes
+ p21_where = yes
+ p21_pwhere = yes
+ p21_stock = yes
+ p21_control = yes
+ } }
+}
