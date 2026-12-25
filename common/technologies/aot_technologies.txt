@@ -1,0 +1,39 @@
+# Hidden technologies, only granted by script. They have no folder, so the tech tree does not show them.
+technologies = {
+
+	# Paradis, from the start
+	aot_odm_gear = {
+		allow = {
+			always = no
+		}
+
+		start_year = 1936
+
+		enable_equipments = {
+			aot_odm_equipment_1
+		}
+		enable_subunits = {
+			aot_odm_infantry
+		}
+	}
+
+	# TTN only. Nobody else may get this, it unlocks Titan battalions in the division designer.
+	aot_titan_biology = {
+		allow = {
+			always = no
+		}
+
+		start_year = 1936
+
+		enable_equipments = {
+			aot_small_titan_equipment_1
+			aot_large_titan_equipment_1
+			aot_abnormal_equipment_1
+		}
+		enable_subunits = {
+			aot_small_titans
+			aot_large_titans
+			aot_abnormals
+		}
+	}
+}

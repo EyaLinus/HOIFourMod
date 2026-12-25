@@ -1,0 +1,84 @@
+# Templates only, the starting divisions follow with #21.
+# Locked, so that the AI neither edits nor trains them; create_unit still works.
+
+# Standing divisions
+division_template = {
+	name = "Titan Horde"
+	division_names_group = TTN_HORDE_01
+	is_locked = yes
+
+	regiments = {
+		aot_small_titans = { x = 0 y = 0 }
+		aot_small_titans = { x = 0 y = 1 }
+		aot_small_titans = { x = 0 y = 2 }
+		aot_small_titans = { x = 0 y = 3 }
+		aot_small_titans = { x = 0 y = 4 }
+		aot_large_titans = { x = 1 y = 0 }
+		aot_large_titans = { x = 1 y = 1 }
+	}
+}
+
+# Waves only (#24). No wave template may be built like the standing one: the game seems to
+# merge identical templates, and delete_units then finds nothing.
+division_template = {
+	name = "Titan Pack"
+	division_names_group = TTN_PACK_01
+	is_locked = yes
+
+	regiments = {
+		aot_small_titans = { x = 0 y = 0 }
+		aot_small_titans = { x = 0 y = 1 }
+		aot_small_titans = { x = 0 y = 2 }
+		aot_small_titans = { x = 0 y = 3 }
+		aot_small_titans = { x = 1 y = 0 }
+		aot_small_titans = { x = 1 y = 1 }
+		aot_small_titans = { x = 1 y = 2 }
+		aot_small_titans = { x = 1 y = 3 }
+	}
+}
+
+# Same battalions as the Titan Horde in a different layout, for the waves
+division_template = {
+	name = "Charging Horde"
+	division_names_group = TTN_CHARGE_01
+	is_locked = yes
+
+	regiments = {
+		aot_small_titans = { x = 0 y = 0 }
+		aot_small_titans = { x = 0 y = 1 }
+		aot_small_titans = { x = 0 y = 2 }
+		aot_small_titans = { x = 0 y = 3 }
+		aot_small_titans = { x = 1 y = 0 }
+		aot_large_titans = { x = 1 y = 1 }
+		aot_large_titans = { x = 1 y = 2 }
+	}
+}
+
+division_template = {
+	name = "Heavy Pack"
+	division_names_group = TTN_HEAVY_01
+	is_locked = yes
+
+	regiments = {
+		aot_large_titans = { x = 0 y = 0 }
+		aot_large_titans = { x = 0 y = 1 }
+		aot_large_titans = { x = 0 y = 2 }
+		aot_large_titans = { x = 0 y = 3 }
+		aot_large_titans = { x = 0 y = 4 }
+	}
+}
+
+division_template = {
+	name = "Abnormal Pack"
+	division_names_group = TTN_ABNORMAL_01
+	is_locked = yes
+
+	regiments = {
+		aot_abnormals = { x = 0 y = 0 }
+		aot_abnormals = { x = 0 y = 1 }
+		aot_abnormals = { x = 0 y = 2 }
+		aot_abnormals = { x = 1 y = 0 }
+		aot_abnormals = { x = 1 y = 1 }
+		aot_abnormals = { x = 1 y = 2 }
+	}
+}

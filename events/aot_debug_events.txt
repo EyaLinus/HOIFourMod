@@ -62,6 +62,101 @@ country_event = {
 
 ##### 10-19 Units (#18) #####
 
+# One division of every template, and a fight in Trost
+country_event = {
+	id = aot_debug.10
+	title = aot_debug.10.t
+	desc = aot_debug.10.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+
+	# Close
+	option = {
+		name = aot_debug.10.a
+	}
+	# Paradis in Mitras, Titans in the Southern Wilds
+	option = {
+		name = aot_debug.10.b
+		543 = {
+			create_unit = {
+				division = "division_template = \"Garrison\" start_experience_factor = 0.3 start_equipment_factor = 1.0"
+				prioritize_location = 5128
+				owner = PDS
+			}
+			create_unit = {
+				division = "division_template = \"Garrison with Cannons\" start_experience_factor = 0.3 start_equipment_factor = 1.0"
+				prioritize_location = 5128
+				owner = PDS
+			}
+			create_unit = {
+				division = "division_template = \"ODM Division\" start_experience_factor = 0.3 start_equipment_factor = 1.0"
+				prioritize_location = 5128
+				owner = PDS
+			}
+		}
+		1110 = {
+			create_unit = {
+				division = "division_template = \"Titan Horde\" start_experience_factor = 0.3 start_equipment_factor = 1.0"
+				prioritize_location = 5222
+				owner = TTN
+			}
+			create_unit = {
+				division = "division_template = \"Titan Pack\" start_experience_factor = 0.3 start_equipment_factor = 1.0"
+				prioritize_location = 5222
+				owner = TTN
+			}
+			create_unit = {
+				division = "division_template = \"Charging Horde\" start_experience_factor = 0.3 start_equipment_factor = 1.0"
+				prioritize_location = 5222
+				owner = TTN
+			}
+			create_unit = {
+				division = "division_template = \"Heavy Pack\" start_experience_factor = 0.3 start_equipment_factor = 1.0"
+				prioritize_location = 5222
+				owner = TTN
+			}
+			create_unit = {
+				division = "division_template = \"Abnormal Pack\" start_experience_factor = 0.3 start_equipment_factor = 1.0"
+				prioritize_location = 5222
+				owner = TTN
+			}
+		}
+	}
+	# Defenders in the city of Trost, a Heavy Pack in the gate in front of it
+	option = {
+		name = aot_debug.10.c
+		if = {
+			limit = {
+				NOT = { PDS = { has_war_with = TTN } }
+			}
+			TTN = {
+				declare_war_on = {
+					target = PDS
+					type = annex_everything
+				}
+			}
+		}
+		1091 = {
+			create_unit = {
+				division = "division_template = \"Garrison with Cannons\" start_experience_factor = 0.3 start_equipment_factor = 1.0"
+				prioritize_location = 13740
+				owner = PDS
+			}
+			create_unit = {
+				division = "division_template = \"ODM Division\" start_experience_factor = 0.3 start_equipment_factor = 1.0"
+				prioritize_location = 13740
+				owner = PDS
+			}
+			create_unit = {
+				division = "division_template = \"Heavy Pack\" start_experience_factor = 0.3 start_equipment_factor = 1.0"
+				prioritize_location = 13741
+				allow_spawning_on_enemy_provs = yes
+				owner = TTN
+			}
+		}
+	}
+}
+
 ##### 20-29 Titan country and spawns (#21) #####
 
 ##### 30-39 Walls (#22) #####
