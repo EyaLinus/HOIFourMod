@@ -49,7 +49,7 @@ Startwerte der Mauern und des Wissens sind Platzhalter. Die Einfluss-Werte komme
 | `aot_fall_truth_told`, `aot_fall_garrison_blamed`, `aot_fall_silenced` | Country (PDS) | Was Mitras über den Fall erzählt: Wahrheit, Schuld der Garrison oder nichts. Genau eines ist gesetzt | #23 | angelegt |
 | `aot_reclaim_everyone`, `aot_reclaim_volunteers`, `aot_reclaim_few` | Country (PDS) | Wer in die Rückeroberung von Wall Maria geschickt wurde. Genau eines ist gesetzt | #26 | angelegt |
 | `aot_reclaim_armed` | Country (PDS) | Die Flüchtlinge bekamen Gewehre mit | #26 | angelegt |
-| `aot_reclaim_failed` | Country (PDS) | Die Rückeroberung ist gescheitert und abgeschlossen, regulär Ende März bis Mitte April 1937 | #26, #28 | angelegt |
+| `aot_reclaim_failed` | Country (PDS) | Die Rückeroberung ist gescheitert und abgeschlossen, regulär ab dem 27. März, spätestens Ende Juli 1937 | #26, #28 | angelegt |
 | `aot_reclaim_names_read`, `aot_reclaim_called_heroes` | Country (PDS) | Was danach erzählt wird: jeder Name oder ein Heldentod mit Schuld beim Survey Corps. Genau eines ist gesetzt | #26 | angelegt |
 | `aot_basement_reached` | Global | „The Basement“ ist abgeschlossen; erst danach können Rose und Sina durch Integrität 0 fallen. Nur über den Effekt `aot_reach_basement` setzen, er deckt auch Name und Flagge von Marley auf | #8, #22, MVP-41 | angelegt |
 | `aot_titan_wave_utopia`, `_karanes`, `_trost`, `_krolva` | Country (TTN) | Eine Welle greift dieses Tor an. Solange ein Flag gesetzt ist, greift die KI dort an, und es kommen keine neuen stehenden Divisionen. Löschen nur über `aot_end_titan_wave`, Abfrage über den Trigger `aot_titan_wave_active` | #21, #24 | angelegt |

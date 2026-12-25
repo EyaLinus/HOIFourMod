@@ -2,7 +2,7 @@
 
 - **Issue:** #26
 - **Namespace:** `aot_reclaim`
-- **Zeitraum im Spiel:** Februar bis April 1937 (Anzeige 846)
+- **Zeitraum im Spiel:** Februar bis April 1937 (Anzeige 846), spätestens Ende Juli
 - **Status:** umgesetzt, im Spiel ungetestet, vom Maintainer noch **nicht** gelesen
 
 ## Zweck
@@ -12,11 +12,11 @@ Das Getreide reicht nicht für alle hinter Wall Rose. Offiziell will die Krone W
 ## Ablauf
 
 1. `aot_reclaim.1` am 20. Februar 1937: Die Speicher sind leer, der Geist „Famine“ beginnt auf der schlimmsten Stufe. Der Spieler wählt, wer marschiert.
-2. 14 Tage später prüft `aot_reclaim.10` (unsichtbar), ob gerade eine Welle läuft. Falls ja, prüft es alle 7 Tage neu, ab dem 1. Mai 1937 wartet es nicht mehr.
+2. 14 Tage später prüft `aot_reclaim.10` (unsichtbar), ob gerade eine Welle angreift oder Titanen den Distrikt Trost besetzt halten. Falls ja, prüft es alle 7 Tage neu, ab dem 1. Juli 1937 wartet es nicht mehr.
 3. `aot_reclaim.2`, frühestens am 6. März: Das Tor von Trost öffnet sich. Der Spieler kann Gewehre mitgeben.
 4. 21 Tage später `aot_reclaim.3`: Die Operation ist gescheitert. Einwohner und Flüchtlinge sinken, die Hungersnot lässt je nach Wahl nach.
 
-Mit Welle 3 im Januar (höchstens 45 Tage verschoben, 30 Tage lang) endet die Kette Mitte April und damit vor Welle 4 im Mai.
+Ohne Welle endet die Kette am 27. März. Kommt Welle 3 so spät wie möglich (#24), endet sie Anfang Mai, nach einem Durchbruch in Trost spätestens Ende Juli. Bis zur Schlacht um Trost im November (#28) ist sie immer vorbei.
 
 Ist Wall Maria nicht gefallen oder Wall Rose schon verloren (beides nur per Debug), kommt die Kette nicht oder bricht ab.
 
@@ -117,7 +117,7 @@ Stabilität: Im schlechtesten Weg durch beide Ketten bleiben gut 20 %, ohne die 
 | `aot_reclaim_dead` | geschrieben | Tote in Tausend, 32 bis 240 |
 | `aot_reclaim_started`, `aot_reclaim_departed` | intern | Event 1 und 2 liefen schon |
 | `aot_refugees` | geschrieben | sinkt um die Toten |
-| `aot_maria_fallen`, `aot_rose_fallen`, `aot_titan_wave_*` | gelesen | siehe oben |
+| `aot_maria_fallen`, `aot_rose_fallen`, `aot_titan_wave_*`, Kontrolle über 1091 | gelesen | siehe oben |
 | `aot_inf_*` | geschrieben | Summe bleibt unverändert |
 
 ## DLC
@@ -130,7 +130,7 @@ Kein DLC.
 
 1. „Start the chain again“, eine Option wählen, dann „Open the gate now“ und „Report the failure now“ statt zu warten.
 2. Für jede Option von Event 1 wiederholen. Tote, Flüchtlinge und die Stufe der Hungersnot mit den Tabellen vergleichen.
-3. Einmal ohne Debug bis April 1937 laufen lassen und die Termine prüfen.
+3. Einmal ohne Debug bis Mai 1937 laufen lassen und die Termine prüfen.
 
 Nach einem Neustart per Debug kommen die alten, schon geplanten Events noch an und können die neue Kette vorziehen.
 
@@ -138,4 +138,4 @@ Nach einem Neustart per Debug kommen die alten, schon geplanten Events noch an u
 
 - Alle Zahlen sind Startwerte.
 - Die Zahl der Toten ist kleiner als im Kanon (knapp 20 % der Bevölkerung, siehe `docs/lore.md`), weil sie die Zahl der Flüchtlinge nicht übersteigen darf: höchstens etwa 7 %.
-- Startet eine Welle erst nach dem Aufbruch, laufen beide nebeneinander. Das stört nur im Text.
+- Startet eine Welle erst nach dem Aufbruch (Welle 4 kann ab Mitte März angekündigt werden), laufen beide nebeneinander. Das stört nur im Text.

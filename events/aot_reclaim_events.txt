@@ -70,7 +70,7 @@ country_event = {
 	}
 }
 
-# The gate stays shut while a wave attacks, but not forever
+# The gate stays shut while a wave attacks or Titans hold Trost, but not forever
 country_event = {
 	id = aot_reclaim.10
 	hidden = yes
@@ -83,8 +83,11 @@ country_event = {
 	immediate = {
 		if = {
 			limit = {
-				date < 1937.5.1
-				TTN = { aot_titan_wave_active = yes }
+				date < 1937.7.1
+				OR = {
+					TTN = { aot_titan_wave_active = yes }
+					1091 = { is_controlled_by = TTN }
+				}
 			}
 			country_event = {
 				id = aot_reclaim.10

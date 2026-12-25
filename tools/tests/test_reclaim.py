@@ -93,14 +93,16 @@ class ReclaimTest(unittest.TestCase):
                         + total(last, "add_stability") + self.famine[self.results[flag]["eased"]])
                 self.assertGreaterEqual(round(left, 4), 0.2)
 
-    def test_dates_fit_between_the_waves(self):
+    def test_dates_end_before_trost(self):
         days = int(next(find(self.effects["aot_schedule_reclaim"], "days")).value)
         # HoI4 kennt keine Schaltjahre, 1937 beginnt nach 365 Tagen
         start = datetime.date(1937, 1, 1) + datetime.timedelta(days=days - 365)
         self.assertEqual(start, datetime.date(1937, 2, 20))
-        # Welle 3 höchstens 45 Tage später, 30 Tage lang, dann bis zu 7 Tage Wartezeit und 21 Tage Marsch
-        end = datetime.date(1937, 1, 1) + datetime.timedelta(days=45 + 30 + 7 + 21)
-        self.assertLess(end, datetime.date(1937, 4, 17))  # Vorwarnung zu Welle 4
+        events = (ROOT / "events/aot_reclaim_events.txt").read_text(encoding="utf-8")
+        year, month, day = map(int, re.search(r"date < (\d+)\.(\d+)\.(\d+)", events).groups())
+        # Letzte Prüfung bis zu 7 Tage nach der Frist, dann 21 Tage Marsch
+        end = datetime.date(year, month, day) + datetime.timedelta(days=7 + 21)
+        self.assertLess(end, datetime.date(1937, 11, 1))
 
     def test_famine_effects_are_opposites(self):
         def steps(name):
