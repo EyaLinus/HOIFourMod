@@ -33,7 +33,7 @@ Muster: ein Namespace je Thema, Datei `events/<namespace>_events.txt`. „geplan
 | aot_debug | Debug-Events, nur per Konsole | #4 | vorhanden |
 | aot_walls | Mauern: Durchbruch, Reparatur | #22 | geplant |
 | aot_waves | Titanen-Wellen: Warnung, Beginn, Ende | #24 | geplant |
-| aot_cadets | Kadettenkorps: Abschlüsse, Warnungen | #32 | geplant |
+| aot_cadets | Kadettenkorps: Abschlüsse, Warnungen | #32 | vorhanden |
 | aot_shiganshina | Fall von Shiganshina | #23 | geplant |
 | aot_reclaim | Gescheiterte Rückeroberung 846 | #26 | geplant |
 | aot_refugees | Flüchtlinge und Hungersnot | #27 | geplant |

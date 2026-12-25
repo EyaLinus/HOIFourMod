@@ -1,0 +1,81 @@
+aot_cadet_corps_category = {
+
+	aot_cadets_to_scout = {
+		icon = GFX_decision_generic_cavalry
+
+		visible = {
+			check_variable = { aot_cadet_contingents > 0 }
+		}
+
+		cost = 0
+		fire_only_once = no
+
+		complete_effect = {
+			custom_effect_tooltip = aot_cadets_to_scout_tt
+			hidden_effect = { aot_give_contingent_to_scout = yes }
+		}
+
+		# The AI splits evenly in aot_start_graduation
+		ai_will_do = { factor = 0 }
+	}
+
+	aot_cadets_to_garrison = {
+		icon = GFX_decision_generic_fortification
+
+		visible = {
+			check_variable = { aot_cadet_contingents > 0 }
+		}
+
+		cost = 0
+		fire_only_once = no
+
+		complete_effect = {
+			custom_effect_tooltip = aot_cadets_to_garrison_tt
+			hidden_effect = { aot_give_contingent_to_garrison = yes }
+		}
+
+		# The AI splits evenly in aot_start_graduation
+		ai_will_do = { factor = 0 }
+	}
+
+	aot_cadets_to_mp = {
+		icon = GFX_decision_generic_police_action
+
+		visible = {
+			check_variable = { aot_cadet_contingents > 0 }
+		}
+
+		cost = 0
+		fire_only_once = no
+
+		complete_effect = {
+			custom_effect_tooltip = aot_cadets_to_mp_tt
+			hidden_effect = { aot_give_contingent_to_mp = yes }
+		}
+
+		# The AI splits evenly in aot_start_graduation
+		ai_will_do = { factor = 0 }
+	}
+
+	# Started by aot_start_graduation, removed by aot_finish_graduation
+	aot_cadets_deadline = {
+		icon = GFX_decision_generic_army_support
+
+		activation = { always = no }
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = aot_cadets_deadline_available_tt
+				check_variable = { aot_cadet_contingents < 1 }
+			}
+		}
+
+		days_mission_timeout = 30
+		is_good = no
+		fire_only_once = no
+
+		timeout_effect = {
+			custom_effect_tooltip = aot_cadets_split_tt
+			hidden_effect = { aot_split_open_contingents = yes }
+		}
+	}
+}
