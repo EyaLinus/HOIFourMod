@@ -5,6 +5,7 @@
 | `history/countries/` (ganzer Ordner, `replace_path`) | Vanilla-Länder sollen keine Armeen, Regierungen und Figuren mitbringen (#8) | 1.20.2.1 |
 | `common/bookmarks/` (ganzer Ordner, `replace_path`) | Nur Paradis soll zur Wahl stehen (#8) | 1.20.2.1 |
 | `history/states/` (ganzer Ordner, `replace_path`) | Marley besitzt die ganze Welt außer Paradis; reale Kernländer, Ansprüche und datierte Besitzwechsel entfallen (#9) | 1.20.2.1 |
+| `common/decisions/MON.txt` | Leer. Marley besitzt die Mongolei und könnte sonst Ulan Bator umbenennen (#6) | 1.20.2.1 |
 | `common/decisions/categories/00_decision_categories.txt` | Sperrt Entscheidungen mit Bezug zur echten Welt, siehe unten (#6) | 1.20.2.1 |
 | `common/decisions/categories/00_formable_categories.txt` | Sperrt alle formbaren Nationen (#6) | 1.20.2.1 |
 | `map/provinces.bmp`, `map/definition.csv` | Madagaskar ist auf rund das Fünffache der Fläche vergrößert und in 365 Provinzen geteilt, 69 Seeprovinzen davor sind verschoben (#14) | 1.20.2.1 |
@@ -39,3 +40,5 @@ Nach jedem HoI4-Patch `python tools/vanilla_reachable.py "<HoI4-Ordner>" decisio
 | Gesetze | alle, sie liegen in `common/ideas/` | nichts |
 
 Gesperrte Kategorien stehen mit `always = no` in den beiden überschriebenen Dateien. Die Kategorien müssen definiert bleiben, weil die vanilla-Entscheidungen sie benutzen.
+
+Bekannter Rest: Marley kann als Besitzer der ganzen Welt noch die Ölfelder in Burma sprengen und reparieren (`JAP.txt`) und mit Trial of Allegiance Guaporé umbenennen (`BRA.txt`). Beides betrifft nur die KI oder einen Wechsel per `tag MRL`. Die Dateien enthalten viele andere Entscheidungen und bleiben deshalb unberührt.

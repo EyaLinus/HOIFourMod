@@ -5,10 +5,9 @@ on_actions = {
 		effect = {
 			log = "aot: on_startup"
 
-			aot_set_vanilla_event_targets = yes
-
 			# on_startup has no country scope of its own
 			PDS = {
+				aot_set_vanilla_event_targets = yes
 				aot_init_shared_state = yes
 				aot_redirect_player_to_paradis = yes
 			}
