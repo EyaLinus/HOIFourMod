@@ -26,6 +26,7 @@ state = {{
 		owner = FRA
 		add_core_of = FRA
 		add_claim_by = GER
+		add_extra_state_shared_building_slots = 1
 		victory_points = {{ 7 5 }}
 		victory_points = {{ 8 1 }}
 		buildings = {{
@@ -88,7 +89,8 @@ class GeneratorTest(unittest.TestCase):
 
     def test_only_neutral_vanilla_content_survives(self):
         text = self.run_generator()["1-Ort.txt"].decode()
-        for kept in ("state_category = town", "steel = 4", "{ 7 5 }", "{ 8 1 }", "naval_base = 1"):
+        for kept in ("state_category = town", "steel = 4", "{ 7 5 }", "{ 8 1 }", "naval_base = 1",
+                     "add_extra_state_shared_building_slots = 1"):
             self.assertIn(kept, text)
         for gone in ("FRA", "GER", "COR", "1939", "has_dlc", "landmark", "bunker", "dam", "rural"):
             self.assertNotIn(gone, text)

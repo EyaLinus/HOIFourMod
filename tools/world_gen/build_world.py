@@ -31,6 +31,8 @@ PROVINCE_BUILDINGS = ("naval_base",)
 # Einzelwerte, die unverändert übernommen werden
 PLAIN_KEYS = ("impassable", "force_link_ownership_to", "buildings_max_level_factor",
               "local_supplies")
+# Ohne die Extra-Bauplätze passen die vanilla-Fabriken nicht in den State
+EXTRA_SLOTS = "add_extra_state_shared_building_slots"
 
 
 class Rule(NamedTuple):
@@ -121,6 +123,7 @@ def render(state: list[Node], rule: Rule) -> str:
         f"owner = {rule.tag}",
         *(f"add_core_of = {tag}" for tag in rule.cores),
         *(f"victory_points = {{ {values(n)} }}" for n in history if n.key == "victory_points"),
+        *(f"{n.key} = {n.value}" for n in history if n.key == EXTRA_SLOTS),
         *buildings(history, rule.industry),
     ])
     lines += block("provinces", [values(last(state, "provinces"))])
