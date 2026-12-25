@@ -7,8 +7,8 @@ state = {
 	buildings_max_level_factor = 1.000
 	local_supplies = 0.000
 	history = {
-		owner = TTN
-		add_core_of = TTN
+		owner = MRL
+		add_core_of = MRL
 		buildings = {
 			infrastructure = 2
 			2123 = { naval_base = 1 }

@@ -160,6 +160,18 @@ class ParadisValidateTest(unittest.TestCase):
             self.assert_found(f"Provinzen ohne State: {NEIGHBOUR}", game=game)
 
     # -------- Provinzen
+    def test_empty_region_is_fine_in_vanilla_only(self):
+        """Vanilla hat drei leere Regionen. Im Mod ist eine leere Region ein Fehler."""
+        (self.mod / "descriptor.mod").unlink()      # sonst zählen die Regionen aus vanilla nicht
+        empty = "strategic_region={\n\tid=900\n\tprovinces={\n\t}\n}\n"
+        with tempfile.TemporaryDirectory() as tmp:
+            game = Path(tmp) / "game"
+            shutil.copytree(self.good, game)
+            (game / "map/strategicregions/900-Empty.txt").write_text(empty)
+            self.assertEqual(self.errors(game), [])
+        (self.mod / "map/strategicregions/900-Empty.txt").write_text(empty)
+        self.assert_found("Region 900 hat keine Provinzen")
+
     def test_ids_with_gap(self):
         self.edit("map/definition.csv", "\n50;", "\n99999;")
         self.assert_found("nicht lückenlos ab 0, an Stelle 50 steht Provinz 99999")

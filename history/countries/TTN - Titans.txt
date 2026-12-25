@@ -1,6 +1,6 @@
 # Enemy only. Divisions, spawns and AI follow with #21.
-# Interim, #14 moves the capital to Paradis
-capital = 897
+# Southern Wilds, the coast south of Shiganshina
+capital = 1110
 
 set_research_slots = 0
 set_stability = 1
