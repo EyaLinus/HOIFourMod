@@ -1,0 +1,74 @@
+# Shown in the decision category of the walls
+
+defined_text = {
+	name = GetAotWallMariaStatus
+	text = {
+		trigger = { has_global_flag = aot_maria_fallen }
+		localization_key = aot_wall_status_fallen
+	}
+	text = {
+		trigger = { check_variable = { aot_wall_maria < 50 } }
+		localization_key = aot_wall_status_damaged
+	}
+	text = {
+		localization_key = aot_wall_status_sound
+	}
+}
+
+defined_text = {
+	name = GetAotWallRoseStatus
+	text = {
+		trigger = { has_global_flag = aot_rose_fallen }
+		localization_key = aot_wall_status_fallen
+	}
+	text = {
+		trigger = { check_variable = { aot_wall_rose < 50 } }
+		localization_key = aot_wall_status_damaged
+	}
+	text = {
+		localization_key = aot_wall_status_sound
+	}
+}
+
+defined_text = {
+	name = GetAotWallSinaStatus
+	text = {
+		trigger = { has_global_flag = aot_sina_fallen }
+		localization_key = aot_wall_status_fallen
+	}
+	text = {
+		trigger = { check_variable = { aot_wall_sina < 50 } }
+		localization_key = aot_wall_status_damaged
+	}
+	text = {
+		localization_key = aot_wall_status_sound
+	}
+}
+
+# Same thresholds as aot_monthly_wall_upkeep
+defined_text = {
+	name = GetAotWallUpkeep
+	text = {
+		trigger = {
+			check_variable = {
+				var = aot_inf_garrison
+				value = 40
+				compare = greater_than_or_equals
+			}
+		}
+		localization_key = aot_wall_upkeep_strong
+	}
+	text = {
+		trigger = {
+			check_variable = {
+				var = aot_inf_garrison
+				value = 15
+				compare = less_than
+			}
+		}
+		localization_key = aot_wall_upkeep_neglected
+	}
+	text = {
+		localization_key = aot_wall_upkeep_steady
+	}
+}
