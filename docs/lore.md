@@ -138,7 +138,7 @@ Abgleich mit v3h: Alle zwölf Positionen stimmen mit den übrigen Quellen übere
 | Rose | Nord | Utopia | `utopia` | schwarz | WA |
 | Rose | Ost | Karanes | `karanes` | schwarz | WA |
 | Rose | Süd | Trost | `trost` | schwarz | WA |
-| Rose | West | Krolva oder Klorva, **OFFEN** | `krolva` | „Klorva“, schwarz | Lage: WA, KR. Schreibweise siehe unten |
+| Rose | West | Krolva | `krolva` | „Klorva“, schwarz | Festgelegt: Krolva, nicht Klorva. WA, KR |
 | Sina | Nord | Orvud | `orvud` | schwarz | WA |
 | Sina | Ost | Stohess | `stohess` | schwarz | WA |
 | Sina | Süd | Ehrmich | `ehrmich` | schwarz | WA |
@@ -296,6 +296,7 @@ Grundregel (Projekt): Englisch folgt der Manga-Schreibweise, Deutsch der Ausgabe
 | Zackly | Zachary, Zacklay |
 | Dok | Dawk |
 | Shadis | Sadies |
+| Krolva | Klorva (v3h, IG), Fuerth (Romane) |
 | Hange | Hanji (nur DE) |
 | Mike Zacharius | Miche |
 | Blouse | Braus (nur DE) |
@@ -316,6 +317,5 @@ Weitere Regeln:
 ## Offen
 
 1. **OFFEN: Name des nördlichen Maria-Districts.** Er ist offiziell unbenannt (NW), im Mod kommt also nur ein eigener Name infrage. Vorschlag: Nedlay, der verworfene erste Name von Krolva aus Kapitel 35 (KR). Bis zur Entscheidung Key `maria_north`, sichtbar „Northern District“ / „Norddistrikt“.
-2. **OFFEN: Klorva oder Krolva.** Krolva steht im Fandom-Wiki mit der japanischen Form クロルバ (KR) und bei FH. Klorva steht in einer Anthologie-Geschichte (IG) und auf v3h. Vorschlag: Krolva, weil Manga-Wiki und japanische Lautfolge dafür sprechen. Bis zur Entscheidung nutzt der Mod Krolva. Laut WM und FH hieß der District in den Romanen Fuerth, laut WM bis 845. Der Mod nutzt Fuerth nicht.
-3. Ämter von Pixis, Zackly und Dok im Jahr 845 sowie alle Kapitelangaben im Manga nachschlagen.
-4. Jahr der Eisenbahn klären, vor MVP-Inhalten nach dem Keller.
+2. Ämter von Pixis, Zackly und Dok im Jahr 845 sowie alle Kapitelangaben im Manga nachschlagen.
+3. Jahr der Eisenbahn klären, vor MVP-Inhalten nach dem Keller.
