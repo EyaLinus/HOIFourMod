@@ -18,14 +18,14 @@ country_event = {
 	option = {
 		name = aot_cadets.1.a
 		custom_effect_tooltip = aot_cadets_open_tt
-		ai_chance = { factor = 1 }
+		ai_chance = { base = 1 }
 	}
 	# Even split right away
 	option = {
 		name = aot_cadets.1.b
 		custom_effect_tooltip = aot_cadets_split_tt
 		hidden_effect = { aot_split_open_contingents = yes }
-		ai_chance = { factor = 0 }
+		ai_chance = { base = 0 }
 	}
 }
 
@@ -45,14 +45,14 @@ country_event = {
 	option = {
 		name = aot_cadets.2.a
 		custom_effect_tooltip = aot_cadets_open_tt
-		ai_chance = { factor = 1 }
+		ai_chance = { base = 1 }
 	}
 	# Even split right away
 	option = {
 		name = aot_cadets.2.b
 		custom_effect_tooltip = aot_cadets_split_tt
 		hidden_effect = { aot_split_open_contingents = yes }
-		ai_chance = { factor = 0 }
+		ai_chance = { base = 0 }
 	}
 }
 
