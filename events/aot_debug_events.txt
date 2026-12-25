@@ -343,3 +343,23 @@ country_event = {
 ##### 70-79 Refugees and random events (#27) #####
 
 ##### 80-99 Expeditions, knowledge (MVP-28, MVP-32) #####
+
+##### 100-109 Tuning (#19) #####
+
+# Points for the tuning panel. aot_debug.1 resets everything.
+country_event = {
+	id = aot_debug.100
+	title = aot_debug.100.t
+	desc = aot_debug.100.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+
+	# Close
+	option = {
+		name = aot_debug.100.a
+	}
+	option = {
+		name = aot_debug.100.b
+		aot_give_tuning_point = yes
+	}
+}

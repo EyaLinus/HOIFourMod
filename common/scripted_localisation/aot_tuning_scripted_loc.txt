@@ -1,0 +1,93 @@
+# Bonus of the current step, shown next to each slider
+
+defined_text = {
+	name = GetAotTuneBlades
+	text = {
+		trigger = { check_variable = { aot_tune_blades = 1 } }
+		localization_key = aot_tune_step_1
+	}
+	text = {
+		trigger = { check_variable = { aot_tune_blades = 3 } }
+		localization_key = aot_tune_step_3
+	}
+	text = {
+		trigger = { check_variable = { aot_tune_blades = 4 } }
+		localization_key = aot_tune_step_4
+	}
+	text = {
+		trigger = { check_variable = { aot_tune_blades = 5 } }
+		localization_key = aot_tune_step_5
+	}
+	text = {
+		localization_key = aot_tune_step_2
+	}
+}
+
+defined_text = {
+	name = GetAotTuneNape
+	text = {
+		trigger = { check_variable = { aot_tune_nape = 1 } }
+		localization_key = aot_tune_step_1
+	}
+	text = {
+		trigger = { check_variable = { aot_tune_nape = 3 } }
+		localization_key = aot_tune_step_3
+	}
+	text = {
+		trigger = { check_variable = { aot_tune_nape = 4 } }
+		localization_key = aot_tune_step_4
+	}
+	text = {
+		trigger = { check_variable = { aot_tune_nape = 5 } }
+		localization_key = aot_tune_step_5
+	}
+	text = {
+		localization_key = aot_tune_step_2
+	}
+}
+
+defined_text = {
+	name = GetAotTuneGas
+	text = {
+		trigger = { check_variable = { aot_tune_gas = 1 } }
+		localization_key = aot_tune_step_1
+	}
+	text = {
+		trigger = { check_variable = { aot_tune_gas = 3 } }
+		localization_key = aot_tune_step_3
+	}
+	text = {
+		trigger = { check_variable = { aot_tune_gas = 4 } }
+		localization_key = aot_tune_step_4
+	}
+	text = {
+		trigger = { check_variable = { aot_tune_gas = 5 } }
+		localization_key = aot_tune_step_5
+	}
+	text = {
+		localization_key = aot_tune_step_2
+	}
+}
+
+defined_text = {
+	name = GetAotTuneFormation
+	text = {
+		trigger = { check_variable = { aot_tune_formation = 1 } }
+		localization_key = aot_tune_step_1
+	}
+	text = {
+		trigger = { check_variable = { aot_tune_formation = 3 } }
+		localization_key = aot_tune_step_3
+	}
+	text = {
+		trigger = { check_variable = { aot_tune_formation = 4 } }
+		localization_key = aot_tune_step_4
+	}
+	text = {
+		trigger = { check_variable = { aot_tune_formation = 5 } }
+		localization_key = aot_tune_step_5
+	}
+	text = {
+		localization_key = aot_tune_step_2
+	}
+}
