@@ -42,6 +42,18 @@ Startwerte der Mauern und des Wissens sind Platzhalter. Die Einfluss-Werte komme
 | `aot_sina_fallen` | Global | wie oben für Wall Sina, nur über `aot_breach_wall_sina` | #22 | angelegt |
 | `aot_basement_reached` | Global | „The Basement“ ist abgeschlossen; erst danach können Rose und Sina durch Integrität 0 fallen. Nur über den Effekt `aot_reach_basement` setzen, er deckt auch Name und Flagge von Marley auf | #8, #22, MVP-41 | angelegt |
 
+## Start-Mali von Paradis abbauen
+
+Paradis startet mit vier Nationalgeistern (`common/ideas/aot_paradis_ideas.txt`). Drei davon haben drei Stufen. Fokusse und Events rufen im Scope PDS den passenden Effekt auf, jeder Aufruf nimmt eine Stufe weg, der dritte entfernt den Geist:
+
+| Geist | Effekt | Stufen 1 / 2 / 3 |
+|---|---|---|
+| Idle Workshops | `aot_ease_idle_workshops` | Fabrikleistung und Bautempo -15 / -10 / -5 % |
+| Neglected Regiments | `aot_ease_neglected_regiments` | Ausbildungszeit +30 / +20 / +10 %, Heereserfahrung -30 / -20 / -10 % |
+| A Hundred Years of Peace | `aot_ease_hundred_years` | Kriegsunterstützung -15 / -10 / -5 %, Mobilisierungstempo -30 / -20 / -10 % |
+
+„Behind the Walls“ (`aot_behind_the_walls_idea`: Forschung -25 %, keine Bahn, Häfen, Werften und Flugplätze) bleibt, bis sich die Außenwelt öffnet. Wer sie öffnet, entfernt den Geist. Die Reiter für Panzer, Marine und Luftwaffe hängen am Flag `aot_basement_reached`.
+
 ## Gemeinsame Dateien
 
 | Datei | Inhalt |

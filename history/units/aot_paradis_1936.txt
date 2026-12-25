@@ -1,4 +1,6 @@
-# Templates only, the starting divisions follow with #20
+# Starting army (#20). The waves (#24) are balanced for these ten divisions, change both together.
+# Start without cannons on purpose: the player builds them during 1936 and then switches the
+# divisions to "Garrison with Cannons".
 division_template = {
 	name = "Garrison"
 	division_names_group = PDS_GAR_01
@@ -48,5 +50,150 @@ division_template = {
 		aot_odm_infantry = { x = 1 y = 1 }
 		aot_odm_infantry = { x = 1 y = 2 }
 		aot_odm_infantry = { x = 1 y = 3 }
+	}
+}
+
+units = {
+	##### Garrison, two at each gate of Wall Rose #####
+	division = { # Trost
+		division_name = {
+			is_name_ordered = yes
+			name_order = 1
+		}
+		location = 13741
+		division_template = "Garrison"
+		force_equipment_variants = { infantry_equipment_0 = { owner = "PDS" } }
+		start_experience_factor = 0.1
+		start_equipment_factor = 1.0
+	}
+	division = { # Trost
+		division_name = {
+			is_name_ordered = yes
+			name_order = 2
+		}
+		location = 13741
+		division_template = "Garrison"
+		force_equipment_variants = { infantry_equipment_0 = { owner = "PDS" } }
+		start_experience_factor = 0.1
+		start_equipment_factor = 1.0
+	}
+	division = { # Karanes
+		division_name = {
+			is_name_ordered = yes
+			name_order = 3
+		}
+		location = 13739
+		division_template = "Garrison"
+		force_equipment_variants = { infantry_equipment_0 = { owner = "PDS" } }
+		start_experience_factor = 0.1
+		start_equipment_factor = 1.0
+	}
+	division = { # Karanes
+		division_name = {
+			is_name_ordered = yes
+			name_order = 4
+		}
+		location = 13739
+		division_template = "Garrison"
+		force_equipment_variants = { infantry_equipment_0 = { owner = "PDS" } }
+		start_experience_factor = 0.1
+		start_equipment_factor = 1.0
+	}
+	division = { # Utopia
+		division_name = {
+			is_name_ordered = yes
+			name_order = 5
+		}
+		location = 13737
+		division_template = "Garrison"
+		force_equipment_variants = { infantry_equipment_0 = { owner = "PDS" } }
+		start_experience_factor = 0.1
+		start_equipment_factor = 1.0
+	}
+	division = { # Utopia
+		division_name = {
+			is_name_ordered = yes
+			name_order = 6
+		}
+		location = 13737
+		division_template = "Garrison"
+		force_equipment_variants = { infantry_equipment_0 = { owner = "PDS" } }
+		start_experience_factor = 0.1
+		start_equipment_factor = 1.0
+	}
+	division = { # Krolva
+		division_name = {
+			is_name_ordered = yes
+			name_order = 7
+		}
+		location = 13743
+		division_template = "Garrison"
+		force_equipment_variants = { infantry_equipment_0 = { owner = "PDS" } }
+		start_experience_factor = 0.1
+		start_equipment_factor = 1.0
+	}
+	division = { # Krolva
+		division_name = {
+			is_name_ordered = yes
+			name_order = 8
+		}
+		location = 13743
+		division_template = "Garrison"
+		force_equipment_variants = { infantry_equipment_0 = { owner = "PDS" } }
+		start_experience_factor = 0.1
+		start_equipment_factor = 1.0
+	}
+
+	##### Survey Corps, in reserve behind Trost #####
+	division = { # Old Survey Corps HQ
+		division_name = {
+			is_name_ordered = yes
+			name_order = 1
+		}
+		location = 13444
+		division_template = "ODM Division"
+		force_equipment_variants = { aot_odm_equipment_1 = { owner = "PDS" } }
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = { # Old Survey Corps HQ
+		division_name = {
+			is_name_ordered = yes
+			name_order = 2
+		}
+		location = 13444
+		division_template = "ODM Division"
+		force_equipment_variants = { aot_odm_equipment_1 = { owner = "PDS" } }
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+}
+
+##### Production #####
+# Wall Maria takes 4 of 16 factories, from the lowest line first. Cannons and ODM gear keep theirs.
+instant_effect = {
+	add_equipment_production = {
+		equipment = {
+			type = anti_tank_equipment_1
+			creator = "PDS"
+		}
+		requested_factories = 6
+		efficiency = 10
+	}
+	add_equipment_production = {
+		equipment = {
+			type = aot_odm_equipment_1
+			creator = "PDS"
+		}
+		requested_factories = 3
+		efficiency = 10
+	}
+	add_equipment_production = {
+		equipment = {
+			type = infantry_equipment_0
+			creator = "PDS"
+		}
+		requested_factories = 7
+		efficiency = 10
 	}
 }

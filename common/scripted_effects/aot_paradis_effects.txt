@@ -1,0 +1,100 @@
+# Start of Paradis (#20)
+
+# Scope: country (PDS), once from on_startup
+aot_init_paradis_spirits = {
+	add_ideas = {
+		aot_behind_the_walls_idea
+		aot_idle_workshops_idea_1
+		aot_neglected_regiments_idea_1
+		aot_hundred_years_idea_1
+	}
+}
+
+##### Easing the start penalties #####
+# Scope: country (PDS), for focuses and events. Each call takes one of three stages away,
+# the third removes the spirit. More calls do nothing.
+
+aot_ease_idle_workshops = {
+	if = {
+		limit = { has_idea = aot_idle_workshops_idea_1 }
+		swap_ideas = {
+			remove_idea = aot_idle_workshops_idea_1
+			add_idea = aot_idle_workshops_idea_2
+		}
+	}
+	else_if = {
+		limit = { has_idea = aot_idle_workshops_idea_2 }
+		swap_ideas = {
+			remove_idea = aot_idle_workshops_idea_2
+			add_idea = aot_idle_workshops_idea_3
+		}
+	}
+	else_if = {
+		limit = { has_idea = aot_idle_workshops_idea_3 }
+		remove_ideas = aot_idle_workshops_idea_3
+	}
+}
+
+aot_ease_neglected_regiments = {
+	if = {
+		limit = { has_idea = aot_neglected_regiments_idea_1 }
+		swap_ideas = {
+			remove_idea = aot_neglected_regiments_idea_1
+			add_idea = aot_neglected_regiments_idea_2
+		}
+	}
+	else_if = {
+		limit = { has_idea = aot_neglected_regiments_idea_2 }
+		swap_ideas = {
+			remove_idea = aot_neglected_regiments_idea_2
+			add_idea = aot_neglected_regiments_idea_3
+		}
+	}
+	else_if = {
+		limit = { has_idea = aot_neglected_regiments_idea_3 }
+		remove_ideas = aot_neglected_regiments_idea_3
+	}
+}
+
+aot_ease_hundred_years = {
+	if = {
+		limit = { has_idea = aot_hundred_years_idea_1 }
+		swap_ideas = {
+			remove_idea = aot_hundred_years_idea_1
+			add_idea = aot_hundred_years_idea_2
+		}
+	}
+	else_if = {
+		limit = { has_idea = aot_hundred_years_idea_2 }
+		swap_ideas = {
+			remove_idea = aot_hundred_years_idea_2
+			add_idea = aot_hundred_years_idea_3
+		}
+	}
+	else_if = {
+		limit = { has_idea = aot_hundred_years_idea_3 }
+		remove_ideas = aot_hundred_years_idea_3
+	}
+}
+
+##### AI #####
+
+# Scope: country (PDS), monthly. Players switch the template themselves, the AI does not:
+# one Garrison Division gets its cannons as soon as 72 of them are in the stockpile.
+aot_ai_hand_out_cannons = {
+	if = {
+		limit = {
+			is_ai = yes
+			has_equipment = { anti_tank_equipment > 71 }
+		}
+		random_country_division = {
+			limit = {
+				division_has_battalion_in_template = infantry
+				NOT = { division_has_battalion_in_template = anti_tank_brigade }
+			}
+			change_division_template = {
+				division_template = "Garrison with Cannons"
+			}
+		}
+	}
+}

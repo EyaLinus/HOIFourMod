@@ -94,6 +94,22 @@ aot_b = { tag = GER }
         self.assert_clean({self.EFFECTS: block % (dlc, "\telse = { add_stability = 0.1 }\n")})
         self.assert_clean({self.EFFECTS: block % ("NOT = { %s }" % dlc, "")})
 
+    def test_copy_of_vanilla_needs_no_fallback(self):
+        text = """
+technologies = {
+	marines = {
+		on_research_complete = {
+			if = {
+				limit = { has_dlc = "La Resistance" }
+				add_political_power = 5
+			}
+		}
+	}
+}
+"""
+        self.assert_clean({"common/technologies/infantry.txt": text})
+        self.assert_error({"common/technologies/aot_x.txt": text}, "ohne else-Fallback")
+
 
 class VanillaListTest(unittest.TestCase):
     def test_lists_name_their_version(self):
