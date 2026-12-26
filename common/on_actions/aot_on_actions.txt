@@ -36,6 +36,9 @@ on_actions = {
 			aot_monthly_wall_upkeep = yes
 			aot_monthly_titan_pressure = yes
 			aot_ai_hand_out_cannons = yes
+			# Before the refugees, so that the first month belongs to their event
+			aot_monthly_random_event = yes
+			aot_monthly_refugees = yes
 		}
 	}
 }

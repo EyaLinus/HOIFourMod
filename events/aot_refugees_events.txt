@@ -1,0 +1,123 @@
+add_namespace = aot_refugees
+
+# Design and numbers: docs/events/aot_refugees.md
+
+# First month after the fall: hands now, hunger later
+country_event = {
+	id = aot_refugees.1
+	title = aot_refugees.1.t
+	desc = aot_refugees.1.d
+	picture = GFX_report_event_generic_train
+	is_triggered_only = yes
+
+	option = {
+		name = aot_refugees.1.a
+		add_manpower = 8000
+		custom_effect_tooltip = aot_hunger_plus_5_tt
+		hidden_effect = {
+			set_temp_variable = { aot_hunger_change = 5 }
+			aot_change_hunger = yes
+		}
+		ai_chance = { base = 50 }
+	}
+	option = {
+		name = aot_refugees.1.b
+		add_manpower = 2000
+		custom_effect_tooltip = aot_hunger_minus_5_tt
+		hidden_effect = {
+			set_temp_variable = { aot_hunger_change = -5 }
+			aot_change_hunger = yes
+		}
+		ai_chance = { base = 40 }
+	}
+	option = {
+		name = aot_refugees.1.c
+		add_political_power = 50
+		add_stability = -0.03
+		ai_chance = { base = 10 }
+	}
+}
+
+# The famine begins
+country_event = {
+	id = aot_refugees.2
+	title = aot_refugees.2.t
+	desc = aot_refugees.2.d
+	picture = GFX_report_event_generic_riot
+	is_triggered_only = yes
+
+	option = {
+		name = aot_refugees.2.a
+		custom_effect_tooltip = aot_hunger_minus_5_tt
+		add_political_power = -30
+		hidden_effect = {
+			set_temp_variable = { aot_hunger_change = -5 }
+			aot_change_hunger = yes
+		}
+		ai_chance = { base = 50 }
+	}
+	option = {
+		name = aot_refugees.2.b
+		add_war_support = 0.03
+		add_stability = -0.03
+		ai_chance = { base = 30 }
+	}
+	option = {
+		name = aot_refugees.2.c
+		add_stability = 0.02
+		custom_effect_tooltip = aot_hunger_plus_5_tt
+		hidden_effect = {
+			set_temp_variable = { aot_hunger_change = 5 }
+			aot_change_hunger = yes
+		}
+		ai_chance = { base = 20 }
+	}
+}
+
+# Every September
+country_event = {
+	id = aot_refugees.3
+	title = aot_refugees.3.t
+	desc = aot_refugees.3.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+
+	trigger = {
+		NOT = { has_global_flag = aot_rose_fallen }
+	}
+
+	option = {
+		name = aot_refugees.3.a
+		custom_effect_tooltip = aot_hunger_minus_15_tt
+		hidden_effect = {
+			set_temp_variable = { aot_hunger_change = -15 }
+			aot_change_hunger = yes
+		}
+		ai_chance = { base = 60 }
+	}
+	option = {
+		name = aot_refugees.3.b
+		custom_effect_tooltip = aot_hunger_minus_10_tt
+		add_war_support = 0.03
+		hidden_effect = {
+			set_temp_variable = { aot_hunger_change = -10 }
+			aot_change_hunger = yes
+		}
+		ai_chance = { base = 40 }
+	}
+}
+
+# The famine is over
+country_event = {
+	id = aot_refugees.4
+	title = aot_refugees.4.t
+	desc = aot_refugees.4.d
+	picture = GFX_report_event_generic_military_parade
+	is_triggered_only = yes
+
+	option = {
+		name = aot_refugees.4.a
+		add_stability = 0.03
+		ai_chance = { base = 1 }
+	}
+}

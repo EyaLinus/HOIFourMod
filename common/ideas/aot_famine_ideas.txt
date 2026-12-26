@@ -1,5 +1,6 @@
-# Famine behind Wall Rose. Starts with the reclamation (#26), #27 ends it.
-# Change it only with aot_lower_famine and aot_raise_famine. No combat values: the waves are
+# Famine behind Wall Rose, the stage follows aot_hunger (#27).
+# Added and removed
+# only by aot_fit_famine_to_hunger. No combat values: the waves are
 # balanced for the plain divisions.
 ideas = {
 	country = {

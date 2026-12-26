@@ -77,7 +77,7 @@ Beide Optionen: Stabilität +8 %, Kriegsunterstützung +10 %, 100 politische Mac
 
 ### `aot_trost.5` Trost ist verloren
 
-Sofort: Flag `aot_trost_lost`, Wall Rose -25 Integrität, Event 7 nach 14 Tagen. 50.000 Menschen verlassen den State Trost. Davon erreichen 30.000 Southern Rose und zählen als Flüchtlinge, mit `aot_trost_evacuated` 40.000. Der Rest ist tot.
+Sofort: Flag `aot_trost_lost`, Wall Rose -25 Integrität, Event 7 nach 14 Tagen. 50.000 Menschen verlassen den State Trost. Davon erreichen 30.000 Southern Rose und zählen als Flüchtlinge (und essen mit, siehe `aot_refugees.md`), mit `aot_trost_evacuated` 40.000. Der Rest ist tot.
 
 | Option | Effekte | KI-Gewicht |
 |---|---|---|
@@ -103,7 +103,7 @@ Zählt Flüchtlinge, Tote der Rückeroberung, Wellen und den Zustand von Wall Ro
 
 ## Rechnung
 
-- Stabilität: Im schlechtesten Weg durch alle drei Ketten bleiben 20 % vor Trost und 10 % nach einer Niederlage, ohne die Boni der Fokusse. Der Weg dorthin braucht dreimal die teuerste Wahl. `tools/tests/test_trost.py` prüft das.
+- Stabilität: Im schlechtesten Weg durch alle drei Ketten bleiben 20 % vor Trost und 10 % nach einer Niederlage, ohne die Boni der Fokusse und ohne die Events aus #27, die beides verschieben können. Der Weg dorthin braucht dreimal die teuerste Wahl. `tools/tests/test_trost.py` prüft das.
 - Eine Niederlage kostet rund 700 Rekruten (20.000 Tote mal 3,5 %).
 
 ## Flags und Variablen

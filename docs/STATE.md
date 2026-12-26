@@ -12,6 +12,7 @@ Hier steht jede Variable und jedes Flag, das mehr als ein Feature liest oder sch
 | `aot_wall_rose` | PDS | 0–100 | 100 | Integrität Wall Rose | #22 | angelegt |
 | `aot_wall_sina` | PDS | 0–100 | 100 | Integrität Wall Sina | #22 | angelegt |
 | `aot_refugees` | PDS | ab 0 | 0 | Flüchtlinge in Tausend, die bisher einen Ring nach innen gezogen sind. Die Toten der Rückeroberung (#26) sind abgezogen, #27 darf den Wert senken | #22, #26, #27 | angelegt |
+| `aot_hunger` | PDS | 0–99 | 15, einen Monatswechsel nach dem Fall von Maria | Hunger hinter Wall Rose, bestimmt die Stufe der Hungersnot. Nur über die Effekte im Abschnitt „Hungersnot“ ändern | #27 | angelegt |
 | `aot_reclaim_dead` | PDS | 32–240 | 0 (nicht gesetzt) | Tote der gescheiterten Rückeroberung in Tausend | #26 | angelegt |
 | `aot_knowledge` | PDS | 0–100 | 0 | Wissen über Titanen und Außenwelt | MVP-28 | angelegt |
 | `aot_titan_pressure` | State | 0–100 | 20–40, zufällig beim Fall von Maria | Druck der Titanen auf ein Tor von Wall Rose (1089–1092). 1099–1102 tragen eine Kopie. Nur über `aot_change_titan_pressure` ändern | #24 | angelegt |
@@ -51,6 +52,7 @@ Startwerte der Mauern und des Wissens sind Platzhalter. Die Einfluss-Werte komme
 | `aot_reclaim_armed` | Country (PDS) | Die Flüchtlinge bekamen Gewehre mit | #26 | angelegt |
 | `aot_reclaim_failed` | Country (PDS) | Die Rückeroberung ist gescheitert und abgeschlossen, regulär ab dem 27. März, spätestens Ende Juli 1937 | #26, #28 | angelegt |
 | `aot_reclaim_names_read`, `aot_reclaim_called_heroes` | Country (PDS) | Was danach erzählt wird: jeder Name oder ein Heldentod mit Schuld beim Survey Corps. Genau eines ist gesetzt | #26 | angelegt |
+| `aot_hunger_ready` | Country (PDS) | Hunger und Flüchtlings-Decisions sind aktiv, ab dem ersten Monatswechsel nach dem Fall von Maria | #27 | angelegt |
 | `aot_trost_held`, `aot_trost_lost` | Country (PDS) | Ausgang der Schlacht um Trost, spätestens Januar 1938. Genau eines ist gesetzt | #28 | angelegt |
 | `aot_trost_retaken` | Country (PDS) | Paradis hat Trost nach der Niederlage selbst zurückerobert | #28 | angelegt |
 | `aot_trost_evacuated` | Country (PDS) | Die Kadetten brachten zuerst die Menschen aus Trost hinaus | #28 | angelegt |
@@ -89,12 +91,14 @@ Die neun Fokusse des Asts „Defense“ (#25) rufen jeden der drei Effekte genau
 
 ## Hungersnot
 
-Der Nationalgeist „Famine“ (`common/ideas/aot_famine_ideas.txt`) hat drei Stufen, Stufe 1 ist die schlimmste. Er beginnt mit der Rückeroberung (#26) am 20. Februar 1937. Im Scope PDS nur über diese Effekte ändern:
+Der Nationalgeist „Famine“ (`common/ideas/aot_famine_ideas.txt`) hat drei Stufen, Stufe 1 ist die schlimmste. Die Stufe folgt dem Hunger (`aot_hunger`, #27): ab 25 Stufe 3, ab 50 Stufe 2, ab 75 Stufe 1. Die Rückeroberung (#26) setzt am 20. Februar 1937 mindestens 75. Im Scope PDS nur über diese Effekte ändern:
 
-- `aot_lower_famine`: eine Stufe besser, nach Stufe 3 ist der Geist weg
-- `aot_raise_famine`: eine Stufe schlimmer, ohne Geist beginnt er bei Stufe 3
+- `aot_lower_famine`: Hunger -25, also eine Stufe besser, nach Stufe 3 ist der Geist weg
+- `aot_raise_famine`: Hunger +25, also eine Stufe schlimmer
+- `aot_empty_granaries`: Hunger auf mindestens 75
+- `aot_change_hunger`: Hunger um `aot_hunger_change` ändern (Temp-Variable vorher setzen)
 
-Ab der Rückeroberung bleiben je nach Wahl Stufe 1, 2 oder 3 übrig. Das Ende der Hungersnot gehört zu #27. Werte: `docs/events/aot_reclaim.md`.
+Ab der Rückeroberung bleiben je nach Wahl Stufe 1, 2 oder 3 übrig. Danach senken Ernte, Fokusse und „Aid the Refugees“ den Hunger weiter. Aufbau und Werte: `docs/events/aot_refugees.md`.
 
 ## Gemeinsame Dateien
 

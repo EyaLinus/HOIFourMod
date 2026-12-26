@@ -16,13 +16,10 @@ country_event = {
 		NOT = { has_country_flag = aot_reclaim_started }
 	}
 
-	# Three calls reach the worst stage from any other
 	immediate = {
 		hidden_effect = {
 			set_country_flag = aot_reclaim_started
-			aot_raise_famine = yes
-			aot_raise_famine = yes
-			aot_raise_famine = yes
+			aot_empty_granaries = yes
 		}
 	}
 

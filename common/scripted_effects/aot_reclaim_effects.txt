@@ -8,53 +8,6 @@ aot_schedule_reclaim = {
 	}
 }
 
-##### Famine #####
-# Scope: country (PDS), for every feature. Stage 1 is the worst, after stage 3 the spirit is gone.
-
-aot_lower_famine = {
-	if = {
-		limit = { has_idea = aot_famine_idea_1 }
-		swap_ideas = {
-			remove_idea = aot_famine_idea_1
-			add_idea = aot_famine_idea_2
-		}
-	}
-	else_if = {
-		limit = { has_idea = aot_famine_idea_2 }
-		swap_ideas = {
-			remove_idea = aot_famine_idea_2
-			add_idea = aot_famine_idea_3
-		}
-	}
-	else_if = {
-		limit = { has_idea = aot_famine_idea_3 }
-		remove_ideas = aot_famine_idea_3
-	}
-}
-
-aot_raise_famine = {
-	if = {
-		limit = { has_idea = aot_famine_idea_3 }
-		swap_ideas = {
-			remove_idea = aot_famine_idea_3
-			add_idea = aot_famine_idea_2
-		}
-	}
-	else_if = {
-		limit = { has_idea = aot_famine_idea_2 }
-		swap_ideas = {
-			remove_idea = aot_famine_idea_2
-			add_idea = aot_famine_idea_1
-		}
-	}
-	else_if = {
-		limit = {
-			NOT = { has_idea = aot_famine_idea_1 }
-		}
-		add_ideas = aot_famine_idea_3
-	}
-}
-
 ##### Losses #####
 
 # Scope: country (PDS). The states behind Wall Rose, aot_reclaim_dead and aot_refugees must all
@@ -117,6 +70,7 @@ aot_fail_reclaim = {
 		min = 0
 		max = 10000
 	}
+	aot_update_hunger_growth = yes
 }
 
 # Scope: country (PDS). The four influences must still add up to 100 afterwards.

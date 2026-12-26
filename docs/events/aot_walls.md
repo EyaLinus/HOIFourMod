@@ -83,4 +83,4 @@ Kein DLC. Widerstand in den verlorenen States ist für TTN abgeschaltet.
 - Alle Zahlen sind Startwerte.
 - Niedrige Integrität hat bei Rose und Sina vor dem Keller keine Folge. Wenn sich das im Spieltest leer anfühlt, wäre ein Malus unter 50 der nächste Schritt.
 - Die Rückeroberung einer Mauer (Flag löschen, Integrität und Festung herstellen) folgt mit MVP-41.
-- Die Flüchtlinge haben noch keine Folgen, das kommt mit #27.
+- Folgen der Flüchtlinge: `docs/events/aot_refugees.md`.

@@ -1,0 +1,270 @@
+add_namespace = aot_random
+
+# Fired by aot_monthly_random_event, never twice within a year. Design and numbers:
+# docs/events/aot_random.md
+
+# Church
+country_event = {
+	id = aot_random.1
+	title = aot_random.1.t
+	desc = aot_random.1.d
+	picture = GFX_report_event_generic_conference
+	is_triggered_only = yes
+
+	option = {
+		name = aot_random.1.a
+		add_stability = 0.03
+		custom_effect_tooltip = aot_random_wall_minus_5_tt
+		hidden_effect = {
+			set_temp_variable = { aot_wall_damage = 5 }
+			aot_damage_wall_rose = yes
+		}
+		ai_chance = { base = 50 }
+	}
+	option = {
+		name = aot_random.1.b
+		add_stability = -0.02
+		custom_effect_tooltip = aot_random_wall_plus_5_tt
+		hidden_effect = {
+			set_temp_variable = { aot_wall_repair = 5 }
+			aot_repair_wall_rose = yes
+		}
+		ai_chance = { base = 50 }
+	}
+}
+
+# Church
+country_event = {
+	id = aot_random.2
+	title = aot_random.2.t
+	desc = aot_random.2.d
+	picture = GFX_report_event_generic_conference
+	is_triggered_only = yes
+
+	option = {
+		name = aot_random.2.a
+		add_stability = -0.02
+		add_war_support = 0.04
+		ai_chance = { base = 50 }
+	}
+	option = {
+		name = aot_random.2.b
+		add_stability = 0.03
+		add_war_support = -0.03
+		ai_chance = { base = 50 }
+	}
+}
+
+# Church
+country_event = {
+	id = aot_random.3
+	title = aot_random.3.t
+	desc = aot_random.3.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+
+	option = {
+		name = aot_random.3.a
+		custom_effect_tooltip = aot_hunger_minus_5_tt
+		add_war_support = -0.03
+		hidden_effect = {
+			set_temp_variable = { aot_hunger_change = -5 }
+			aot_change_hunger = yes
+		}
+		ai_chance = { base = 50 }
+	}
+	option = {
+		name = aot_random.3.b
+		custom_effect_tooltip = aot_hunger_minus_5_tt
+		add_political_power = -30
+		hidden_effect = {
+			set_temp_variable = { aot_hunger_change = -5 }
+			aot_change_hunger = yes
+		}
+		ai_chance = { base = 50 }
+	}
+}
+
+# Famine
+country_event = {
+	id = aot_random.4
+	title = aot_random.4.t
+	desc = aot_random.4.d
+	picture = GFX_report_event_generic_riot
+	is_triggered_only = yes
+
+	option = {
+		name = aot_random.4.a
+		add_stability = -0.02
+		custom_effect_tooltip = aot_shiganshina_blame_tt
+		hidden_effect = {
+			aot_fall_garrison_loses_to_mp = yes
+		}
+		ai_chance = { base = 40 }
+	}
+	option = {
+		name = aot_random.4.b
+		custom_effect_tooltip = aot_hunger_minus_5_tt
+		add_political_power = -30
+		hidden_effect = {
+			set_temp_variable = { aot_hunger_change = -5 }
+			aot_change_hunger = yes
+		}
+		ai_chance = { base = 60 }
+	}
+}
+
+# Famine
+country_event = {
+	id = aot_random.5
+	title = aot_random.5.t
+	desc = aot_random.5.d
+	picture = GFX_report_event_generic_train
+	is_triggered_only = yes
+
+	option = {
+		name = aot_random.5.a
+		add_stability = 0.02
+		add_political_power = -30
+		ai_chance = { base = 60 }
+	}
+	option = {
+		name = aot_random.5.b
+		custom_effect_tooltip = aot_hunger_plus_5_tt
+		hidden_effect = {
+			set_temp_variable = { aot_hunger_change = 5 }
+			aot_change_hunger = yes
+		}
+		ai_chance = { base = 40 }
+	}
+}
+
+# Famine
+country_event = {
+	id = aot_random.6
+	title = aot_random.6.t
+	desc = aot_random.6.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+
+	option = {
+		name = aot_random.6.a
+		add_political_power = -40
+		ai_chance = { base = 60 }
+	}
+	option = {
+		name = aot_random.6.b
+		add_stability = -0.04
+		ai_chance = { base = 30 }
+	}
+	option = {
+		name = aot_random.6.c
+		custom_effect_tooltip = aot_random_fever_tt
+		hidden_effect = {
+			aot_lose_refugees_to_fever = yes
+		}
+		ai_chance = { base = 10 }
+	}
+}
+
+# Famine
+country_event = {
+	id = aot_random.7
+	title = aot_random.7.t
+	desc = aot_random.7.d
+	picture = GFX_report_event_generic_army
+	is_triggered_only = yes
+
+	option = {
+		name = aot_random.7.a
+		trigger = { has_manpower > 2999 }
+		custom_effect_tooltip = aot_hunger_minus_5_tt
+		add_manpower = -3000
+		hidden_effect = {
+			set_temp_variable = { aot_hunger_change = -5 }
+			aot_change_hunger = yes
+		}
+		ai_chance = { base = 50 }
+	}
+	option = {
+		name = aot_random.7.b
+		add_war_support = 0.02
+		ai_chance = { base = 50 }
+	}
+}
+
+# Nobility
+country_event = {
+	id = aot_random.8
+	title = aot_random.8.t
+	desc = aot_random.8.d
+	picture = GFX_report_event_generic_conference
+	is_triggered_only = yes
+
+	option = {
+		name = aot_random.8.a
+		custom_effect_tooltip = aot_hunger_minus_5_tt
+		add_political_power = -40
+		custom_effect_tooltip = aot_shiganshina_truth_tt
+		hidden_effect = {
+			set_temp_variable = { aot_hunger_change = -5 }
+			aot_change_hunger = yes
+			aot_fall_nobility_loses_to_scouts = yes
+		}
+		ai_chance = { base = 50 }
+	}
+	option = {
+		name = aot_random.8.b
+		add_political_power = 30
+		add_stability = -0.02
+		ai_chance = { base = 50 }
+	}
+}
+
+# Nobility
+country_event = {
+	id = aot_random.9
+	title = aot_random.9.t
+	desc = aot_random.9.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+
+	option = {
+		name = aot_random.9.a
+		add_political_power = 50
+		custom_effect_tooltip = aot_reclaim_called_heroes_tt
+		hidden_effect = {
+			aot_reclaim_scouts_lose_to_nobility = yes
+		}
+		ai_chance = { base = 50 }
+	}
+	option = {
+		name = aot_random.9.b
+		add_war_support = 0.02
+		ai_chance = { base = 50 }
+	}
+}
+
+# Nobility
+country_event = {
+	id = aot_random.10
+	title = aot_random.10.t
+	desc = aot_random.10.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+
+	option = {
+		name = aot_random.10.a
+		add_stability = 0.03
+		custom_effect_tooltip = aot_shiganshina_blame_tt
+		hidden_effect = {
+			aot_fall_garrison_loses_to_mp = yes
+		}
+		ai_chance = { base = 40 }
+	}
+	option = {
+		name = aot_random.10.b
+		add_political_power = -30
+		ai_chance = { base = 60 }
+	}
+}
