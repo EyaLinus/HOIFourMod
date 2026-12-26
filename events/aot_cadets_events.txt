@@ -38,7 +38,10 @@ country_event = {
 	is_triggered_only = yes
 
 	immediate = {
-		hidden_effect = { aot_start_graduation = yes }
+		hidden_effect = {
+			aot_start_graduation = yes
+			aot_schedule_trost = yes
+		}
 	}
 
 	# Decide in the decision category

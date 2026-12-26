@@ -1,0 +1,79 @@
+# Battle of Trost (#28). Design and numbers: docs/events/aot_trost.md
+
+# Scope: country (PDS), when the 104th graduates. The class is handed out within 30 days
+aot_schedule_trost = {
+	if = {
+		limit = {
+			NOT = { has_country_flag = aot_trost_scheduled }
+		}
+		set_country_flag = aot_trost_scheduled
+		country_event = {
+			id = aot_trost.90
+			days = 32	# 2 November 1937
+		}
+	}
+}
+
+##### Gate #####
+# Scope: country (PDS)
+
+aot_break_trost_gate = {
+	1091 = {
+		set_building_level = {
+			type = bunker
+			level = 2
+			province = { id = 13741 }
+		}
+	}
+}
+
+aot_seal_trost_gate = {
+	1091 = {
+		set_building_level = {
+			type = bunker
+			level = 4
+			province = { id = 13741 }
+		}
+	}
+}
+
+##### Outcome #####
+
+# Scope: country (PDS)
+aot_close_trost_mission = {
+	if = {
+		limit = { has_active_mission = aot_hold_trost }
+		remove_mission = aot_hold_trost
+	}
+}
+
+# Scope: country (PDS). 50,000 leave Trost, those who arrive count as refugees. States and
+# aot_refugees must change by the same number, tools/tests/test_trost.py checks that.
+aot_lose_trost = {
+	set_temp_variable = { aot_wall_damage = 25 }
+	aot_damage_wall_rose = yes
+	1091 = { add_manpower = -50000 }
+	1101 = { add_manpower = 30000 }
+	add_to_variable = { aot_refugees = 30 }
+	if = {
+		limit = { has_country_flag = aot_trost_evacuated }
+		1101 = { add_manpower = 10000 }
+		add_to_variable = { aot_refugees = 10 }
+	}
+}
+
+# Scope: country (PDS). The four influences must still add up to 100 afterwards.
+aot_trost_nobility_loses_to_garrison = {
+	if = {
+		limit = {
+			check_variable = {
+				var = aot_inf_nobility
+				value = 5
+				compare = greater_than_or_equals
+			}
+		}
+		subtract_from_variable = { aot_inf_nobility = 5 }
+		add_to_variable = { aot_inf_garrison = 5 }
+		aot_update_branch_status = yes
+	}
+}

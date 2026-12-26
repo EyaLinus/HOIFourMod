@@ -53,6 +53,10 @@ Startwerte der Mauern und des Wissens sind Platzhalter. Die Einfluss-Werte komme
 | `aot_reclaim_failed` | Country (PDS) | Die Rückeroberung ist gescheitert und abgeschlossen, regulär ab dem 27. März, spätestens Ende Juli 1937 | #26, #28 | angelegt |
 | `aot_reclaim_names_read`, `aot_reclaim_called_heroes` | Country (PDS) | Was danach erzählt wird: jeder Name oder ein Heldentod mit Schuld beim Survey Corps. Genau eines ist gesetzt | #26 | angelegt |
 | `aot_hunger_ready` | Country (PDS) | Hunger und Flüchtlings-Decisions sind aktiv, ab dem ersten Monatswechsel nach dem Fall von Maria | #27 | angelegt |
+| `aot_trost_held`, `aot_trost_lost` | Country (PDS) | Ausgang der Schlacht um Trost, spätestens Januar 1938. Genau eines ist gesetzt | #28 | angelegt |
+| `aot_trost_retaken` | Country (PDS) | Paradis hat Trost nach der Niederlage selbst zurückerobert | #28 | angelegt |
+| `aot_trost_evacuated` | Country (PDS) | Die Kadetten brachten zuerst die Menschen aus Trost hinaus | #28 | angelegt |
+| `aot_trost_cadet_trusted`, `aot_trost_cadet_chained` | Country (PDS) | Was mit Eren geschah: Pixis vertraut ihm oder er liegt in Ketten. Höchstens eines ist gesetzt, keines nach einer Niederlage in der ersten Woche | #28 | angelegt |
 | `aot_basement_reached` | Global | „The Basement“ ist abgeschlossen; erst danach können Rose und Sina durch Integrität 0 fallen. Nur über den Effekt `aot_reach_basement` setzen, er deckt auch Name und Flagge von Marley auf | #8, #22, MVP-41 | angelegt |
 | `aot_titan_wave_utopia`, `_karanes`, `_trost`, `_krolva` | Country (TTN) | Eine Welle greift dieses Tor an. Solange ein Flag gesetzt ist, greift die KI dort an, und es kommen keine neuen stehenden Divisionen. Löschen nur über `aot_end_titan_wave`, Abfrage über den Trigger `aot_titan_wave_active` | #21, #24 | angelegt |
 | `aot_titan_gather_utopia`, `_karanes`, `_trost`, `_krolva` | Country (TTN) | Die 14 Tage Vorwarnung laufen, die Titanen sammeln sich vor diesem Tor. Abfrage über den Trigger `aot_titan_wave_gathering` | #24 | angelegt |

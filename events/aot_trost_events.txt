@@ -1,0 +1,321 @@
+add_namespace = aot_trost
+
+# Design and numbers: docs/events/aot_trost.md
+
+# Warning, 14 days before the attack. Fired by aot_announce_titan_wave
+country_event = {
+	id = aot_trost.1
+	title = aot_trost.1.t
+	desc = aot_trost.1.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+
+	option = {
+		name = aot_trost.1.a
+		custom_effect_tooltip = aot_trost_warning_tt
+	}
+}
+
+# The gate breaks. Fired by aot_begin_titan_wave
+country_event = {
+	id = aot_trost.2
+	title = aot_trost.2.t
+	desc = aot_trost.2.d
+	picture = GFX_report_event_generic_riot
+	is_triggered_only = yes
+
+	immediate = {
+		hidden_effect = {
+			aot_break_trost_gate = yes
+			activate_mission = aot_hold_trost
+			country_event = {
+				id = aot_trost.3
+				days = 7
+			}
+		}
+	}
+
+	option = {
+		name = aot_trost.2.a
+		custom_effect_tooltip = aot_trost_gate_broken_tt
+		add_manpower = 3000
+		add_stability = -0.02
+		ai_chance = { base = 50 }
+	}
+	option = {
+		name = aot_trost.2.b
+		custom_effect_tooltip = aot_trost_gate_broken_tt
+		add_political_power = -25
+		custom_effect_tooltip = aot_trost_evacuated_tt
+		set_country_flag = aot_trost_evacuated
+		ai_chance = { base = 50 }
+	}
+}
+
+# The Titan exists only in the text. The choice changes the story, not the fight
+country_event = {
+	id = aot_trost.3
+	title = aot_trost.3.t
+	desc = aot_trost.3.d
+	picture = GFX_report_event_generic_army
+	is_triggered_only = yes
+
+	trigger = {
+		TTN = { has_country_flag = aot_titan_wave_trost }
+		has_active_mission = aot_hold_trost
+	}
+
+	option = {
+		name = aot_trost.3.a
+		add_stability = -0.02
+		add_war_support = 0.05
+		set_country_flag = aot_trost_cadet_trusted
+		ai_chance = { base = 60 }
+	}
+	option = {
+		name = aot_trost.3.b
+		add_stability = 0.03
+		custom_effect_tooltip = aot_trost_cadet_chained_tt
+		set_country_flag = aot_trost_cadet_chained
+		hidden_effect = { aot_reclaim_scouts_lose_to_nobility = yes }
+		ai_chance = { base = 40 }
+	}
+}
+
+# Trost holds. Fired by aot_finish_wave_repelled
+country_event = {
+	id = aot_trost.4
+	title = aot_trost.4.t
+	desc = {
+		text = aot_trost.4.d_trusted
+		trigger = { has_country_flag = aot_trost_cadet_trusted }
+	}
+	desc = {
+		text = aot_trost.4.d_masons
+		trigger = {
+			NOT = { has_country_flag = aot_trost_cadet_trusted }
+		}
+	}
+	picture = GFX_report_event_generic_military_parade
+	is_triggered_only = yes
+
+	immediate = {
+		hidden_effect = {
+			set_country_flag = aot_trost_held
+			aot_close_trost_mission = yes
+			aot_seal_trost_gate = yes
+			country_event = {
+				id = aot_trost.7
+				days = 14
+			}
+		}
+	}
+
+	option = {
+		name = aot_trost.4.a
+		custom_effect_tooltip = aot_trost_sealed_tt
+		add_stability = 0.08
+		add_war_support = 0.1
+		add_political_power = 100
+		army_experience = 25
+		custom_effect_tooltip = aot_trost_credit_scouts_tt
+		hidden_effect = { aot_fall_nobility_loses_to_scouts = yes }
+		ai_chance = { base = 50 }
+	}
+
+	option = {
+		name = aot_trost.4.b
+		custom_effect_tooltip = aot_trost_sealed_tt
+		add_stability = 0.08
+		add_war_support = 0.1
+		add_political_power = 100
+		army_experience = 25
+		custom_effect_tooltip = aot_trost_credit_garrison_tt
+		hidden_effect = { aot_trost_nobility_loses_to_garrison = yes }
+		ai_chance = { base = 50 }
+	}
+}
+
+# Trost is lost, Wall Rose holds. Fired by aot_finish_wave_breach
+country_event = {
+	id = aot_trost.5
+	title = aot_trost.5.t
+	desc = aot_trost.5.d
+	picture = GFX_report_event_generic_riot
+	is_triggered_only = yes
+
+	immediate = {
+		hidden_effect = {
+			set_country_flag = aot_trost_lost
+			set_variable = { aot_trost_lost_days = 0 }
+			aot_close_trost_mission = yes
+			aot_lose_trost = yes
+			country_event = {
+				id = aot_trost.91
+				days = 7
+			}
+			country_event = {
+				id = aot_trost.7
+				days = 14
+			}
+		}
+	}
+
+	option = {
+		name = aot_trost.5.a
+		custom_effect_tooltip = aot_trost_lost_tt
+		add_stability = -0.04
+		ai_chance = { base = 50 }
+	}
+	option = {
+		name = aot_trost.5.b
+		custom_effect_tooltip = aot_trost_lost_tt
+		add_stability = -0.06
+		add_war_support = 0.05
+		ai_chance = { base = 50 }
+	}
+}
+
+# The district is free again, retaken or left by the Titans. Fired by aot_trost.91
+country_event = {
+	id = aot_trost.6
+	title = aot_trost.6.t
+	desc = {
+		text = aot_trost.6.d_retaken
+		trigger = { has_country_flag = aot_trost_retaken }
+	}
+	desc = {
+		text = aot_trost.6.d_left
+		trigger = {
+			NOT = { has_country_flag = aot_trost_retaken }
+		}
+	}
+	picture = GFX_report_event_generic_army
+	is_triggered_only = yes
+
+	option = {
+		name = aot_trost.6.a
+		trigger = { has_country_flag = aot_trost_retaken }
+		custom_effect_tooltip = aot_trost_sealed_tt
+		add_stability = 0.05
+		add_war_support = 0.05
+	}
+	option = {
+		name = aot_trost.6.b
+		trigger = {
+			NOT = { has_country_flag = aot_trost_retaken }
+		}
+		custom_effect_tooltip = aot_trost_patched_tt
+	}
+}
+
+# The first two years. Nothing ends here, the game goes on
+country_event = {
+	id = aot_trost.7
+	title = aot_trost.7.t
+	desc = {
+		text = aot_trost.7.d_held
+		trigger = { has_country_flag = aot_trost_held }
+	}
+	desc = {
+		text = aot_trost.7.d_retaken
+		trigger = {
+			NOT = { has_country_flag = aot_trost_held }
+			has_country_flag = aot_trost_retaken
+		}
+	}
+	desc = {
+		text = aot_trost.7.d_lost
+		trigger = {
+			NOT = { has_country_flag = aot_trost_held }
+			NOT = { has_country_flag = aot_trost_retaken }
+		}
+	}
+	picture = GFX_report_event_generic_conference
+	is_triggered_only = yes
+
+	option = {
+		name = aot_trost.7.a
+		custom_effect_tooltip = aot_trost_goes_on_tt
+	}
+}
+
+##### Timers, never shown #####
+
+# Every week from 2 November 1937 until the last wave is announced. From 2 December on it no
+# longer waits for the safety net or the rest after a breach
+country_event = {
+	id = aot_trost.90
+	hidden = yes
+	is_triggered_only = yes
+
+	trigger = {
+		has_global_flag = aot_maria_fallen
+		NOT = { has_global_flag = aot_rose_fallen }
+		TTN = { check_variable = { aot_wave_number < 6 } }
+	}
+
+	immediate = {
+		if = {
+			limit = {
+				aot_titan_wave_gathering = no
+				TTN = { aot_titan_wave_active = no }
+				OR = {
+					date > 1937.12.1
+					AND = {
+						date > 1937.10.31
+						has_country_flag = aot_reclaim_failed
+						aot_titan_wave_possible = yes
+					}
+				}
+			}
+			TTN = { aot_announce_trost_wave = yes }
+		}
+		else = {
+			country_event = {
+				id = aot_trost.90
+				days = 7
+			}
+		}
+	}
+}
+
+# Every week after the defeat, until Trost is free again
+country_event = {
+	id = aot_trost.91
+	hidden = yes
+	is_triggered_only = yes
+
+	trigger = {
+		has_country_flag = aot_trost_lost
+		NOT = { has_country_flag = aot_trost_retaken }
+		NOT = { has_global_flag = aot_rose_fallen }
+	}
+
+	immediate = {
+		add_to_variable = { aot_trost_lost_days = 7 }
+		if = {
+			limit = {
+				controls_province = 13740
+				controls_province = 13741
+			}
+			set_country_flag = aot_trost_retaken
+			aot_seal_trost_gate = yes
+			country_event = aot_trost.6
+		}
+		else_if = {
+			limit = { check_variable = { aot_trost_lost_days > 118 } }
+			TTN = {
+				set_temp_variable = { aot_gate_to_clear = 3 }
+				aot_clear_gate = yes
+			}
+			country_event = aot_trost.6
+		}
+		else = {
+			country_event = {
+				id = aot_trost.91
+				days = 7
+			}
+		}
+	}
+}

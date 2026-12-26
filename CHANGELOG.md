@@ -24,3 +24,4 @@
 - Fokusbaum für Paradis mit dem ersten Ast „Defense“: neun Fokusse zu Mauern, Garnison und Flüchtlingen bauen alle Start-Mali ab, einer bringt die dritte ODM-Division
 - Gescheiterte Rückeroberung von Wall Maria im Frühjahr 1937: Der Spieler entscheidet, wie viele Flüchtlinge gehen, und tauscht damit Menschen gegen eine mildere Hungersnot
 - Flüchtlinge bringen zuerst Rekruten und danach Hunger. Die Hungersnot hat drei Stufen, dagegen helfen Ernte, Fokusse und die Entscheidung „Aid the Refugees“. Zehn Zufallsevents zu Mauerkult, Hungersnot und Adel, keines zweimal in einem Jahr
+- Schlacht um Trost: Im November 1937 bricht das Tor, und die sechste Welle greift an. Wer 30 Tage hält, versiegelt es wieder, danach zieht ein Event Bilanz über die ersten zwei Jahre
