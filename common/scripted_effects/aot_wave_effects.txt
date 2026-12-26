@@ -261,15 +261,33 @@ aot_announce_titan_wave = {
 		1106 = { aot_spawn_wave_here = yes }
 	}
 	log = "aot: wave [?aot_wave_number|0] announced at gate [?aot_wave_gate|0], day [?aot_wave_clock|0]"
-	PDS = { country_event = aot_waves.1 }
+	if = {
+		limit = { check_variable = { aot_wave_number > 5 } }
+		PDS = { country_event = aot_trost.1 }
+	}
+	else = {
+		PDS = { country_event = aot_waves.1 }
+	}
 	country_event = {
 		id = aot_waves.90
 		days = 14
 	}
 }
 
-# Scope: country (TTN). Wave 6 for #28: the biggest one, always at Trost. Ends the schedule.
+# Scope: country (TTN). Wave 6 (#28): the biggest one, always at Trost. Ends the schedule. Its
+# texts, the broken gate and both outcomes are in events/aot_trost_events.txt.
 aot_announce_trost_wave = {
+	# Only after a long occupation, the battle needs Paradis in the district
+	if = {
+		limit = {
+			OR = {
+				controls_province = 13740
+				controls_province = 13741
+			}
+		}
+		set_temp_variable = { aot_gate_to_clear = 3 }
+		aot_clear_gate = yes
+	}
 	set_variable = { aot_wave_number = 5 }
 	set_variable = { aot_wave_gate = 3 }
 	aot_announce_titan_wave = yes
@@ -342,6 +360,10 @@ aot_begin_titan_wave = {
 		set_country_flag = aot_titan_wave_krolva
 	}
 	log = "aot: wave [?aot_wave_number|0] begins"
+	if = {
+		limit = { check_variable = { aot_wave_number > 5 } }
+		PDS = { country_event = aot_trost.2 }
+	}
 	country_event = {
 		id = aot_waves.91
 		days = 1
@@ -360,11 +382,19 @@ aot_watch_titan_wave = {
 		limit = { aot_titans_took_wave_gate = yes }
 		aot_finish_wave_breach = yes
 	}
+	# Trost is over when the mission aot_hold_trost runs out. No safety net there, it would hand
+	# out the victory. Day 33 only matters if the mission is missing.
 	else_if = {
 		limit = {
 			OR = {
-				check_variable = { aot_wave_days > 29 }
-				aot_paradis_near_collapse = yes
+				check_variable = { aot_wave_days > 32 }
+				AND = {
+					check_variable = { aot_wave_number < 6 }
+					OR = {
+						check_variable = { aot_wave_days > 29 }
+						aot_paradis_near_collapse = yes
+					}
+				}
 			}
 		}
 		aot_finish_wave_repelled = yes
@@ -400,7 +430,13 @@ aot_finish_wave_repelled = {
 		1092 = { aot_change_titan_pressure = yes }
 	}
 	log = "aot: wave [?aot_wave_number|0] over after [?aot_wave_days|0] days"
-	PDS = { country_event = aot_waves.2 }
+	if = {
+		limit = { check_variable = { aot_wave_number > 5 } }
+		PDS = { country_event = aot_trost.4 }
+	}
+	else = {
+		PDS = { country_event = aot_waves.2 }
+	}
 }
 
 # Internal, scope: country (TTN). The Titans stay in the district, Wall Rose itself holds.
@@ -411,14 +447,20 @@ aot_finish_wave_breach = {
 	set_variable = { aot_wave_pause_until = aot_wave_clock }
 	add_to_variable = { aot_wave_pause_until = 83 }
 	log = "aot: wave [?aot_wave_number|0] broke through after [?aot_wave_days|0] days"
-	PDS = {
-		set_temp_variable = { aot_wall_damage = 15 }
-		aot_damage_wall_rose = yes
-		country_event = aot_waves.3
+	if = {
+		limit = { check_variable = { aot_wave_number > 5 } }
+		PDS = { country_event = aot_trost.5 }
 	}
-	country_event = {
-		id = aot_waves.92
-		days = 60
+	else = {
+		PDS = {
+			set_temp_variable = { aot_wall_damage = 15 }
+			aot_damage_wall_rose = yes
+			country_event = aot_waves.3
+		}
+		country_event = {
+			id = aot_waves.92
+			days = 60
+		}
 	}
 }
 

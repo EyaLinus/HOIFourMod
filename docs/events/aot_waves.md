@@ -60,7 +60,7 @@ if = {
 }
 ```
 
-`aot_titan_wave_possible` prüft Abstand, Pause nach Durchbruch und Sicherheitsnetz. Kommt Welle 5 nach Plan, ist Trost ab November frei. Bei größter Verschiebung erst ab Dezember, nach einem späten Durchbruch auch später. #28 braucht dafür eine Regel. Für einen eigenen Ablauf in Trost müsste #28 außerdem die Texte von `aot_waves.2` und `.3` ersetzen.
+`aot_titan_wave_possible` prüft Abstand, Pause nach Durchbruch und Sicherheitsnetz. Trost wartet darauf höchstens bis zum 1. Dezember 1937. Welle 6 hat eigene Texte, ein eigenes Ende und kein Sicherheitsnetz, siehe `docs/events/aot_trost.md`.
 
 ## Events
 

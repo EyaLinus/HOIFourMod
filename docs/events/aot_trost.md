@@ -55,7 +55,7 @@ Sofort: Festung in 13741 auf 2, Mission `aot_hold_trost`, Event 3 nach 7 Tagen.
 
 | Option | Effekte | KI-Gewicht |
 |---|---|---|
-| a: Die Kadetten kämpfen mit | 3.000 Manpower, Stabilität -3 % | 50 |
+| a: Die Kadetten kämpfen mit | 3.000 Manpower, Stabilität -2 % | 50 |
 | b: Die Kadetten bringen die Leute hinaus | politische Macht -25, Flag `aot_trost_evacuated`: bei einer Niederlage 10.000 Tote weniger | 50 |
 
 ### `aot_trost.3` Ein Titan, der Titanen tötet
@@ -64,7 +64,7 @@ Kommt nur, solange die Schlacht läuft.
 
 | Option | Effekte | KI-Gewicht |
 |---|---|---|
-| a: Pixis vertrauen | Stabilität -3 %, Kriegsunterstützung +5 %, Flag `aot_trost_cadet_trusted` | 60 |
+| a: Pixis vertrauen | Stabilität -2 %, Kriegsunterstützung +5 %, Flag `aot_trost_cadet_trusted` | 60 |
 | b: In Ketten legen | Stabilität +3 %, 5 Einfluss vom Survey Corps zum Adel, Flag `aot_trost_cadet_chained` | 40 |
 
 Die Wahl ändert den Text des Sieges, nicht den Kampf. Der Titan ist keine Einheit und keine Mechanik.
@@ -81,8 +81,8 @@ Sofort: Flag `aot_trost_lost`, Wall Rose -25 Integrität, Event 7 nach 14 Tagen.
 
 | Option | Effekte | KI-Gewicht |
 |---|---|---|
-| a: Das innere Tor halten | Stabilität -5 % | 50 |
-| b: Sofort zurückschlagen | Stabilität -8 %, Kriegsunterstützung +5 % | 50 |
+| a: Das innere Tor halten | Stabilität -4 % | 50 |
+| b: Sofort zurückschlagen | Stabilität -6 %, Kriegsunterstützung +5 % | 50 |
 
 Der Moment für einen Gegenangriff ist günstig: Das Wellenende nimmt den Titanen am Tor 95 % der Organisation.
 
@@ -103,7 +103,7 @@ Zählt Flüchtlinge, Tote der Rückeroberung, Wellen und den Zustand von Wall Ro
 
 ## Rechnung
 
-- Stabilität: Im schlechtesten Weg durch alle drei Ketten bleiben 20 % vor Trost und 6 % nach einer Niederlage, ohne die Boni der Fokusse. Der Weg dorthin braucht dreimal die teuerste Wahl. `tools/tests/test_trost.py` prüft das.
+- Stabilität: Im schlechtesten Weg durch alle drei Ketten bleiben 20 % vor Trost und 10 % nach einer Niederlage, ohne die Boni der Fokusse. Der Weg dorthin braucht dreimal die teuerste Wahl. `tools/tests/test_trost.py` prüft das.
 - Eine Niederlage kostet rund 700 Rekruten (20.000 Tote mal 3,5 %).
 
 ## Flags und Variablen

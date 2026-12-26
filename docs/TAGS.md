@@ -38,7 +38,7 @@ Muster: ein Namespace je Thema, Datei `events/<namespace>_events.txt`. „geplan
 | aot_reclaim | Gescheiterte Rückeroberung 846 | #26 | vorhanden |
 | aot_refugees | Flüchtlinge und Hungersnot | #27 | geplant |
 | aot_random | Zufallsevents | #27 | geplant |
-| aot_trost | Schlacht um Trost | #28 | geplant |
+| aot_trost | Schlacht um Trost | #28 | vorhanden |
 | aot_knowledge | Wissen-Schwellen | MVP-28 | geplant |
 | aot_expedition | Expeditionen | MVP-32 | geplant |
 | aot_regiments | Einfluss, Loyalität, Putschrisiko | MVP-33 | geplant |

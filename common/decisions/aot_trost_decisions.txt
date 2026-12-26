@@ -1,0 +1,35 @@
+# Battle of Trost (#28). Started by aot_trost.2, removed by aot_close_trost_mission
+aot_titan_threat_category = {
+	aot_hold_trost = {
+		icon = GFX_decision_generic_fortification
+
+		activation = { always = no }
+		# Holding out is the goal, nothing completes it early
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = aot_hold_trost_available_tt
+				always = no
+			}
+		}
+
+		days_mission_timeout = 30
+		is_good = yes
+		fire_only_once = no
+
+		# aot_watch_titan_wave notices a defeat only once a day, so the city is checked here too
+		timeout_effect = {
+			custom_effect_tooltip = aot_hold_trost_success_tt
+			hidden_effect = {
+				TTN = {
+					if = {
+						limit = {
+							has_country_flag = aot_titan_wave_trost
+							aot_titans_took_wave_gate = no
+						}
+						aot_finish_wave_repelled = yes
+					}
+				}
+			}
+		}
+	}
+}

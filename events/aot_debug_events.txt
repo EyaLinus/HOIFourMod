@@ -466,6 +466,70 @@ country_event = {
 	}
 }
 
+# Battle of Trost. Works only after Wall Maria has fallen, see aot_debug.60
+country_event = {
+	id = aot_debug.62
+	title = aot_debug.62.t
+	desc = aot_debug.62.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+
+	# Close
+	option = {
+		name = aot_debug.62.a
+	}
+	option = {
+		name = aot_debug.62.b
+		trigger = {
+			has_global_flag = aot_maria_fallen
+			aot_titan_wave_gathering = no
+			TTN = { aot_titan_wave_active = no }
+		}
+		hidden_effect = {
+			if = {
+				limit = {
+					NOT = { has_global_flag = aot_pressure_ready }
+				}
+				aot_init_titan_pressure = yes
+			}
+			aot_close_trost_mission = yes
+			set_country_flag = aot_trost_scheduled
+			clr_country_flag = aot_trost_evacuated
+			clr_country_flag = aot_trost_cadet_trusted
+			clr_country_flag = aot_trost_cadet_chained
+			clr_country_flag = aot_trost_held
+			clr_country_flag = aot_trost_lost
+			clr_country_flag = aot_trost_retaken
+			TTN = { aot_announce_trost_wave = yes }
+		}
+	}
+	option = {
+		name = aot_debug.62.c
+		trigger = { TTN = { has_country_flag = aot_titan_gather_trost } }
+		hidden_effect = {
+			TTN = { aot_begin_titan_wave = yes }
+		}
+	}
+	option = {
+		name = aot_debug.62.e
+		trigger = { TTN = { has_country_flag = aot_titan_wave_trost } }
+		hidden_effect = {
+			TTN = { aot_finish_wave_repelled = yes }
+		}
+	}
+	option = {
+		name = aot_debug.62.f
+		trigger = { TTN = { has_country_flag = aot_titan_wave_trost } }
+		hidden_effect = {
+			TTN = { aot_finish_wave_breach = yes }
+		}
+	}
+	option = {
+		name = aot_debug.62.g
+		country_event = aot_trost.7
+	}
+}
+
 ##### 70-79 Refugees and random events (#27) #####
 
 ##### 80-99 Expeditions, knowledge (MVP-28, MVP-32) #####
