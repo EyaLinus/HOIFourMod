@@ -1,0 +1,183 @@
+# Refugees and hunger (#27). Design, numbers and calls: docs/events/aot_refugees.md
+# Hunger is 0 to 99 and decides the stage of the famine from #26: 25, 50 and 75 are the limits.
+
+# Scope: country (PDS), monthly. Starts one month after the fall of Wall Maria at the latest.
+aot_monthly_refugees = {
+	if = {
+		limit = {
+			has_global_flag = aot_maria_fallen
+			NOT = { has_country_flag = aot_hunger_ready }
+		}
+		set_country_flag = aot_hunger_ready
+		set_temp_variable = { aot_hunger_change = 15 }
+		aot_change_hunger = yes
+		country_event = aot_refugees.1
+		# From 1 February 1936 both harvests fall into the first days of September
+		country_event = {
+			id = aot_refugees.3
+			days = 215
+		}
+		country_event = {
+			id = aot_refugees.3
+			days = 580
+		}
+	}
+	else_if = {
+		limit = { has_country_flag = aot_hunger_ready }
+		aot_update_hunger_growth = yes
+		set_temp_variable = { aot_hunger_change = aot_hunger_growth }
+		aot_change_hunger = yes
+		aot_report_famine = yes
+	}
+	log = "aot: hunger [?aot_hunger|1], growth [?aot_hunger_growth|1], refugees [?aot_refugees|0]"
+}
+
+# Scope: country (PDS). Set temp variable aot_hunger_change first.
+aot_change_hunger = {
+	add_to_variable = { aot_hunger = aot_hunger_change }
+	clamp_variable = {
+		var = aot_hunger
+		min = 0
+		max = 99
+	}
+	aot_fit_famine_to_hunger = yes
+	aot_update_hunger_growth = yes
+}
+
+# Internal, scope: country (PDS). Change per month, also shown in the decision category.
+aot_update_hunger_growth = {
+	set_variable = { aot_hunger_growth = aot_refugees }
+	multiply_variable = { aot_hunger_growth = 0.01 }
+	clamp_variable = {
+		var = aot_hunger_growth
+		min = 0
+		max = 6
+	}
+	if = {
+		limit = { has_completed_focus = aot_pds_open_storehouses }
+		subtract_from_variable = { aot_hunger_growth = 1 }
+	}
+	if = {
+		limit = { has_completed_focus = aot_pds_work_for_the_displaced }
+		subtract_from_variable = { aot_hunger_growth = 1 }
+	}
+}
+
+# Internal, scope: country (PDS)
+aot_remove_famine = {
+	if = {
+		limit = { has_idea = aot_famine_idea_1 }
+		remove_ideas = aot_famine_idea_1
+	}
+	if = {
+		limit = { has_idea = aot_famine_idea_2 }
+		remove_ideas = aot_famine_idea_2
+	}
+	if = {
+		limit = { has_idea = aot_famine_idea_3 }
+		remove_ideas = aot_famine_idea_3
+	}
+}
+
+# Internal, scope: country (PDS). Hunger has changed, the spirit follows.
+aot_fit_famine_to_hunger = {
+	if = {
+		limit = { check_variable = { aot_hunger < 25 } }
+		aot_remove_famine = yes
+	}
+	else_if = {
+		limit = { check_variable = { aot_hunger < 50 } }
+		if = {
+			limit = {
+				NOT = { has_idea = aot_famine_idea_3 }
+			}
+			aot_remove_famine = yes
+			add_ideas = aot_famine_idea_3
+		}
+	}
+	else_if = {
+		limit = { check_variable = { aot_hunger < 75 } }
+		if = {
+			limit = {
+				NOT = { has_idea = aot_famine_idea_2 }
+			}
+			aot_remove_famine = yes
+			add_ideas = aot_famine_idea_2
+		}
+	}
+	else = {
+		if = {
+			limit = {
+				NOT = { has_idea = aot_famine_idea_1 }
+			}
+			aot_remove_famine = yes
+			add_ideas = aot_famine_idea_1
+		}
+	}
+}
+
+# Scope: country (PDS). One stage better or worse, for the story.
+aot_lower_famine = {
+	set_temp_variable = { aot_hunger_change = -25 }
+	aot_change_hunger = yes
+}
+
+aot_raise_famine = {
+	set_temp_variable = { aot_hunger_change = 25 }
+	aot_change_hunger = yes
+}
+
+# Scope: country (PDS). The granaries are empty (#26): worst stage, but no worse than its limit.
+# Two times aot_lower_famine from any value of that stage always reaches the mildest one.
+aot_empty_granaries = {
+	if = {
+		limit = { check_variable = { aot_hunger < 75 } }
+		set_variable = { aot_hunger = 75 }
+		aot_fit_famine_to_hunger = yes
+	}
+}
+
+# Internal, scope: country (PDS), monthly. Beginning and end are told once a year at most.
+aot_report_famine = {
+	if = {
+		limit = { check_variable = { aot_hunger < 25 } }
+		if = {
+			limit = {
+				has_country_flag = aot_famine_running
+				NOT = { has_country_flag = aot_famine_over_told }
+			}
+			set_country_flag = {
+				flag = aot_famine_over_told
+				days = 365
+				value = 1
+			}
+			country_event = aot_refugees.4
+		}
+		clr_country_flag = aot_famine_running
+	}
+	else = {
+		if = {
+			limit = {
+				NOT = { has_country_flag = aot_famine_running }
+				NOT = { has_country_flag = aot_famine_told }
+			}
+			set_country_flag = {
+				flag = aot_famine_told
+				days = 365
+				value = 1
+			}
+			country_event = aot_refugees.2
+		}
+		set_country_flag = aot_famine_running
+	}
+}
+
+# Scope: country (PDS). States and aot_refugees must change by the same number.
+aot_lose_refugees_to_fever = {
+	1099 = { add_manpower = -1000 }
+	1100 = { add_manpower = -1000 }
+	1101 = { add_manpower = -1000 }
+	1102 = { add_manpower = -1000 }
+	subtract_from_variable = { aot_refugees = 4 }
+	aot_update_hunger_growth = yes
+}

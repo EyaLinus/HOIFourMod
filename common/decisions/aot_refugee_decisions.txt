@@ -1,0 +1,33 @@
+aot_refugees_category = {
+	aot_aid_refugees = {
+		icon = GFX_decision_generic_civil_support
+
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = aot_hunger_present_tt
+				check_variable = { aot_hunger > 0 }
+			}
+		}
+
+		cost = 50
+		days_remove = 30
+		days_re_enable = 30
+		fire_only_once = no
+
+		remove_effect = {
+			custom_effect_tooltip = aot_hunger_minus_10_tt
+			hidden_effect = {
+				set_temp_variable = { aot_hunger_change = -10 }
+				aot_change_hunger = yes
+			}
+		}
+
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0
+				check_variable = { aot_hunger < 20 }
+			}
+		}
+	}
+}

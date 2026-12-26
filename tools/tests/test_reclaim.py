@@ -104,13 +104,6 @@ class ReclaimTest(unittest.TestCase):
         end = datetime.date(year, month, day) + datetime.timedelta(days=7 + 21)
         self.assertLess(end, datetime.date(1937, 11, 1))
 
-    def test_famine_effects_are_opposites(self):
-        def steps(name):
-            return {(child(n.value, "remove_idea"), child(n.value, "add_idea"))
-                    for n in find(self.effects[name], "swap_ideas")}
-        self.assertEqual(steps("aot_lower_famine"), {(b, a) for a, b in steps("aot_raise_famine")})
-        self.assertEqual(len(steps("aot_lower_famine")), 2)
-
     def test_debug_restart_clears_every_flag(self):
         used = set(re.findall(r"set_country_flag = (aot_reclaim_\w+)",
                               (ROOT / "events/aot_reclaim_events.txt").read_text(encoding="utf-8")))
