@@ -11,7 +11,7 @@ Das Getreide reicht nicht für alle hinter Wall Rose. Offiziell will die Krone W
 
 ## Ablauf
 
-1. `aot_reclaim.1` am 20. Februar 1937: Die Speicher sind leer, der Geist „Famine“ beginnt auf der schlimmsten Stufe. Der Spieler wählt, wer marschiert.
+1. `aot_reclaim.1` am 20. Februar 1937: Die Speicher sind leer, der Geist „Famine“ beginnt auf der schlimmsten Stufe, nach guter Vorsorge auf der mittleren. Der Spieler wählt, wer marschiert.
 2. 14 Tage später prüft `aot_reclaim.10` (unsichtbar), ob gerade eine Welle angreift oder Titanen den Distrikt Trost besetzt halten. Falls ja, prüft es alle 7 Tage neu, ab dem 1. Juli 1937 wartet es nicht mehr.
 3. `aot_reclaim.2`, frühestens am 6. März: Das Tor von Trost öffnet sich. Der Spieler kann Gewehre mitgeben.
 4. 21 Tage später `aot_reclaim.3`: Die Operation ist gescheitert. Einwohner und Flüchtlinge sinken, die Hungersnot lässt je nach Wahl nach.
@@ -26,7 +26,7 @@ Ist Wall Maria nicht gefallen oder Wall Rose schon verloren (beides nur per Debu
 - **Empfänger:** PDS
 - **Auslöser:** `on_startup` über `aot_schedule_reclaim`, 415 Tage
 - **Bedingungen:** `aot_maria_fallen`, nicht `aot_rose_fallen`, Kette lief noch nicht (`aot_reclaim_started`)
-- **Sofort-Effekte:** Hungersnot auf Stufe 1 (schlimmste)
+- **Sofort-Effekte:** Hungersnot auf Stufe 1 (schlimmste), ohne vorherige Hungersnot auf Stufe 2
 - **Bild:** `GFX_report_event_generic_read_write` (Platzhalter)
 
 | Option | Es gehen | Effekte sofort | Hungersnot danach | KI-Gewicht |
@@ -77,7 +77,7 @@ Die Texte stehen in `localisation/*/aot_reclaim_l_*.yml`.
 
 ## Hungersnot
 
-Die Kette hat keinen eigenen Hunger, sie ändert `aot_hunger` aus #27. Event 1 setzt ihn auf mindestens 75 (`aot_empty_granaries`), jede Stufe Entlastung in Event 3 sind -25 (`aot_lower_famine`). Weil auch die Flüchtlinge weniger werden, steigt der Hunger danach langsamer. Stufen, Werte und das Ende der Hungersnot: `docs/events/aot_refugees.md`.
+Die Kette hat keinen eigenen Hunger, sie ändert `aot_hunger` aus #27. Event 1 setzt ihn auf mindestens 75 (`aot_empty_granaries`), oder auf 50, wenn der Spieler die Hungersnot bis dahin verhindert hat (Hunger unter 25). So lohnt sich Vorsorge. Jede Stufe Entlastung in Event 3 sind -25 (`aot_lower_famine`). Weil auch die Flüchtlinge weniger werden, steigt der Hunger danach langsamer. Stufen, Werte und das Ende der Hungersnot: `docs/events/aot_refugees.md`.
 
 ## Rechnung
 

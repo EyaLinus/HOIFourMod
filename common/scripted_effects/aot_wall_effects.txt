@@ -382,7 +382,10 @@ aot_breach_wall_sina = {
 }
 
 # Internal. Scope: state. Nobody is left to resist, and the Titans have no garrisons to pay.
+# The core is for army_core_defence_factor in aot_titan_nature_idea: on open land they are twice
+# as strong. Whoever gives a ring back to Paradis has to remove it.
 aot_give_state_to_titans = {
 	force_disable_resistance = TTN
 	transfer_state_to = TTN
+	add_core_of = TTN
 }

@@ -91,11 +91,11 @@ Die neun Fokusse des Asts „Defense“ (#25) rufen jeden der drei Effekte genau
 
 ## Hungersnot
 
-Der Nationalgeist „Famine“ (`common/ideas/aot_famine_ideas.txt`) hat drei Stufen, Stufe 1 ist die schlimmste. Die Stufe folgt dem Hunger (`aot_hunger`, #27): ab 25 Stufe 3, ab 50 Stufe 2, ab 75 Stufe 1. Die Rückeroberung (#26) setzt am 20. Februar 1937 mindestens 75. Im Scope PDS nur über diese Effekte ändern:
+Der Nationalgeist „Famine“ (`common/ideas/aot_famine_ideas.txt`) hat drei Stufen, Stufe 1 ist die schlimmste. Die Stufe folgt dem Hunger (`aot_hunger`, #27): ab 25 Stufe 3, ab 50 Stufe 2, ab 75 Stufe 1. Die Rückeroberung (#26) setzt am 20. Februar 1937 mindestens 75, oder 50, wenn bis dahin keine Hungersnot herrscht. Im Scope PDS nur über diese Effekte ändern:
 
 - `aot_lower_famine`: Hunger -25, also eine Stufe besser, nach Stufe 3 ist der Geist weg
 - `aot_raise_famine`: Hunger +25, also eine Stufe schlimmer
-- `aot_empty_granaries`: Hunger auf mindestens 75
+- `aot_empty_granaries`: Hunger auf mindestens 75, unter 25 nur auf 50
 - `aot_change_hunger`: Hunger um `aot_hunger_change` ändern (Temp-Variable vorher setzen)
 
 Ab der Rückeroberung bleiben je nach Wahl Stufe 1, 2 oder 3 übrig. Danach senken Ernte, Fokusse und „Aid the Refugees“ den Hunger weiter. Aufbau und Werte: `docs/events/aot_refugees.md`.

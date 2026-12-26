@@ -107,8 +107,17 @@ class WavesTest(unittest.TestCase):
                 clear = branches(self.effects["aot_clear_gate"], "aot_gate_to_clear")[number]
                 self.assertEqual({n.value for n in find(clear, "set_province_controller")},
                                  {ids["gate"], ids["city"]})
-                self.assertEqual([n.value for n in find(clear, "to_state")], [ids["outside"]])
+                self.assertEqual({n.value for n in find(clear, "to_state")}, {ids["outside"]})
                 self.assertTrue(any(find(clear, ids["state"])))
+                quarter = next(find(clear, ids["inside"])).value
+                self.assertTrue(any(find(quarter, "teleport_armies")))
+                self.assertEqual(next(find(quarter, "set_state_controller_to")).value, "PDS")
+
+                sweep = next(n.value for n in self.effects["aot_sweep_stray_titans"]
+                             if any(c.value[0].value == str(number) for c in find(n.value, "set_temp_variable")))
+                self.assertTrue(any(find(sweep, ids["state"])))
+                self.assertTrue(any(find(sweep, ids["inside"])))
+                self.assertTrue(any(find(sweep, "aot_clear_gate")))
 
                 exhaust = branches(self.effects["aot_exhaust_titans_at_gate"], "aot_wave_gate")[number]
                 self.assertEqual({n.value for n in find(exhaust, "state")}, {ids["state"], ids["outside"]})

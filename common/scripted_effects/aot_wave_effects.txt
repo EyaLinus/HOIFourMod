@@ -133,6 +133,21 @@ aot_titans_weekly = {
 		}
 		aot_init_titan_pressure = yes
 	}
+	# Not while the Titans may stay: during a wave, in the rest after a breach, in a lost Trost
+	if = {
+		limit = {
+			has_global_flag = aot_maria_fallen
+			NOT = { has_global_flag = aot_rose_fallen }
+			aot_titan_wave_gathering = no
+			aot_titan_wave_active = no
+			NOT = { check_variable = { aot_wave_clock < aot_wave_pause_until } }
+			OR = {
+				check_variable = { aot_wave_number < 6 }
+				PDS = { has_country_flag = aot_trost_held }
+			}
+		}
+		aot_sweep_stray_titans = yes
+	}
 	if = {
 		limit = {
 			aot_titan_wave_possible = yes
@@ -465,7 +480,8 @@ aot_finish_wave_breach = {
 }
 
 # Scope: country (TTN). Set temp variable aot_gate_to_clear first. Moves the Titans out of the
-# district and gives both provinces back to Paradis. Titans outside stay where they are: with
+# district and gives both provinces back to Paradis, the same for whatever they reached in the
+# quarter behind it. Titans outside stay where they are: with
 # an empty front the AI of Paradis marches out.
 aot_clear_gate = {
 	if = {
@@ -480,6 +496,18 @@ aot_clear_gate = {
 			set_province_controller = 13737
 			set_province_controller = 13736
 		}
+		1099 = {
+			if = {
+				limit = {
+					NOT = { is_fully_controlled_by = PDS }
+				}
+				teleport_armies = {
+					limit = { tag = TTN }
+					to_state = 1103
+				}
+				set_state_controller_to = PDS
+			}
+		}
 	}
 	else_if = {
 		limit = { check_variable = { aot_gate_to_clear = 2 } }
@@ -492,6 +520,18 @@ aot_clear_gate = {
 		PDS = {
 			set_province_controller = 13739
 			set_province_controller = 13738
+		}
+		1100 = {
+			if = {
+				limit = {
+					NOT = { is_fully_controlled_by = PDS }
+				}
+				teleport_armies = {
+					limit = { tag = TTN }
+					to_state = 1104
+				}
+				set_state_controller_to = PDS
+			}
 		}
 	}
 	else_if = {
@@ -506,6 +546,18 @@ aot_clear_gate = {
 			set_province_controller = 13741
 			set_province_controller = 13740
 		}
+		1101 = {
+			if = {
+				limit = {
+					NOT = { is_fully_controlled_by = PDS }
+				}
+				teleport_armies = {
+					limit = { tag = TTN }
+					to_state = 1105
+				}
+				set_state_controller_to = PDS
+			}
+		}
 	}
 	else_if = {
 		limit = { check_variable = { aot_gate_to_clear = 4 } }
@@ -519,6 +571,83 @@ aot_clear_gate = {
 			set_province_controller = 13743
 			set_province_controller = 13742
 		}
+		1102 = {
+			if = {
+				limit = {
+					NOT = { is_fully_controlled_by = PDS }
+				}
+				teleport_armies = {
+					limit = { tag = TTN }
+					to_state = 1106
+				}
+				set_state_controller_to = PDS
+			}
+		}
+	}
+}
+
+# Internal, scope: country (TTN), weekly. Titans can drift into a district after an attack, or
+# walk on from it. Nothing else would ever move them, and no wave comes while they hold a gate.
+aot_sweep_stray_titans = {
+	if = {
+		limit = {
+			OR = {
+				1089 = {
+					NOT = { is_fully_controlled_by = PDS }
+				}
+				1099 = {
+					NOT = { is_fully_controlled_by = PDS }
+				}
+			}
+		}
+		log = "aot: stray Titans sent out of gate 1"
+		set_temp_variable = { aot_gate_to_clear = 1 }
+		aot_clear_gate = yes
+	}
+	if = {
+		limit = {
+			OR = {
+				1090 = {
+					NOT = { is_fully_controlled_by = PDS }
+				}
+				1100 = {
+					NOT = { is_fully_controlled_by = PDS }
+				}
+			}
+		}
+		log = "aot: stray Titans sent out of gate 2"
+		set_temp_variable = { aot_gate_to_clear = 2 }
+		aot_clear_gate = yes
+	}
+	if = {
+		limit = {
+			OR = {
+				1091 = {
+					NOT = { is_fully_controlled_by = PDS }
+				}
+				1101 = {
+					NOT = { is_fully_controlled_by = PDS }
+				}
+			}
+		}
+		log = "aot: stray Titans sent out of gate 3"
+		set_temp_variable = { aot_gate_to_clear = 3 }
+		aot_clear_gate = yes
+	}
+	if = {
+		limit = {
+			OR = {
+				1092 = {
+					NOT = { is_fully_controlled_by = PDS }
+				}
+				1102 = {
+					NOT = { is_fully_controlled_by = PDS }
+				}
+			}
+		}
+		log = "aot: stray Titans sent out of gate 4"
+		set_temp_variable = { aot_gate_to_clear = 4 }
+		aot_clear_gate = yes
 	}
 }
 
