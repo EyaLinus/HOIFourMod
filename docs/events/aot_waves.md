@@ -42,6 +42,8 @@ Zwischen Shiganshina und Trost soll Paradis nie ganz sicher sein. Der Spieler si
 
 `aot_end_titan_wave` beendet jede Welle. Der Effekt schaltet die KI ab, löscht den Überschuss und nimmt den Titanen vor dem Tor 95 % der Organisation (`aot_exhaust_titans_at_gate`). Der letzte Schritt war im Issue nur als Ersatz gedacht. Er läuft immer, weil auch die stehenden Hordes am Tor kämpfen und ihre Kämpfe das Löschen anderer Divisionen überdauern würden.
 
+Nach dem Ende einer Welle prüft der Wochentakt, ob noch Titanen in einem District oder im Viertel dahinter stehen, ohne dass sie dort sein sollen (`aot_sweep_stray_titans`). Sie werden hinausgesetzt. Sonst käme nie wieder eine Welle. Während einer Welle, in der Pause nach einem Durchbruch und in einem verlorenen Trost greift das nicht.
+
 ## Sicherheitsnetz
 
 Es kommt keine neue Welle, und eine laufende endet, wenn Paradis weniger als 45.000 Mann in der Armee hat (die Hälfte der Startarmee) oder Wall Rose unter 20 Integrität fällt. Solange Titanen in einem District stehen, kommt ebenfalls keine neue.

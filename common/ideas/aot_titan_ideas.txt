@@ -33,6 +33,10 @@ ideas = {
 
 				# Occupied land needs no garrison, it would eat up the manpower pool
 				required_garrison_factor = -1
+
+				# An offensive into open land has to fail. Does not touch the waves, where the
+				# Titans attack, nor a district of Wall Rose, which is no core of theirs
+				army_core_defence_factor = 1
 			}
 		}
 	}

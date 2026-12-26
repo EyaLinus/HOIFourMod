@@ -127,10 +127,16 @@ aot_raise_famine = {
 	aot_change_hunger = yes
 }
 
-# Scope: country (PDS). The granaries are empty (#26): worst stage, but no worse than its limit.
-# Two times aot_lower_famine from any value of that stage always reaches the mildest one.
+# Scope: country (PDS). The granaries are empty (#26): worst stage. Whoever has kept the famine
+# away until then only gets the middle one. Two times aot_lower_famine always reaches the
+# mildest stage or ends it.
 aot_empty_granaries = {
 	if = {
+		limit = { check_variable = { aot_hunger < 25 } }
+		set_variable = { aot_hunger = 50 }
+		aot_fit_famine_to_hunger = yes
+	}
+	else_if = {
 		limit = { check_variable = { aot_hunger < 75 } }
 		set_variable = { aot_hunger = 75 }
 		aot_fit_famine_to_hunger = yes

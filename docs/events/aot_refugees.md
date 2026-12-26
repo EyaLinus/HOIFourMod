@@ -28,7 +28,7 @@ Dazu kommen die Ernte, die Decision und Zufallsevents. Der Hunger bestimmt die S
 | 50–74 | 2 | -4 % | -6 % | -40 % |
 | ab 75 | 1 | -6 % | -9 % | -60 % |
 
-Für die Story ändern `aot_lower_famine` und `aot_raise_famine` den Hunger um 25, also um eine Stufe. `aot_empty_granaries` (#26) setzt ihn auf mindestens 75. Die Skala endet bei 99, damit zwei Stufen Entlastung auch vom Höchstwert aus zwei Stufen sind.
+Für die Story ändern `aot_lower_famine` und `aot_raise_famine` den Hunger um 25, also um eine Stufe. `aot_empty_granaries` (#26) setzt ihn auf mindestens 75, unter 25 nur auf 50. Die Skala endet bei 99, damit zwei Stufen Entlastung auch vom Höchstwert aus zwei Stufen sind.
 
 Der Geist wirkt nicht auf Rekruten und Kampfwerte, weil der Vorrat an Rekruten knapp ist und die Wellen auf die Grundwerte gerechnet sind.
 
@@ -43,7 +43,7 @@ Kategorie „The Refugees“, zeigt Flüchtlinge, Hunger und Änderung pro Monat
 3. `aot_refugees.2`, wenn beim Monatswechsel der Geist „Famine“ neu da ist, höchstens einmal in 365 Tagen.
 4. `aot_refugees.4`, wenn er beim Monatswechsel wieder weg ist, ebenfalls höchstens einmal in 365 Tagen.
 
-Ohne Eingreifen steht der Hunger vor der ersten Ernte bei 35 bis 45. Mit Decision und beiden Fokussen endet die Hungersnot nach der Rückeroberung bis Ende 1937, außer es gingen nur wenige: Dann bleibt meist Stufe 3. Ohne jedes Eingreifen endet sie nie. `tools/tests/test_refugees.py` rechnet das nach. Am 20. Februar 1937 hebt die Rückeroberung (#26) ihn auf mindestens 75. Wie es weitergeht, hängt vor allem von der Wahl dort ab, weil mit den Flüchtlingen auch der monatliche Anstieg sinkt.
+Ohne Eingreifen steht der Hunger vor der ersten Ernte bei 35 bis 45. Mit Decision und beiden Fokussen endet die Hungersnot nach der Rückeroberung bis Ende 1937, außer es gingen nur wenige: Dann bleibt meist Stufe 3. Ohne jedes Eingreifen endet sie nie. `tools/tests/test_refugees.py` rechnet das nach. Am 20. Februar 1937 hebt die Rückeroberung (#26) ihn auf mindestens 75, ohne vorherige Hungersnot nur auf 50. Wie es weitergeht, hängt vor allem von der Wahl dort ab, weil mit den Flüchtlingen auch der monatliche Anstieg sinkt.
 
 ## Event `aot_refugees.1`: The Camps behind Wall Rose
 
@@ -122,5 +122,4 @@ Kein DLC.
 ## Offene Punkte
 
 - Alle Zahlen sind Startwerte.
-- Die Rückeroberung setzt den Hunger auch dann auf mindestens 75, wenn der Spieler ihn vorher klein gehalten hat. Das verlangt die Story aus #26.
 - Im Fokusbaum steht nicht, dass zwei Fokusse den Hunger senken. Die Kategorie „The Refugees“ nennt es.

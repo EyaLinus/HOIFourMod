@@ -64,7 +64,7 @@ class HungerModel:
             if month in (7, 19):  # September
                 value += hunger(self.stories["aot_refugees.3"][0])
             if month == 12:  # 20. Februar 1937
-                value = max(value, 75)
+                value = 50 if value < 25 else max(value, 75)
             if month == 14:  # Rückeroberung gescheitert
                 value -= 25 * choice[0]
                 refugees -= choice[1]
@@ -91,8 +91,15 @@ class RefugeesTest(unittest.TestCase):
             for refugees in (300, 400, 460):
                 with self.subTest(wahl=name, refugees=refugees):
                     course = self.model(refugees).run(choice, aid=True, focuses=(7, 13))
-                    self.assertGreaterEqual(max(course), 75)
+                    self.assertGreaterEqual(max(course), 50)
                     self.assertLess(course[-1], 25 if choice[0] else 50)
+
+    def test_empty_granaries_match_the_model(self):
+        """Wer die Hungersnot bis dahin verhindert hat, startet eine Stufe milder."""
+        chain = self.effects["aot_empty_granaries"]
+        steps = [(float(next(find(n.value, "aot_hunger")).value), float(list(find(n.value, "aot_hunger"))[-1].value))
+                 for n in chain]
+        self.assertEqual(steps, [(25, 50), (75, 75)])
 
     def test_doing_nothing_keeps_the_famine(self):
         course = self.model(400).run((0, 32), aid=False, focuses=())

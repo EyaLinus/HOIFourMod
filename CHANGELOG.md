@@ -25,3 +25,5 @@
 - Gescheiterte Rückeroberung von Wall Maria im Frühjahr 1937: Der Spieler entscheidet, wie viele Flüchtlinge gehen, und tauscht damit Menschen gegen eine mildere Hungersnot
 - Flüchtlinge bringen zuerst Rekruten und danach Hunger. Die Hungersnot hat drei Stufen, dagegen helfen Ernte, Fokusse und die Entscheidung „Aid the Refugees“. Zehn Zufallsevents zu Mauerkult, Hungersnot und Adel, keines zweimal in einem Jahr
 - Schlacht um Trost: Im November 1937 bricht das Tor, und die sechste Welle greift an. Wer 30 Tage hält, versiegelt es wieder, danach zieht ein Event Bilanz über die ersten zwei Jahre
+- Titanen, die nach einer Welle in einem District stehen bleiben, blockieren die nächsten Wellen nicht mehr. Auf offenem Land verteidigen sie sich doppelt so stark. Wer die Hungersnot bis Februar 1937 verhindert, startet in die Rückeroberung eine Stufe milder
+- Alle Balance-Werte mit Fundstelle: docs/BALANCE.md
